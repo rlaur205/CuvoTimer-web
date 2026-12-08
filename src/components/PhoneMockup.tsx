@@ -34,17 +34,20 @@ const FRAME_STYLES: Record<
   }
 > = {
   hero: {
-    outer: 'rounded-[40px] p-2',
-    screen: 'rounded-[32px]',
-    island: 'top-3.5 h-5 w-20',
-    brutalBorder: 'border-[3.5px] border-[#1D2520] bg-[#1D2520] shadow-[10px_10px_0px_#1D2520]',
-    brutalSubduedBorder: 'border-[2px] border-[#1D2520] bg-[#1D2520] shadow-[4px_4px_0px_#1D2520]',
+    outer: 'rounded-[30px] sm:rounded-[34px] xl:rounded-[36px] p-[4px] sm:p-[5px] xl:p-[6px]',
+    screen: 'rounded-[26px] sm:rounded-[29px] xl:rounded-[30px]',
+    island:
+      'top-[10px] sm:top-[11px] xl:top-[12px] h-[14px] sm:h-[16px] xl:h-[18px] w-[58px] sm:w-[66px] xl:w-[74px]',
+    brutalBorder:
+      'border-[1.5px] sm:border-[2px] border-[#1D2520] bg-[#1D2520] shadow-[5px_5px_0px_#1D2520] sm:shadow-[7px_7px_0px_#1D2520]',
+    brutalSubduedBorder: 'border-[1.5px] border-[#1D2520] bg-[#1D2520] shadow-[4px_4px_0px_#1D2520]',
   },
   md: {
-    outer: 'rounded-[34px] p-[5px]',
-    screen: 'rounded-[29px]',
-    island: 'top-[11px] h-[16px] w-[66px]',
-    brutalBorder: 'border-[2px] border-[#1D2520] bg-[#1D2520] shadow-[7px_7px_0px_#1D2520]',
+    outer: 'rounded-[30px] sm:rounded-[32px] p-[4px] sm:p-[5px]',
+    screen: 'rounded-[26px] sm:rounded-[27px]',
+    island: 'top-[10px] sm:top-[11px] h-[14px] sm:h-[16px] w-[58px] sm:w-[64px]',
+    brutalBorder:
+      'border-[1.5px] sm:border-[2px] border-[#1D2520] bg-[#1D2520] shadow-[5px_5px_0px_#1D2520] sm:shadow-[6px_6px_0px_#1D2520]',
     brutalSubduedBorder: 'border-[1.5px] border-[#1D2520] bg-[#1D2520] shadow-[4px_4px_0px_#1D2520]',
   },
   sm: {
