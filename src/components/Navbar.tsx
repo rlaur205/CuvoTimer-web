@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Menu, X, ArrowUpRight, Globe } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Globe, Moon, Palette } from 'lucide-react';
 import { DesignMode, Lang, Translations } from '../i18n/translations';
 import { LINKS } from '../config/links';
 
@@ -9,6 +9,66 @@ interface NavbarProps {
   lang: Lang;
   onToggleLang: () => void;
   t: Translations;
+}
+
+function ThemeSlider({
+  isBrutal,
+  onToggleMode,
+  tooltip,
+}: {
+  isBrutal: boolean;
+  onToggleMode: () => void;
+  tooltip: string;
+}) {
+  return (
+    <div className="relative group">
+      <button
+        type="button"
+        role="switch"
+        aria-checked={isBrutal}
+        aria-label={tooltip}
+        title={tooltip}
+        onClick={onToggleMode}
+        className={`relative inline-flex h-10 w-[86px] shrink-0 items-center rounded-full p-1 cursor-pointer transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9F369] ${
+          isBrutal
+            ? 'border-[2.5px] border-[#1D2520] bg-[#D9F369] shadow-[3px_3px_0px_#1D2520] hover:-translate-y-px hover:shadow-[4px_4px_0px_#1D2520]'
+            : 'border border-[#D9F369]/55 bg-gradient-to-r from-[#131B2B] via-[#172133] to-[#28361E] shadow-[0_0_20px_rgba(217,243,105,0.22),inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-[#D9F369] hover:shadow-[0_0_28px_rgba(217,243,105,0.36)]'
+        }`}
+      >
+        <span
+          aria-hidden="true"
+          className={`pointer-events-none absolute left-1 top-1/2 h-[30px] w-[38px] -translate-y-1/2 rounded-full transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+            isBrutal
+              ? 'translate-x-[38px] border-2 border-[#1D2520] bg-[#FF907F] shadow-[1.5px_1.5px_0px_#1D2520]'
+              : 'translate-x-0 bg-[#24324E] ring-1 ring-white/25 shadow-[0_2px_8px_rgba(0,0,0,0.5)]'
+          }`}
+        />
+        <span className="relative z-10 grid h-full w-full grid-cols-2 items-center justify-items-center">
+          <Moon
+            className={`h-4 w-4 transition-colors ${
+              isBrutal ? 'text-[#1D2520]/65 stroke-[2.2]' : 'text-[#EEF2F8] stroke-[2]'
+            }`}
+          />
+          <Palette
+            className={`h-4 w-4 transition-transform duration-200 group-hover:scale-110 ${
+              isBrutal ? 'text-[#1D2520] stroke-[2.25]' : 'text-[#D9F369] stroke-[2.1]'
+            }`}
+          />
+        </span>
+      </button>
+
+      <div
+        aria-hidden="true"
+        className={`hidden sm:block pointer-events-none absolute left-1/2 top-full mt-2.5 -translate-x-1/2 whitespace-nowrap rounded-lg px-2.5 py-1 text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity ${
+          isBrutal
+            ? 'border-2 border-[#1D2520] bg-[#1D2520] text-[#D9F369] shadow-[3px_3px_0px_#FFD269] font-mono-num uppercase'
+            : 'border border-white/15 bg-[#0D1320]/95 text-[#EEF2F8] shadow-xl'
+        }`}
+      >
+        {tooltip}
+      </div>
+    </div>
+  );
 }
 
 export function Navbar({ mode, onToggleMode, lang, onToggleLang, t }: NavbarProps) {
@@ -80,25 +140,8 @@ export function Navbar({ mode, onToggleMode, lang, onToggleLang, t }: NavbarProp
           </nav>
 
           {/* Right Controls */}
-          <div className="flex items-center gap-1.5 shrink-0">
-            <div role="group" aria-label={t.nav.brutalTooltip} className="flex items-center gap-1">
-              <button
-                type="button"
-                onClick={onToggleMode}
-                title={t.nav.brutalTooltip}
-                className="rounded-xl px-2 py-1 font-mono-num text-[11px] font-bold uppercase text-[#53574F] hover:bg-[#E8E2CE] hover:text-[#1D2520] transition-colors cursor-pointer whitespace-nowrap"
-              >
-                {t.nav.classicLabel}
-              </button>
-              <button
-                type="button"
-                aria-pressed="true"
-                className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#1D2520] bg-[#FF907F] px-2.5 py-1 font-mono-num text-[11px] font-extrabold uppercase text-[#1D2520] whitespace-nowrap"
-              >
-                <span className="h-2 w-2 rounded-[2px] bg-[#1D2520]" />
-                <span>{t.nav.brutalLabel}</span>
-              </button>
-            </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <ThemeSlider isBrutal={isBrutal} onToggleMode={onToggleMode} tooltip={t.nav.brutalTooltip} />
 
             <button
               type="button"
@@ -199,27 +242,7 @@ export function Navbar({ mode, onToggleMode, lang, onToggleLang, t }: NavbarProp
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
-          <div
-            role="group"
-            aria-label={t.nav.brutalTooltip}
-            className="inline-flex h-9 items-center rounded-[10px] border border-white/[0.12] bg-[#121826] p-0.5"
-          >
-            <button
-              type="button"
-              aria-pressed="true"
-              className="h-full rounded-[8px] bg-[#1D2638] px-2.5 text-xs font-medium text-[#EEF2F8] cursor-default whitespace-nowrap"
-            >
-              {t.nav.classicLabel}
-            </button>
-            <button
-              type="button"
-              onClick={onToggleMode}
-              title={t.nav.brutalTooltip}
-              className="h-full rounded-[8px] px-2.5 text-xs font-medium text-[#96A2B6] hover:text-[#D9F369] transition-colors cursor-pointer whitespace-nowrap"
-            >
-              {t.nav.brutalLabel}
-            </button>
-          </div>
+          <ThemeSlider isBrutal={isBrutal} onToggleMode={onToggleMode} tooltip={t.nav.brutalTooltip} />
 
           <button
             type="button"

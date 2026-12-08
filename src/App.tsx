@@ -11,14 +11,29 @@ import { CompeteSection } from './components/CompeteSection';
 import { DownloadSection } from './components/DownloadSection';
 import { Footer } from './components/Footer';
 
+function detectSystemLang(): Lang {
+  if (typeof navigator === 'undefined') return 'en';
+  const langs =
+    Array.isArray(navigator.languages) && navigator.languages.length > 0
+      ? navigator.languages
+      : [navigator.language];
+  for (const raw of langs) {
+    const code = (raw || '').toLowerCase();
+    if (code.startsWith('es')) return 'es';
+    if (code.startsWith('en')) return 'en';
+  }
+  return 'en';
+}
+
 export function App() {
   const [lang, setLang] = useState<Lang>(() => {
     try {
       const saved = localStorage.getItem('cuvo_lang');
-      return saved === 'es' ? 'es' : 'en';
+      if (saved === 'es' || saved === 'en') return saved;
     } catch {
-      return 'en';
+      // Ignore storage errors
     }
+    return detectSystemLang();
   });
 
   const [mode, setMode] = useState<DesignMode>(() => {
@@ -35,11 +50,6 @@ export function App() {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.title = t.metaTitle;
-    try {
-      localStorage.setItem('cuvo_lang', lang);
-    } catch {
-      // Ignore storage errors
-    }
   }, [lang, t.metaTitle]);
 
   useEffect(() => {
@@ -52,7 +62,16 @@ export function App() {
   }, [mode]);
 
   const toggleMode = () => setMode((prev) => (prev === 'classic' ? 'brutal' : 'classic'));
-  const toggleLang = () => setLang((prev) => (prev === 'en' ? 'es' : 'en'));
+  const toggleLang = () =>
+    setLang((prev) => {
+      const next: Lang = prev === 'en' ? 'es' : 'en';
+      try {
+        localStorage.setItem('cuvo_lang', next);
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
 
   return (
     <MotionConfig reducedMotion="user">
