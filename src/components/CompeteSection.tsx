@@ -21,9 +21,9 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
     setScreenIndex(0);
   };
 
-  const phoneMedia = (() => {
+  const getMediaForIndex = (idx: number) => {
     if (activeTab === 'rooms') {
-      if (screenIndex === 0) {
+      if (idx === 0) {
         return {
           videoSrc: !isBrutal ? '/media/videos/room-classic.mp4' : undefined,
           imageSrc: isBrutal ? '/media/screens/room-retro-timer.png' : undefined,
@@ -45,14 +45,18 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
       '/media/screens/comp-result.png',
     ];
     return {
-      imageSrc: tournamentImages[screenIndex] ?? tournamentImages[0],
+      imageSrc: tournamentImages[idx] ?? tournamentImages[0],
       alt: 'CuvoTimer tournament simulator',
     };
-  })();
+  };
+
+  const primaryMedia = getMediaForIndex(screenIndex);
+  const secondaryIndex = (screenIndex + 1) % screenLabels.length;
+  const secondaryMedia = getMediaForIndex(secondaryIndex);
 
   return (
     <section id="compete" className="py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-8">
+      <div className="mx-auto max-w-[1520px] px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-xl">
             <div className="inline-flex items-center gap-2 text-xs font-medium text-[var(--fg-secondary)]">
@@ -63,7 +67,7 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
               />
               <span>{t.compete.eyebrow}</span>
             </div>
-            <h2 className="mt-2.5 text-3xl sm:text-5xl font-medium tracking-tight text-[var(--fg)]">
+            <h2 className="mt-2.5 text-3xl sm:text-5xl xl:text-6xl font-semibold tracking-tight text-[var(--fg)]">
               {t.compete.title}
             </h2>
             <p className="mt-3 text-base sm:text-lg text-[var(--fg-secondary)]">
@@ -76,20 +80,20 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
             className={`inline-flex p-1 self-start ${
               isBrutal
                 ? 'rounded-xl border-2 border-[#1D2520] bg-[#FFFBEE] shadow-[3px_3px_0px_#1D2520]'
-                : 'rounded-xl border border-[rgba(238,242,248,0.1)] bg-[#111620]'
+                : 'rounded-xl border border-white/[0.1] bg-[#0D111A]'
             }`}
           >
             <button
               type="button"
               onClick={() => handleTabChange('rooms')}
-              className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                 activeTab === 'rooms'
                   ? isBrutal
                     ? 'bg-[#D9F369] text-[#1D2520] border border-[#1D2520]'
-                    : 'bg-[#EEF2F8] text-[#090C12]'
+                    : 'bg-[#EEF2F8] text-[#05070B]'
                   : isBrutal
                   ? 'text-[#4A524C] hover:text-[#1D2520]'
-                  : 'text-[#9BA6B8] hover:text-[#EEF2F8]'
+                  : 'text-[#96A2B6] hover:text-[#EEF2F8]'
               }`}
             >
               <Users className="h-4 w-4 stroke-[1.5]" />
@@ -98,14 +102,14 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
             <button
               type="button"
               onClick={() => handleTabChange('tournament')}
-              className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                 activeTab === 'tournament'
                   ? isBrutal
                     ? 'bg-[#FFD269] text-[#1D2520] border border-[#1D2520]'
-                    : 'bg-[#EEF2F8] text-[#090C12]'
+                    : 'bg-[#EEF2F8] text-[#05070B]'
                   : isBrutal
                   ? 'text-[#4A524C] hover:text-[#1D2520]'
-                  : 'text-[#9BA6B8] hover:text-[#EEF2F8]'
+                  : 'text-[#96A2B6] hover:text-[#EEF2F8]'
               }`}
             >
               <Trophy className="h-4 w-4 stroke-[1.5]" />
@@ -114,10 +118,10 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
           </div>
         </div>
 
-        {/* Content Card */}
-        <div className="cuvo-surface mt-10 p-6 sm:p-10">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-6">
+        {/* Wide Dual-Phone Stage Card */}
+        <div className="studio-card mt-10 p-6 sm:p-10 lg:p-14">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
               <span
                 className={`inline-block px-2.5 py-1 text-xs font-medium ${
                   isBrutal
@@ -128,7 +132,7 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
                 {content.badge}
               </span>
 
-              <h3 className="mt-4 text-2xl sm:text-4xl font-medium tracking-tight text-[var(--fg)]">
+              <h3 className="mt-4 text-2xl sm:text-4xl font-semibold tracking-tight text-[var(--fg)]">
                 {content.headline}
               </h3>
               <p className="mt-3 text-base leading-relaxed text-[var(--fg-secondary)]">
@@ -148,7 +152,7 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
                 ))}
               </ul>
 
-              {/* Interactive Screen Selector for the main Phone */}
+              {/* Screen Selector */}
               <div className="mt-8 flex flex-wrap items-center gap-2">
                 {screenLabels.map((label, idx) => {
                   const active = screenIndex === idx;
@@ -157,14 +161,14 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
                       key={label}
                       type="button"
                       onClick={() => setScreenIndex(idx)}
-                      className={`cuvo-btn h-9 px-3.5 text-xs font-medium cursor-pointer ${
+                      className={`h-9 rounded-xl px-3.5 text-xs font-medium cursor-pointer transition-colors ${
                         active
                           ? isBrutal
-                            ? 'bg-[#D9F369] text-[#1D2520]'
-                            : 'bg-[#EEF2F8] text-[#090C12]'
+                            ? 'border-2 border-[#1D2520] bg-[#D9F369] text-[#1D2520] shadow-[2px_2px_0px_#1D2520]'
+                            : 'bg-[#EEF2F8] text-[#05070B]'
                           : isBrutal
-                          ? 'bg-[#F6F0DD] text-[#1D2520]'
-                          : 'border border-[rgba(238,242,248,0.12)] bg-[#181F2D] text-[#9BA6B8] hover:text-[#EEF2F8]'
+                          ? 'border-2 border-[#1D2520] bg-[#F6F0DD] text-[#1D2520]'
+                          : 'border border-white/[0.12] bg-[#151C29] text-[#96A2B6] hover:text-[#EEF2F8]'
                       }`}
                     >
                       {label}
@@ -174,14 +178,34 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
               </div>
             </div>
 
-            <div className="lg:col-span-6 flex justify-center">
-              <PhoneMockup
-                mode={mode}
-                videoSrc={phoneMedia.videoSrc}
-                imageSrc={phoneMedia.imageSrc}
-                posterSrc={phoneMedia.posterSrc}
-                alt={phoneMedia.alt}
-              />
+            {/* Dual-Phone Depth Stage */}
+            <div className="lg:col-span-7 flex items-center justify-center">
+              <div className="relative flex items-center justify-center">
+                <div className="relative z-20">
+                  <PhoneMockup
+                    mode={mode}
+                    size="md"
+                    videoSrc={primaryMedia.videoSrc}
+                    imageSrc={primaryMedia.imageSrc}
+                    posterSrc={primaryMedia.posterSrc}
+                    alt={primaryMedia.alt}
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setScreenIndex(secondaryIndex)}
+                  aria-label={screenLabels[secondaryIndex]}
+                  className="hidden sm:block relative z-10 -ml-10 lg:-ml-12 rotate-6 scale-[0.82] opacity-70 hover:opacity-95 transition-opacity duration-200 cursor-pointer focus:outline-none"
+                >
+                  <PhoneMockup
+                    mode={mode}
+                    size="md"
+                    imageSrc={secondaryMedia.imageSrc ?? secondaryMedia.posterSrc}
+                    alt={secondaryMedia.alt}
+                  />
+                </button>
+              </div>
             </div>
           </div>
         </div>

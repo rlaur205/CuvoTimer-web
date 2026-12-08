@@ -3,6 +3,7 @@ import { MotionConfig } from 'framer-motion';
 import { DesignMode, Lang, TRANSLATIONS } from './i18n/translations';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { ManifestoSection } from './components/ManifestoSection';
 import { InteractiveTimer } from './components/InteractiveTimer';
 import { ThemeShowcase } from './components/ThemeShowcase';
 import { FeaturesBento } from './components/FeaturesBento';
@@ -66,6 +67,7 @@ export function App() {
         />
         <main>
           <Hero mode={mode} t={t} />
+          <ManifestoSection mode={mode} t={t} />
           <InteractiveTimer mode={mode} t={t} />
           <ThemeShowcase mode={mode} onToggleMode={toggleMode} lang={lang} t={t} />
           <FeaturesBento mode={mode} t={t} />

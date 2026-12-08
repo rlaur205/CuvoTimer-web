@@ -345,8 +345,8 @@ export const RETRO_STAGE_THEME: CuvoTheme = {
 };
 
 export const FEATURED_STAGE_THEMES: CuvoTheme[] = [
-  ALL_THEMES.find((t) => t.id === 'oscuro')!,
   ALL_THEMES.find((t) => t.id === 'oceano')!,
+  ALL_THEMES.find((t) => t.id === 'oscuro')!,
   ALL_THEMES.find((t) => t.id === 'arena')!,
   ALL_THEMES.find((t) => t.id === 'bosque')!,
   ALL_THEMES.find((t) => t.id === 'cobalto')!,

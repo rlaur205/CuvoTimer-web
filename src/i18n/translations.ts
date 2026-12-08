@@ -28,6 +28,12 @@ export interface Translations {
       designs: string;
     };
   };
+  manifesto: {
+    leftMeta: string;
+    centerMeta: string;
+    rightMeta: string;
+    text: string;
+  };
   sandbox: {
     eyebrow: string;
     title: string;
@@ -40,7 +46,11 @@ export interface Translations {
     solves: string;
     best: string;
     ao5: string;
+    mean: string;
     reset: string;
+    sessionLog: string;
+    emptyLogHint: string;
+    readyLabel: string;
   };
   themes: {
     eyebrow: string;
@@ -59,7 +69,9 @@ export interface Translations {
   };
   features: {
     eyebrow: string;
-    title: string;
+    titlePrefix: string;
+    titleAccent: string;
+    titleSuffix: string;
     subtitle: string;
     cards: {
       wca: {
@@ -113,7 +125,8 @@ export interface Translations {
   };
   download: {
     eyebrow: string;
-    title: string;
+    titlePrefix: string;
+    titleAccent: string;
     subtitle: string;
     ios: {
       badge: string;
@@ -152,7 +165,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       download: 'Download',
       classicLabel: 'Classic',
       brutalLabel: 'Retro',
-      brutalTooltip: 'Switch between Classic dark and Retro paper design',
+      brutalTooltip: 'Switch between Classic obsidian and Retro paper design',
       getIos: 'Get iOS',
       openMenu: 'Open navigation menu',
       closeMenu: 'Close navigation menu',
@@ -162,7 +175,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       titleLine1: 'Every hundredth',
       titleLine2: 'counts',
       subtitle:
-        'CuvoTimer is a native speedcubing timer built for focus: offline WCA scrambles, 27 handcrafted themes, private online rooms, and a Retro mode.',
+        'A native speedcubing timer built for focus: offline WCA scrambles, 27 handcrafted themes, private live rooms, and a tactile Retro mode.',
       ctaIos: 'Download for iOS',
       ctaSecondary: 'Try the timer',
       metrics: {
@@ -170,6 +183,12 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         puzzles: 'WCA & FTO',
         designs: 'UI modes',
       },
+    },
+    manifesto: {
+      leftMeta: 'WCA SCRAMBLER · OFFLINE',
+      centerMeta: 'SCROLL TO EXPLORE',
+      rightMeta: 'SWIFTUI NATIVE · 0.01S',
+      text: 'Built for cubers who care about feel: instant hold-to-start precision, zero distraction during inspection, and two complete visual worlds in your pocket.',
     },
     sandbox: {
       eyebrow: 'Interactive timer',
@@ -183,7 +202,11 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       solves: 'Solves',
       best: 'Best',
       ao5: 'Ao5',
+      mean: 'Mean',
       reset: 'Clear',
+      sessionLog: 'Session telemetry',
+      emptyLogHint: 'Hold the pad or press Space to log your first solve',
+      readyLabel: 'Ready',
     },
     themes: {
       eyebrow: 'Theme engine',
@@ -203,7 +226,9 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     },
     features: {
       eyebrow: 'Features',
-      title: 'Built for focused practice',
+      titlePrefix: 'Built for',
+      titleAccent: 'focused',
+      titleSuffix: 'practice',
       subtitle: 'Offline WCA scrambles, deep stats, and instant csTimer migration',
       cards: {
         wca: {
@@ -265,7 +290,8 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     },
     download: {
       eyebrow: 'Download',
-      title: 'Ready for your next PB?',
+      titlePrefix: 'Ready for your next',
+      titleAccent: 'PB?',
       subtitle: 'CuvoTimer is ready for iPhone, with Android in active development',
       ios: {
         badge: 'iOS 17.4+ · Native SwiftUI',
@@ -312,7 +338,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       titleLine1: 'Cada centésima',
       titleLine2: 'cuenta',
       subtitle:
-        'CuvoTimer es un cronómetro nativo de speedcubing diseñado para concentrarte: scrambles WCA offline, 27 temas cuidados, salas privadas online y modo Retro.',
+        'Un cronómetro nativo de speedcubing diseñado para concentrarte: scrambles WCA offline, 27 temas cuidados, salas privadas en vivo y modo Retro táctil.',
       ctaIos: 'Descargar para iOS',
       ctaSecondary: 'Probar cronómetro',
       metrics: {
@@ -320,6 +346,12 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         puzzles: 'WCA y FTO',
         designs: 'Modos UI',
       },
+    },
+    manifesto: {
+      leftMeta: 'SCRAMBLER WCA · OFFLINE',
+      centerMeta: 'DESLIZA PARA EXPLORAR',
+      rightMeta: 'SWIFTUI NATIVO · 0.01S',
+      text: 'Hecho para cubers que valoran el tacto: precisión instantánea al soltar, cero ruido durante la inspección y dos mundos visuales completos en tu bolsillo.',
     },
     sandbox: {
       eyebrow: 'Cronómetro interactivo',
@@ -333,7 +365,11 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       solves: 'Solves',
       best: 'Mejor',
       ao5: 'Ao5',
+      mean: 'Media',
       reset: 'Limpiar',
+      sessionLog: 'Sesión en vivo',
+      emptyLogHint: 'Mantén el pad o pulsa Espacio para registrar tu primer solve',
+      readyLabel: 'Listo',
     },
     themes: {
       eyebrow: 'Motor de temas',
@@ -353,7 +389,9 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     },
     features: {
       eyebrow: 'Funciones',
-      title: 'Hecho para entrenar en serio',
+      titlePrefix: 'Hecho para',
+      titleAccent: 'entrenar',
+      titleSuffix: 'en serio',
       subtitle: 'Scrambles WCA offline, estadísticas profundas y migración desde csTimer',
       cards: {
         wca: {
@@ -415,7 +453,8 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     },
     download: {
       eyebrow: 'Descargar',
-      title: '¿Listo para tu próximo PB?',
+      titlePrefix: '¿Listo para tu próximo',
+      titleAccent: 'PB?',
       subtitle: 'CuvoTimer está listo para iPhone, con la versión de Android en desarrollo',
       ios: {
         badge: 'iOS 17.4+ · SwiftUI nativo',

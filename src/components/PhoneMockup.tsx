@@ -7,9 +7,16 @@ interface PhoneMockupProps {
   imageSrc?: string;
   posterSrc?: string;
   alt: string;
+  size?: 'sm' | 'md' | 'lg';
   className?: string;
   children?: ReactNode;
 }
+
+const SIZE_CLASSES: Record<'sm' | 'md' | 'lg', string> = {
+  sm: 'w-[190px] sm:w-[216px] lg:w-[236px]',
+  md: 'w-[240px] sm:w-[272px] lg:w-[296px] xl:w-[316px]',
+  lg: 'w-[196px] sm:w-[224px] lg:w-[208px] xl:w-[242px] 2xl:w-[276px]',
+};
 
 export function PhoneMockup({
   mode,
@@ -17,6 +24,7 @@ export function PhoneMockup({
   imageSrc,
   posterSrc,
   alt,
+  size = 'md',
   className = '',
   children,
 }: PhoneMockupProps) {
@@ -24,12 +32,12 @@ export function PhoneMockup({
   const isBrutal = mode === 'brutal';
 
   return (
-    <div className={`relative mx-auto w-[244px] sm:w-[276px] lg:w-[296px] select-none ${className}`}>
+    <div className={`relative mx-auto select-none ${SIZE_CLASSES[size]} ${className}`}>
       <div
         className={`relative aspect-[9/19.4] w-full overflow-hidden rounded-[40px] p-2 transition-[background-color,border-color,box-shadow] duration-200 ${
           isBrutal
-            ? 'border-2 border-[#1D2520] bg-[#1D2520] shadow-[6px_6px_0px_#1D2520]'
-            : 'border border-white/12 bg-[#11151E] shadow-[0_24px_64px_rgba(0,0,0,0.55)]'
+            ? 'border-2 border-[#1D2520] bg-[#1D2520] shadow-[8px_8px_0px_#1D2520]'
+            : 'border border-white/[0.14] bg-[#0F1420] shadow-[0_32px_90px_rgba(0,0,0,0.7)] ring-1 ring-inset ring-white/15'
         }`}
       >
         {/* Dynamic Island */}

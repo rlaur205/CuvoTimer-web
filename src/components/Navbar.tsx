@@ -44,28 +44,39 @@ export function Navbar({ mode, onToggleMode, lang, onToggleLang, t }: NavbarProp
   ];
 
   return (
-    <header
-      className={`sticky top-0 z-50 h-16 transition-colors duration-200 ${
-        isBrutal
-          ? 'border-b-2 border-[#1D2520] bg-[#F6F0DD]/95 text-[#1D2520]'
-          : 'border-b border-[rgba(238,242,248,0.08)] bg-[#090C12]/90 backdrop-blur-md text-[#EEF2F8]'
-      }`}
-    >
-      <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-8">
+    <header className="fixed inset-x-0 top-0 z-50 px-4 sm:px-8 lg:px-12 pt-3.5 pointer-events-none">
+      <div
+        className={`pointer-events-auto mx-auto flex h-14 sm:h-15 max-w-[1520px] items-center justify-between gap-4 px-3.5 sm:px-5 transition-colors duration-200 ${
+          isBrutal
+            ? 'rounded-2xl border-2 border-[#1D2520] bg-[#FFFBEE] text-[#1D2520] shadow-[4px_4px_0px_#1D2520]'
+            : 'rounded-2xl border border-white/[0.1] bg-[#0A0E17]/82 backdrop-blur-xl text-[#EEF2F8] shadow-[0_12px_40px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.08)]'
+        }`}
+      >
         {/* Brand */}
-        <a
-          href="#"
-          className="flex items-center gap-2.5 shrink-0 whitespace-nowrap rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4A8BFF]"
-        >
-          <img
-            src="/media/logo.png"
-            alt={`${LINKS.appNameShort} logo`}
-            className={`h-7 w-7 rounded-lg object-cover ${
-              isBrutal ? 'border-2 border-[#1D2520]' : 'ring-1 ring-white/10'
+        <div className="flex items-center gap-3 shrink-0">
+          <a
+            href="#"
+            className="flex items-center gap-2.5 whitespace-nowrap rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4A8BFF]"
+          >
+            <img
+              src="/media/logo.png"
+              alt={`${LINKS.appNameShort} logo`}
+              className={`h-7 w-7 rounded-lg object-cover ${
+                isBrutal ? 'border-2 border-[#1D2520]' : 'ring-1 ring-white/15'
+              }`}
+            />
+            <span className="text-base font-semibold tracking-tight">{LINKS.appNameShort}</span>
+          </a>
+          <span
+            className={`hidden xl:inline-block rounded-md px-2 py-0.5 font-mono-num text-[11px] font-medium ${
+              isBrutal
+                ? 'border border-[#1D2520]/30 bg-[#F6F0DD] text-[#4A524C]'
+                : 'border border-white/[0.08] bg-white/[0.04] text-[#96A2B6]'
             }`}
-          />
-          <span className="text-base font-medium tracking-tight">{LINKS.appNameShort}</span>
-        </a>
+          >
+            iOS 17.4+
+          </span>
+        </div>
 
         {/* Desktop Nav */}
         <nav aria-label="Primary" className="hidden lg:flex items-center gap-1">
@@ -73,10 +84,10 @@ export function Navbar({ mode, onToggleMode, lang, onToggleLang, t }: NavbarProp
             <a
               key={item.href}
               href={item.href}
-              className={`px-3 py-2 rounded-lg text-sm font-normal transition-colors whitespace-nowrap ${
+              className={`px-3.5 py-2 rounded-xl text-sm font-medium transition-colors whitespace-nowrap ${
                 isBrutal
-                  ? 'text-[#4A524C] hover:text-[#1D2520] hover:bg-[#FFFBEE]'
-                  : 'text-[#9BA6B8] hover:text-[#EEF2F8] hover:bg-white/[0.05]'
+                  ? 'text-[#4A524C] hover:text-[#1D2520] hover:bg-[#F6F0DD]'
+                  : 'text-[#96A2B6] hover:text-[#EEF2F8] hover:bg-white/[0.06]'
               }`}
             >
               {item.label}
@@ -92,8 +103,8 @@ export function Navbar({ mode, onToggleMode, lang, onToggleLang, t }: NavbarProp
             aria-label={t.nav.brutalTooltip}
             className={`inline-flex h-9 items-center p-0.5 ${
               isBrutal
-                ? 'rounded-xl border-2 border-[#1D2520] bg-[#FFFBEE]'
-                : 'rounded-[10px] border border-[rgba(238,242,248,0.12)] bg-[#111620]'
+                ? 'rounded-xl border-2 border-[#1D2520] bg-[#F6F0DD]'
+                : 'rounded-[10px] border border-white/[0.12] bg-[#121826]'
             }`}
           >
             <button
@@ -102,7 +113,7 @@ export function Navbar({ mode, onToggleMode, lang, onToggleLang, t }: NavbarProp
               aria-pressed={!isBrutal}
               className={`h-full rounded-[8px] px-2.5 text-xs font-medium transition-colors whitespace-nowrap ${
                 !isBrutal
-                  ? 'bg-[#181F2D] text-[#EEF2F8] cursor-default'
+                  ? 'bg-[#1D2638] text-[#EEF2F8] cursor-default'
                   : 'text-[#4A524C] hover:text-[#1D2520] cursor-pointer'
               }`}
             >
@@ -116,7 +127,7 @@ export function Navbar({ mode, onToggleMode, lang, onToggleLang, t }: NavbarProp
               className={`h-full rounded-[8px] px-2.5 text-xs font-medium transition-colors whitespace-nowrap ${
                 isBrutal
                   ? 'bg-[#D9F369] text-[#1D2520] border border-[#1D2520] cursor-default'
-                  : 'text-[#9BA6B8] hover:text-[#EEF2F8] cursor-pointer'
+                  : 'text-[#96A2B6] hover:text-[#EEF2F8] cursor-pointer'
               }`}
             >
               {t.nav.brutalLabel}
@@ -130,26 +141,22 @@ export function Navbar({ mode, onToggleMode, lang, onToggleLang, t }: NavbarProp
             aria-label={lang === 'en' ? 'Switch language to Spanish' : 'Cambiar idioma a inglés'}
             className={`inline-flex h-9 items-center gap-1 rounded-[10px] px-2.5 text-xs font-mono-num font-medium transition-colors cursor-pointer whitespace-nowrap ${
               isBrutal
-                ? 'text-[#4A524C] hover:text-[#1D2520] hover:bg-[#FFFBEE]'
-                : 'text-[#9BA6B8] hover:text-[#EEF2F8] hover:bg-white/[0.05]'
+                ? 'text-[#4A524C] hover:text-[#1D2520] hover:bg-[#F6F0DD]'
+                : 'text-[#96A2B6] hover:text-[#EEF2F8] hover:bg-white/[0.06]'
             }`}
           >
-            <span className={lang === 'en' ? 'font-medium text-[var(--fg)]' : 'opacity-50'}>EN</span>
+            <span className={lang === 'en' ? 'font-semibold text-[var(--fg)]' : 'opacity-50'}>EN</span>
             <span className="opacity-30">/</span>
-            <span className={lang === 'es' ? 'font-medium text-[var(--fg)]' : 'opacity-50'}>ES</span>
+            <span className={lang === 'es' ? 'font-semibold text-[var(--fg)]' : 'opacity-50'}>ES</span>
           </button>
 
           {/* Primary CTA */}
           <a
             href="#download"
-            className={`cuvo-btn hidden sm:inline-flex h-9 items-center gap-1.5 px-4 text-sm font-medium whitespace-nowrap ${
-              isBrutal
-                ? 'bg-[#D9F369] text-[#1D2520]'
-                : 'bg-[#EEF2F8] text-[#090C12] hover:bg-white'
-            }`}
+            className="btn-chrome hidden sm:inline-flex h-9 px-4 text-xs sm:text-sm font-medium whitespace-nowrap"
           >
             <span>{t.nav.getIos}</span>
-            <ArrowUpRight className="h-4 w-4 stroke-[1.5]" />
+            <ArrowUpRight className="h-3.5 w-3.5 stroke-[2]" />
           </a>
 
           {/* Mobile Menu Toggle */}
@@ -160,11 +167,11 @@ export function Navbar({ mode, onToggleMode, lang, onToggleLang, t }: NavbarProp
             aria-expanded={menuOpen}
             className={`lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl transition-colors cursor-pointer ${
               isBrutal
-                ? 'border-2 border-[#1D2520] bg-[#FFFBEE] text-[#1D2520]'
-                : 'border border-[rgba(238,242,248,0.12)] bg-[#111620] text-[#EEF2F8]'
+                ? 'border-2 border-[#1D2520] bg-[#F6F0DD] text-[#1D2520]'
+                : 'border border-white/[0.12] bg-[#121826] text-[#EEF2F8]'
             }`}
           >
-            {menuOpen ? <X className="h-4 w-4 stroke-[1.5]" /> : <Menu className="h-4 w-4 stroke-[1.5]" />}
+            {menuOpen ? <X className="h-4 w-4 stroke-[1.75]" /> : <Menu className="h-4 w-4 stroke-[1.75]" />}
           </button>
         </div>
       </div>
@@ -172,19 +179,19 @@ export function Navbar({ mode, onToggleMode, lang, onToggleLang, t }: NavbarProp
       {/* Mobile Dropdown */}
       {menuOpen && (
         <div
-          className={`lg:hidden border-b px-4 py-4 ${
+          className={`pointer-events-auto lg:hidden mx-auto mt-2 max-w-[1520px] rounded-2xl p-3 ${
             isBrutal
-              ? 'border-b-2 border-[#1D2520] bg-[#FFFBEE]'
-              : 'border-b border-[rgba(238,242,248,0.1)] bg-[#0E131C]'
+              ? 'border-2 border-[#1D2520] bg-[#FFFBEE] shadow-[4px_4px_0px_#1D2520]'
+              : 'border border-white/[0.1] bg-[#0D121D]/95 backdrop-blur-xl shadow-2xl'
           }`}
         >
-          <nav className="mx-auto flex max-w-6xl flex-col gap-1">
+          <nav className="flex flex-col gap-1">
             {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className={`flex min-h-[44px] items-center justify-between rounded-xl px-3 text-sm font-medium transition-colors ${
+                className={`flex min-h-[44px] items-center justify-between rounded-xl px-3.5 text-sm font-medium transition-colors ${
                   isBrutal
                     ? 'text-[#1D2520] hover:bg-[#F6F0DD]'
                     : 'text-[#EEF2F8] hover:bg-white/[0.06]'
@@ -197,14 +204,10 @@ export function Navbar({ mode, onToggleMode, lang, onToggleLang, t }: NavbarProp
             <a
               href="#download"
               onClick={() => setMenuOpen(false)}
-              className={`cuvo-btn mt-2 flex min-h-[44px] items-center justify-center gap-2 px-4 text-sm font-medium ${
-                isBrutal
-                  ? 'bg-[#D9F369] text-[#1D2520]'
-                  : 'bg-[#EEF2F8] text-[#090C12]'
-              }`}
+              className="btn-chrome mt-2 flex min-h-[44px] w-full text-sm font-medium"
             >
               <span>{t.nav.getIos}</span>
-              <ArrowUpRight className="h-4 w-4 stroke-[1.5]" />
+              <ArrowUpRight className="h-4 w-4 stroke-[1.75]" />
             </a>
           </nav>
         </div>

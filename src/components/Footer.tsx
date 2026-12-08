@@ -17,10 +17,10 @@ export function Footer({ mode, onToggleMode, lang, onToggleLang, t }: FooterProp
       className={
         isBrutal
           ? 'border-t-2 border-[#1D2520] bg-[#FFFBEE]'
-          : 'border-t border-[rgba(238,242,248,0.08)] bg-[#070A0F]'
+          : 'border-t border-white/[0.08] bg-[#040609]'
       }
     >
-      <div className="mx-auto flex max-w-6xl flex-col sm:flex-row items-start sm:items-center justify-between gap-5 px-4 py-8 sm:px-8">
+      <div className="mx-auto flex max-w-[1520px] flex-col sm:flex-row items-start sm:items-center justify-between gap-5 px-5 py-8 sm:px-8 lg:px-12">
         <div className="flex items-center gap-3">
           <img
             src="/media/logo.png"
@@ -41,10 +41,10 @@ export function Footer({ mode, onToggleMode, lang, onToggleLang, t }: FooterProp
           <button
             type="button"
             onClick={onToggleMode}
-            className={`cuvo-btn h-9 px-3.5 text-xs font-medium cursor-pointer ${
+            className={`h-9 rounded-xl px-3.5 text-xs font-medium cursor-pointer transition-colors ${
               isBrutal
-                ? 'bg-[#D9F369] text-[#1D2520]'
-                : 'border border-[rgba(238,242,248,0.12)] bg-[#111620] text-[#EEF2F8] hover:bg-[#181F2D]'
+                ? 'border-2 border-[#1D2520] bg-[#D9F369] text-[#1D2520] shadow-[2px_2px_0px_#1D2520]'
+                : 'border border-white/[0.12] bg-[#0D111A] text-[#EEF2F8] hover:bg-[#151C29]'
             }`}
           >
             {isBrutal ? t.footer.switchToClassic : t.footer.switchToRetro}
@@ -53,10 +53,10 @@ export function Footer({ mode, onToggleMode, lang, onToggleLang, t }: FooterProp
           <button
             type="button"
             onClick={onToggleLang}
-            className={`cuvo-btn h-9 px-3.5 text-xs font-mono-num font-medium cursor-pointer ${
+            className={`h-9 rounded-xl px-3.5 text-xs font-mono-num font-medium cursor-pointer transition-colors ${
               isBrutal
-                ? 'bg-[#FFD269] text-[#1D2520]'
-                : 'border border-[rgba(238,242,248,0.12)] bg-[#111620] text-[#9BA6B8] hover:text-[#EEF2F8]'
+                ? 'border-2 border-[#1D2520] bg-[#FFD269] text-[#1D2520] shadow-[2px_2px_0px_#1D2520]'
+                : 'border border-white/[0.12] bg-[#0D111A] text-[#96A2B6] hover:text-[#EEF2F8]'
             }`}
           >
             {lang.toUpperCase()}
