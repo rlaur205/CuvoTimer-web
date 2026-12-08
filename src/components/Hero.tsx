@@ -117,49 +117,57 @@ export function Hero({ mode, t }: HeroProps) {
         </div>
 
         {/* 5-Phone Graduated Depth Fan: Center Phone Clearly Dominates */}
-        <div className="relative z-20 flex items-center justify-center">
+        <div className="relative z-20 flex items-center justify-center gap-3 md:gap-5 xl:gap-6 2xl:gap-7">
           {/* Far-Left Outer Flanking Screen */}
           <motion.div
             initial={{ opacity: 0, x: 36, y: 24 }}
-            animate={{ opacity: isBrutal ? 0.34 : 0.24, x: 0, y: 0 }}
+            animate={{ opacity: isBrutal ? 0.78 : 0.66, x: 0, y: 0 }}
             transition={{ duration: 0.75, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className={`hidden xl:block -mr-9 -translate-y-4 z-0 origin-bottom-right ${
-              isBrutal ? 'saturate-50' : 'blur-[2px] brightness-65'
+            className={`hidden xl:block translate-y-4 z-0 ${
+              isBrutal ? 'saturate-[0.85]' : 'blur-[0.5px] brightness-85'
             }`}
-            style={{
-              transform:
-                'translate3d(calc(var(--mx) * 5px), calc(var(--my) * 2px), 0) rotate(-18deg)',
-            }}
           >
-            <PhoneMockup
-              mode={mode}
-              size="heroOuter"
-              subdued
-              imageSrc={isBrutal ? '/media/screens/sessions-retro.png' : '/media/screens/sessions-classic.png'}
-              alt="CuvoTimer unlimited sessions preview"
-            />
+            <div
+              className="origin-bottom-right"
+              style={{
+                transform:
+                  'translate3d(calc(var(--mx) * 5px), calc(var(--my) * 2px), 0) rotate(-3deg)',
+              }}
+            >
+              <PhoneMockup
+                mode={mode}
+                size="heroOuter"
+                subdued
+                imageSrc={isBrutal ? '/media/screens/sessions-retro.png' : '/media/screens/sessions-classic.png'}
+                alt="CuvoTimer unlimited sessions preview"
+              />
+            </div>
           </motion.div>
 
           {/* Inner-Left Receding Flanking Screen */}
           <motion.div
             initial={{ opacity: 0, x: 24, y: 16 }}
-            animate={{ opacity: isBrutal ? 0.62 : 0.48, x: 0, y: 0 }}
+            animate={{ opacity: isBrutal ? 0.9 : 0.82, x: 0, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className={`hidden md:block -mr-8 lg:-mr-10 -translate-y-2 z-10 origin-bottom-right ${
-              isBrutal ? 'saturate-80' : 'blur-[0.8px] brightness-80'
+            className={`hidden md:block translate-y-2 z-10 ${
+              isBrutal ? 'saturate-95' : 'brightness-90'
             }`}
-            style={{
-              transform:
-                'translate3d(calc(var(--mx) * 12px), calc(var(--my) * 5px), 0) rotate(-10deg)',
-            }}
           >
-            <PhoneMockup
-              mode={mode}
-              size="heroSide"
-              subdued
-              imageSrc={isBrutal ? '/media/screens/detail-retro.png' : '/media/screens/detail-classic.png'}
-              alt="CuvoTimer scramble and 2D diagram preview"
-            />
+            <div
+              className="origin-bottom-right"
+              style={{
+                transform:
+                  'translate3d(calc(var(--mx) * 12px), calc(var(--my) * 5px), 0) rotate(-1.5deg)',
+              }}
+            >
+              <PhoneMockup
+                mode={mode}
+                size="heroSide"
+                subdued
+                imageSrc={isBrutal ? '/media/screens/detail-retro.png' : '/media/screens/detail-classic.png'}
+                alt="CuvoTimer scramble and 2D diagram preview"
+              />
+            </div>
           </motion.div>
 
           {/* Center Dominant Hero Live Video Phone */}
@@ -168,85 +176,96 @@ export function Hero({ mode, t }: HeroProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-30"
-            style={{
-              transform: 'translate3d(calc(var(--mx) * 24px), calc(var(--my) * 10px), 0)',
-            }}
           >
-            {/* Tilted Neo-Brutalist Stickers around the Hero Phone */}
-            {isBrutal && (
-              <>
-                <div
-                  aria-hidden="true"
-                  className="hidden sm:block absolute top-6 -right-8 z-40 rotate-3 rounded-xl border-[2.5px] border-[#1D2520] bg-[#D9F369] px-3 py-1 font-mono-num text-[11px] font-extrabold uppercase tracking-wider text-[#1D2520] shadow-[4px_4px_0px_#1D2520]"
-                >
-                  RETRO ENGINE
-                </div>
-                <div
-                  aria-hidden="true"
-                  className="hidden sm:block absolute -left-8 bottom-16 z-40 -rotate-6 rounded-xl border-[2.5px] border-[#1D2520] bg-[#FF907F] px-3 py-1 font-mono-num text-[11px] font-extrabold uppercase text-[#1D2520] shadow-[4px_4px_0px_#1D2520]"
-                >
-                  0.01S PRECISION
-                </div>
-                <div
-                  aria-hidden="true"
-                  className="hidden sm:block absolute -right-8 bottom-28 z-40 rotate-6 rounded-xl border-[2.5px] border-[#1D2520] bg-[#D9CEFF] px-3 py-1 font-mono-num text-[11px] font-extrabold uppercase text-[#1D2520] shadow-[4px_4px_0px_#1D2520]"
-                >
-                  WCA READY
-                </div>
-              </>
-            )}
+            <div
+              style={{
+                transform: 'translate3d(calc(var(--mx) * 24px), calc(var(--my) * 10px), 0)',
+              }}
+            >
+              {/* Tilted Neo-Brutalist Stickers around the Hero Phone */}
+              {isBrutal && (
+                <>
+                  <div
+                    aria-hidden="true"
+                    className="hidden sm:block absolute top-6 -right-5 z-40 rotate-3 rounded-xl border-[2.5px] border-[#1D2520] bg-[#D9F369] px-3 py-1 font-mono-num text-[11px] font-extrabold uppercase tracking-wider text-[#1D2520] shadow-[4px_4px_0px_#1D2520]"
+                  >
+                    RETRO ENGINE
+                  </div>
+                  <div
+                    aria-hidden="true"
+                    className="hidden sm:block absolute -left-5 bottom-16 z-40 -rotate-6 rounded-xl border-[2.5px] border-[#1D2520] bg-[#FF907F] px-3 py-1 font-mono-num text-[11px] font-extrabold uppercase text-[#1D2520] shadow-[4px_4px_0px_#1D2520]"
+                  >
+                    0.01S PRECISION
+                  </div>
+                  <div
+                    aria-hidden="true"
+                    className="hidden sm:block absolute -right-5 bottom-28 z-40 rotate-6 rounded-xl border-[2.5px] border-[#1D2520] bg-[#D9CEFF] px-3 py-1 font-mono-num text-[11px] font-extrabold uppercase text-[#1D2520] shadow-[4px_4px_0px_#1D2520]"
+                  >
+                    WCA READY
+                  </div>
+                </>
+              )}
 
-            <PhoneMockup
-              mode={mode}
-              size="hero"
-              videoSrc={isBrutal ? '/media/videos/timer-retro.mp4' : '/media/videos/timer-classic.mp4'}
-              posterSrc={isBrutal ? '/media/themes/retro-light.png' : '/media/themes/dark.png'}
-              alt="CuvoTimer iOS live timer preview"
-            />
+              <PhoneMockup
+                mode={mode}
+                size="hero"
+                videoSrc={isBrutal ? '/media/videos/timer-retro.mp4' : '/media/videos/timer-classic.mp4'}
+                posterSrc={isBrutal ? '/media/themes/retro-light.png' : '/media/themes/dark.png'}
+                alt="CuvoTimer iOS live timer preview"
+              />
+            </div>
           </motion.div>
 
           {/* Inner-Right Receding Flanking Screen */}
           <motion.div
             initial={{ opacity: 0, x: -24, y: 16 }}
-            animate={{ opacity: isBrutal ? 0.62 : 0.48, x: 0, y: 0 }}
+            animate={{ opacity: isBrutal ? 0.9 : 0.82, x: 0, y: 0 }}
             transition={{ duration: 0.7, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className={`hidden md:block -ml-8 lg:-ml-10 -translate-y-2 z-10 origin-bottom-left ${
-              isBrutal ? 'saturate-80' : 'blur-[0.8px] brightness-80'
+            className={`hidden md:block translate-y-2 z-10 ${
+              isBrutal ? 'saturate-95' : 'brightness-90'
             }`}
-            style={{
-              transform:
-                'translate3d(calc(var(--mx) * 12px), calc(var(--my) * 5px), 0) rotate(10deg)',
-            }}
           >
-            <PhoneMockup
-              mode={mode}
-              size="heroSide"
-              subdued
-              imageSrc={isBrutal ? '/media/screens/stats-retro.png' : '/media/screens/stats-classic.png'}
-              alt="CuvoTimer statistics and averages preview"
-            />
+            <div
+              className="origin-bottom-left"
+              style={{
+                transform:
+                  'translate3d(calc(var(--mx) * 12px), calc(var(--my) * 5px), 0) rotate(1.5deg)',
+              }}
+            >
+              <PhoneMockup
+                mode={mode}
+                size="heroSide"
+                subdued
+                imageSrc={isBrutal ? '/media/screens/stats-retro.png' : '/media/screens/stats-classic.png'}
+                alt="CuvoTimer statistics and averages preview"
+              />
+            </div>
           </motion.div>
 
           {/* Far-Right Outer Flanking Screen */}
           <motion.div
             initial={{ opacity: 0, x: -36, y: 24 }}
-            animate={{ opacity: isBrutal ? 0.34 : 0.24, x: 0, y: 0 }}
+            animate={{ opacity: isBrutal ? 0.78 : 0.66, x: 0, y: 0 }}
             transition={{ duration: 0.75, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className={`hidden xl:block -ml-9 -translate-y-4 z-0 origin-bottom-left ${
-              isBrutal ? 'saturate-50' : 'blur-[2px] brightness-65'
+            className={`hidden xl:block translate-y-4 z-0 ${
+              isBrutal ? 'saturate-[0.85]' : 'blur-[0.5px] brightness-85'
             }`}
-            style={{
-              transform:
-                'translate3d(calc(var(--mx) * 5px), calc(var(--my) * 2px), 0) rotate(18deg)',
-            }}
           >
-            <PhoneMockup
-              mode={mode}
-              size="heroOuter"
-              subdued
-              imageSrc={isBrutal ? '/media/screens/room-retro-timer.png' : '/media/screens/room-classic-timer.png'}
-              alt="CuvoTimer live online rooms preview"
-            />
+            <div
+              className="origin-bottom-left"
+              style={{
+                transform:
+                  'translate3d(calc(var(--mx) * 5px), calc(var(--my) * 2px), 0) rotate(3deg)',
+              }}
+            >
+              <PhoneMockup
+                mode={mode}
+                size="heroOuter"
+                subdued
+                imageSrc={isBrutal ? '/media/screens/room-retro-timer.png' : '/media/screens/room-classic-timer.png'}
+                alt="CuvoTimer live online rooms preview"
+              />
+            </div>
           </motion.div>
         </div>
       </div>
