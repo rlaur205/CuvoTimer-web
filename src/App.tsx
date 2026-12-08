@@ -65,7 +65,7 @@ export function App() {
           t={t}
         />
         <main>
-          <Hero mode={mode} onToggleMode={toggleMode} t={t} />
+          <Hero mode={mode} t={t} />
           <InteractiveTimer mode={mode} t={t} />
           <ThemeShowcase mode={mode} onToggleMode={toggleMode} lang={lang} t={t} />
           <FeaturesBento mode={mode} t={t} />

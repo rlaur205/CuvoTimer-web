@@ -11,177 +11,177 @@ interface CompeteSectionProps {
 export function CompeteSection({ mode, t }: CompeteSectionProps) {
   const isBrutal = mode === 'brutal';
   const [activeTab, setActiveTab] = useState<'rooms' | 'tournament'>('rooms');
+  const [screenIndex, setScreenIndex] = useState(0);
 
   const content = activeTab === 'rooms' ? t.compete.rooms : t.compete.tournament;
+  const screenLabels = activeTab === 'rooms' ? t.compete.roomsScreens : t.compete.tournamentScreens;
+
+  const handleTabChange = (next: 'rooms' | 'tournament') => {
+    setActiveTab(next);
+    setScreenIndex(0);
+  };
+
+  const phoneMedia = (() => {
+    if (activeTab === 'rooms') {
+      if (screenIndex === 0) {
+        return {
+          videoSrc: !isBrutal ? '/media/videos/room-classic.mp4' : undefined,
+          imageSrc: isBrutal ? '/media/screens/room-retro-timer.png' : undefined,
+          posterSrc: '/media/screens/room-classic-timer.png',
+          alt: 'CuvoTimer private online room',
+        };
+      }
+      return {
+        imageSrc: isBrutal
+          ? '/media/screens/room-retro-done.png'
+          : '/media/screens/room-classic-done.png',
+        alt: 'CuvoTimer private room finished round',
+      };
+    }
+
+    const tournamentImages = [
+      '/media/screens/comp-timer.png',
+      '/media/screens/comp-config.png',
+      '/media/screens/comp-result.png',
+    ];
+    return {
+      imageSrc: tournamentImages[screenIndex] ?? tournamentImages[0],
+      alt: 'CuvoTimer tournament simulator',
+    };
+  })();
 
   return (
-    <section id="compete" className="py-14 sm:py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-8">
+    <section id="compete" className="py-16 sm:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="max-w-2xl">
-            <span
-              className={`inline-block text-xs font-mono-num font-bold uppercase tracking-widest ${
-                isBrutal
-                  ? 'rounded-sm border-[2.5px] border-[#1D2520] bg-[#FF907F] px-3 py-1 text-[#1D2520] shadow-[4px_4px_0px_#1D2520]'
-                  : 'text-[#4A8BFF]'
-              }`}
-            >
-              {t.compete.eyebrow}
-            </span>
-            <h2 className={`mt-4 text-3xl sm:text-5xl font-bold tracking-tight ${isBrutal ? 'uppercase' : ''}`}>
+          <div className="max-w-xl">
+            <div className="inline-flex items-center gap-2 text-xs font-medium text-[var(--fg-secondary)]">
+              <span
+                className={`h-1.5 w-1.5 rounded-[2px] ${
+                  isBrutal ? 'bg-[#1D2520]' : 'bg-[#4A8BFF]'
+                }`}
+              />
+              <span>{t.compete.eyebrow}</span>
+            </div>
+            <h2 className="mt-2.5 text-3xl sm:text-5xl font-medium tracking-tight text-[var(--fg)]">
               {t.compete.title}
             </h2>
-            <p className={`mt-3 text-base sm:text-lg ${isBrutal ? 'text-[#53574F]' : 'text-[#9AA4B2]'}`}>
+            <p className="mt-3 text-base sm:text-lg text-[var(--fg-secondary)]">
               {t.compete.subtitle}
             </p>
           </div>
 
           {/* Tab Switcher */}
           <div
-            className={`inline-flex p-1.5 self-start ${
+            className={`inline-flex p-1 self-start ${
               isBrutal
-                ? 'rounded-sm border-[2.5px] border-[#1D2520] bg-[#FFFBEE] shadow-[5px_5px_0px_#1D2520]'
-                : 'rounded-full border border-white/14 bg-white/5 backdrop-blur-md'
+                ? 'rounded-xl border-2 border-[#1D2520] bg-[#FFFBEE] shadow-[3px_3px_0px_#1D2520]'
+                : 'rounded-xl border border-[rgba(238,242,248,0.1)] bg-[#111620]'
             }`}
           >
             <button
               type="button"
-              onClick={() => setActiveTab('rooms')}
-              className={`inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
-                isBrutal ? 'rounded-sm font-mono-num uppercase' : 'rounded-full'
-              } ${
+              onClick={() => handleTabChange('rooms')}
+              className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                 activeTab === 'rooms'
                   ? isBrutal
-                    ? 'bg-[#D9F369] text-[#1D2520] border-2 border-[#1D2520]'
-                    : 'bg-white text-[#070A0F]'
+                    ? 'bg-[#D9F369] text-[#1D2520] border border-[#1D2520]'
+                    : 'bg-[#EEF2F8] text-[#090C12]'
                   : isBrutal
-                  ? 'text-[#53574F] hover:text-[#1D2520]'
-                  : 'text-[#9AA4B2] hover:text-white'
+                  ? 'text-[#4A524C] hover:text-[#1D2520]'
+                  : 'text-[#9BA6B8] hover:text-[#EEF2F8]'
               }`}
             >
-              <Users className="h-4 w-4" />
+              <Users className="h-4 w-4 stroke-[1.5]" />
               <span>{t.compete.tabs.rooms}</span>
             </button>
             <button
               type="button"
-              onClick={() => setActiveTab('tournament')}
-              className={`inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
-                isBrutal ? 'rounded-sm font-mono-num uppercase' : 'rounded-full'
-              } ${
+              onClick={() => handleTabChange('tournament')}
+              className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                 activeTab === 'tournament'
                   ? isBrutal
-                    ? 'bg-[#FFD269] text-[#1D2520] border-2 border-[#1D2520]'
-                    : 'bg-white text-[#070A0F]'
+                    ? 'bg-[#FFD269] text-[#1D2520] border border-[#1D2520]'
+                    : 'bg-[#EEF2F8] text-[#090C12]'
                   : isBrutal
-                  ? 'text-[#53574F] hover:text-[#1D2520]'
-                  : 'text-[#9AA4B2] hover:text-white'
+                  ? 'text-[#4A524C] hover:text-[#1D2520]'
+                  : 'text-[#9BA6B8] hover:text-[#EEF2F8]'
               }`}
             >
-              <Trophy className="h-4 w-4" />
+              <Trophy className="h-4 w-4 stroke-[1.5]" />
               <span>{t.compete.tabs.tournament}</span>
             </button>
           </div>
         </div>
 
         {/* Content Card */}
-        <div className="glass-surface mt-10 overflow-hidden">
-          {isBrutal && (
-            <div className="flex items-center justify-between border-b-[3px] border-[#1D2520] bg-[#D9CEFF] px-6 py-2.5">
-              <span className="font-mono-num text-xs font-extrabold uppercase tracking-wider text-[#1D2520]">
-                {activeTab === 'rooms' ? 'MODE // ONLINE ROOMS' : 'MODE // WCA TOURNAMENT'}
-              </span>
-              <span className="rounded-sm border-2 border-[#1D2520] bg-[#FFFBEE] px-2 py-0.5 font-mono-num text-[11px] font-extrabold text-[#1D2520]">
+        <div className="cuvo-surface mt-10 p-6 sm:p-10">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <span
+                className={`inline-block px-2.5 py-1 text-xs font-medium ${
+                  isBrutal
+                    ? 'rounded-lg border-2 border-[#1D2520] bg-[#D9CEFF] text-[#1D2520]'
+                    : 'rounded-md border border-[rgba(74,139,255,0.3)] bg-[rgba(74,139,255,0.12)] text-[#8AB4FF]'
+                }`}
+              >
                 {content.badge}
               </span>
-            </div>
-          )}
 
-          <div className="grid grid-cols-1 items-center gap-7 p-5 sm:p-7 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              {!isBrutal && (
-                <span className="inline-block px-3 py-1 text-[11px] font-mono-num font-bold uppercase tracking-wider rounded-full border border-[#4A8BFF]/40 bg-[#4A8BFF]/15 text-[#9EC0FF]">
-                  {content.badge}
-                </span>
-              )}
-              <h3 className={`text-2xl sm:text-4xl font-bold tracking-tight ${isBrutal ? 'uppercase' : 'mt-4'}`}>
+              <h3 className="mt-4 text-2xl sm:text-4xl font-medium tracking-tight text-[var(--fg)]">
                 {content.headline}
               </h3>
-              <p className={`mt-3 text-base leading-relaxed ${isBrutal ? 'text-[#53574F]' : 'text-[#9AA4B2]'}`}>
+              <p className="mt-3 text-base leading-relaxed text-[var(--fg-secondary)]">
                 {content.desc}
               </p>
 
               <ul className="mt-6 space-y-3">
                 {content.points.map((pt) => (
-                  <li key={pt} className="flex items-center gap-3 text-sm sm:text-base font-medium">
-                    <span
-                      className={`flex h-6 w-6 shrink-0 items-center justify-center ${
-                        isBrutal
-                          ? 'rounded-sm border-2 border-[#1D2520] bg-[#D9F369] text-[#1D2520]'
-                          : 'rounded-full bg-[#4A8BFF]/20 text-[#4A8BFF]'
+                  <li key={pt} className="flex items-center gap-3 text-sm sm:text-base text-[var(--fg)]">
+                    <Check
+                      className={`h-4 w-4 shrink-0 stroke-[1.75] ${
+                        isBrutal ? 'text-[#1D2520]' : 'text-[#4A8BFF]'
                       }`}
-                    >
-                      <Check className="h-3.5 w-3.5 stroke-[2.5]" />
-                    </span>
+                    />
                     <span>{pt}</span>
                   </li>
                 ))}
               </ul>
 
-              {/* Cropped Secondary Previews (no iOS status bar) */}
-              <div className="mt-6 flex items-center gap-3">
-                <img
-                  src={
-                    activeTab === 'rooms'
-                      ? isBrutal
-                        ? '/media/screens-cropped/room-retro-done.png'
-                        : '/media/screens-cropped/room-classic-done.png'
-                      : '/media/screens-cropped/comp-result.png'
-                  }
-                  alt={content.headline}
-                  loading="lazy"
-                  className={`h-24 w-auto object-cover ${
-                    isBrutal
-                      ? 'rounded-sm border-[2.5px] border-[#1D2520] shadow-[4px_4px_0px_#1D2520]'
-                      : 'rounded-xl border border-white/14'
-                  }`}
-                />
-                <img
-                  src={
-                    activeTab === 'rooms'
-                      ? isBrutal
-                        ? '/media/screens-cropped/room-retro-timer.png'
-                        : '/media/screens-cropped/room-classic-timer.png'
-                      : '/media/screens-cropped/comp-config.png'
-                  }
-                  alt={content.headline}
-                  loading="lazy"
-                  className={`h-24 w-auto object-cover ${
-                    isBrutal
-                      ? 'rounded-sm border-[2.5px] border-[#1D2520] shadow-[4px_4px_0px_#1D2520]'
-                      : 'rounded-xl border border-white/14'
-                  }`}
-                />
+              {/* Interactive Screen Selector for the main Phone */}
+              <div className="mt-8 flex flex-wrap items-center gap-2">
+                {screenLabels.map((label, idx) => {
+                  const active = screenIndex === idx;
+                  return (
+                    <button
+                      key={label}
+                      type="button"
+                      onClick={() => setScreenIndex(idx)}
+                      className={`cuvo-btn h-9 px-3.5 text-xs font-medium cursor-pointer ${
+                        active
+                          ? isBrutal
+                            ? 'bg-[#D9F369] text-[#1D2520]'
+                            : 'bg-[#EEF2F8] text-[#090C12]'
+                          : isBrutal
+                          ? 'bg-[#F6F0DD] text-[#1D2520]'
+                          : 'border border-[rgba(238,242,248,0.12)] bg-[#181F2D] text-[#9BA6B8] hover:text-[#EEF2F8]'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
             <div className="lg:col-span-6 flex justify-center">
-              {activeTab === 'rooms' ? (
-                <PhoneMockup
-                  mode={mode}
-                  videoSrc={!isBrutal ? '/media/videos/room-classic.mp4' : undefined}
-                  imageSrc={isBrutal ? '/media/screens/room-retro-timer.png' : undefined}
-                  posterSrc="/media/screens/room-classic-timer.png"
-                  alt="CuvoTimer private online room"
-                  stampLabel={isBrutal ? 'ONLINE ROOM' : undefined}
-                />
-              ) : (
-                <PhoneMockup
-                  mode={mode}
-                  imageSrc="/media/screens/comp-timer.png"
-                  alt="CuvoTimer tournament simulator"
-                  stampLabel={isBrutal ? 'WCA SIM' : undefined}
-                />
-              )}
+              <PhoneMockup
+                mode={mode}
+                videoSrc={phoneMedia.videoSrc}
+                imageSrc={phoneMedia.imageSrc}
+                posterSrc={phoneMedia.posterSrc}
+                alt={phoneMedia.alt}
+              />
             </div>
           </div>
         </div>

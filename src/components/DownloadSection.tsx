@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Check, Smartphone, Bell } from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { DesignMode, Translations } from '../i18n/translations';
 import { LINKS } from '../config/links';
 
@@ -35,207 +35,172 @@ export function DownloadSection({ mode, t }: DownloadSectionProps) {
   };
 
   return (
-    <section id="download" className="py-14 sm:py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <div className="text-center max-w-2xl mx-auto">
-          <span
-            className={`inline-block text-xs font-mono-num font-bold uppercase tracking-widest ${
-              isBrutal
-                ? 'rounded-sm border-[2.5px] border-[#1D2520] bg-[#D9F369] px-3 py-1 text-[#1D2520] shadow-[4px_4px_0px_#1D2520]'
-                : 'text-[#4A8BFF]'
-            }`}
-          >
-            {t.download.eyebrow}
-          </span>
-          <h2 className={`mt-4 text-3xl sm:text-5xl font-bold tracking-tight ${isBrutal ? 'uppercase' : ''}`}>
+    <section id="download" className="py-16 sm:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-8">
+        <div className="text-center max-w-xl mx-auto">
+          <div className="inline-flex items-center gap-2 text-xs font-medium text-[var(--fg-secondary)]">
+            <span
+              className={`h-1.5 w-1.5 rounded-[2px] ${
+                isBrutal ? 'bg-[#1D2520]' : 'bg-[#4A8BFF]'
+              }`}
+            />
+            <span>{t.download.eyebrow}</span>
+          </div>
+          <h2 className="mt-2.5 text-3xl sm:text-5xl font-medium tracking-tight text-[var(--fg)]">
             {t.download.title}
           </h2>
-          <p className={`mt-3 text-base sm:text-lg ${isBrutal ? 'text-[#53574F]' : 'text-[#9AA4B2]'}`}>
+          <p className="mt-3 text-base sm:text-lg text-[var(--fg-secondary)]">
             {t.download.subtitle}
           </p>
         </div>
 
-        <div className="mt-9 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* iOS Card */}
-          <div className="glass-surface overflow-hidden flex flex-col justify-between">
-            {isBrutal && (
-              <div className="flex items-center justify-between border-b-[3px] border-[#1D2520] bg-[#D9F369] px-6 py-2.5">
-                <span className="font-mono-num text-xs font-extrabold uppercase tracking-wider text-[#1D2520]">
-                  {t.download.ios.brutalBanner}
-                </span>
-                <Smartphone className="h-4 w-4 text-[#1D2520]" />
-              </div>
-            )}
+          <div className="cuvo-surface p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div>
+              <span
+                className={`inline-block px-2.5 py-1 text-xs font-medium ${
+                  isBrutal
+                    ? 'rounded-lg border-2 border-[#1D2520] bg-[#D9F369] text-[#1D2520]'
+                    : 'rounded-md border border-[rgba(74,139,255,0.3)] bg-[rgba(74,139,255,0.12)] text-[#8AB4FF]'
+                }`}
+              >
+                {t.download.ios.badge}
+              </span>
 
-            <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
-              <div>
-                {!isBrutal && (
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="inline-block px-3 py-1 text-[11px] font-mono-num font-bold uppercase tracking-wider rounded-full border border-[#4A8BFF]/40 bg-[#4A8BFF]/15 text-[#9EC0FF]">
-                      {t.download.ios.badge}
-                    </span>
-                    <Smartphone className="h-5 w-5 opacity-70" />
-                  </div>
-                )}
+              <h3 className="mt-4 text-2xl sm:text-3xl font-medium tracking-tight text-[var(--fg)]">
+                {t.download.ios.title}
+              </h3>
+              <p className="mt-2 text-sm sm:text-base leading-relaxed text-[var(--fg-secondary)]">
+                {t.download.ios.desc}
+              </p>
 
-                <h3 className={`text-2xl sm:text-3xl font-bold tracking-tight ${isBrutal ? 'uppercase' : 'mt-4'}`}>
-                  {t.download.ios.title}
-                </h3>
-                <p
-                  className={`mt-2 text-sm sm:text-base leading-relaxed ${
-                    isBrutal ? 'text-[#53574F]' : 'text-[#9AA4B2]'
+              <ul className="mt-5 space-y-2.5">
+                {t.download.ios.specs.map((spec) => (
+                  <li key={spec} className="flex items-center gap-2.5 text-sm text-[var(--fg)]">
+                    <Check
+                      className={`h-4 w-4 shrink-0 stroke-[1.75] ${
+                        isBrutal ? 'text-[#1D2520]' : 'text-[#4A8BFF]'
+                      }`}
+                    />
+                    <span>{spec}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              {LINKS.iosAppStoreUrl ? (
+                <a
+                  href={LINKS.iosAppStoreUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`cuvo-btn inline-flex h-11 items-center gap-2 px-6 text-sm font-medium ${
+                    isBrutal
+                      ? 'bg-[#D9F369] text-[#1D2520]'
+                      : 'bg-[#EEF2F8] text-[#090C12] hover:bg-white'
                   }`}
                 >
-                  {t.download.ios.desc}
+                  <span>{t.download.ios.primaryBtn}</span>
+                  <ArrowUpRight className="h-4 w-4 stroke-[1.75]" />
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setIosNotice((v) => !v)}
+                  className={`cuvo-btn inline-flex h-11 items-center gap-2 px-6 text-sm font-medium cursor-pointer ${
+                    isBrutal
+                      ? 'bg-[#D9F369] text-[#1D2520]'
+                      : 'bg-[#EEF2F8] text-[#090C12] hover:bg-white'
+                  }`}
+                >
+                  <span>{t.download.ios.primaryBtn}</span>
+                  <ArrowUpRight className="h-4 w-4 stroke-[1.75]" />
+                </button>
+              )}
+
+              {iosNotice && !LINKS.iosAppStoreUrl && (
+                <p
+                  className={`mt-3 text-xs font-mono-num ${
+                    isBrutal ? 'text-[#1D2520]' : 'text-[#8AB4FF]'
+                  }`}
+                >
+                  {t.download.ios.comingSoonNote}
                 </p>
-
-                <ul className="mt-5 space-y-2">
-                  {t.download.ios.specs.map((spec) => (
-                    <li key={spec} className="flex items-center gap-2.5 text-sm font-medium">
-                      <span
-                        className={`flex h-5 w-5 shrink-0 items-center justify-center ${
-                          isBrutal
-                            ? 'rounded-sm border-2 border-[#1D2520] bg-[#A8E7CB] text-[#1D2520]'
-                            : 'rounded-full bg-[#4A8BFF]/20 text-[#4A8BFF]'
-                        }`}
-                      >
-                        <Check className="h-3 w-3 stroke-[2.5]" />
-                      </span>
-                      <span>{spec}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="mt-6">
-                {LINKS.iosAppStoreUrl ? (
-                  <a
-                    href={LINKS.iosAppStoreUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={`brutal-btn inline-flex items-center gap-2 px-6 py-3 text-sm font-bold ${
-                      isBrutal
-                        ? 'bg-[#D9F369] text-[#1D2520] uppercase font-mono-num'
-                        : 'bg-white text-[#070A0F] hover:bg-[#E8EEF8]'
-                    }`}
-                  >
-                    <span>{t.download.ios.primaryBtn}</span>
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setIosNotice((v) => !v)}
-                    className={`brutal-btn inline-flex items-center gap-2 px-6 py-3 text-sm font-bold cursor-pointer ${
-                      isBrutal
-                        ? 'bg-[#D9F369] text-[#1D2520] uppercase font-mono-num'
-                        : 'bg-white text-[#070A0F] hover:bg-[#E8EEF8]'
-                    }`}
-                  >
-                    <span>{t.download.ios.primaryBtn}</span>
-                    <ArrowUpRight className="h-4 w-4" />
-                  </button>
-                )}
-
-                {iosNotice && !LINKS.iosAppStoreUrl && (
-                  <p
-                    className={`mt-3 text-xs font-mono-num font-semibold ${
-                      isBrutal ? 'text-[#1D2520]' : 'text-[#9EC0FF]'
-                    }`}
-                  >
-                    {t.download.ios.comingSoonNote}
-                  </p>
-                )}
-              </div>
+              )}
             </div>
           </div>
 
           {/* Android Card */}
-          <div className="glass-surface overflow-hidden flex flex-col justify-between">
-            {isBrutal && (
-              <div className="brutal-stripes border-b-[3px] border-[#1D2520] px-6 py-2 flex items-center justify-between">
-                <span className="border-2 border-[#1D2520] bg-[#FFD269] px-2.5 py-0.5 font-mono-num text-[11px] font-extrabold uppercase tracking-wider text-[#1D2520]">
-                  {t.download.android.badge}
-                </span>
-                <Bell className="h-4 w-4 bg-[#FFD269] p-0.5 border border-[#1D2520] text-[#1D2520]" />
-              </div>
-            )}
+          <div className="cuvo-surface p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div>
+              <span
+                className={`inline-block px-2.5 py-1 text-xs font-medium ${
+                  isBrutal
+                    ? 'rounded-lg border-2 border-[#1D2520] bg-[#D9CEFF] text-[#1D2520]'
+                    : 'rounded-md border border-[rgba(238,242,248,0.1)] bg-[#181F2D] text-[#9BA6B8]'
+                }`}
+              >
+                {t.download.android.badge}
+              </span>
 
-            <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
-              <div>
-                {!isBrutal && (
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="inline-block px-3 py-1 text-[11px] font-mono-num font-bold uppercase tracking-wider rounded-full border border-white/14 bg-white/6 text-[#E2E8F0]">
-                      {t.download.android.badge}
-                    </span>
-                    <Bell className="h-5 w-5 opacity-70" />
-                  </div>
-                )}
+              <h3 className="mt-4 text-2xl sm:text-3xl font-medium tracking-tight text-[var(--fg)]">
+                {t.download.android.title}
+              </h3>
+              <p className="mt-2 text-sm sm:text-base leading-relaxed text-[var(--fg-secondary)]">
+                {t.download.android.desc}
+              </p>
+            </div>
 
-                <h3 className={`text-2xl sm:text-3xl font-bold tracking-tight ${isBrutal ? 'uppercase' : 'mt-4'}`}>
-                  {t.download.android.title}
-                </h3>
-                <p
-                  className={`mt-2 text-sm sm:text-base leading-relaxed ${
-                    isBrutal ? 'text-[#53574F]' : 'text-[#9AA4B2]'
+            <div>
+              <form onSubmit={handleWaitlist} className="flex flex-col sm:flex-row gap-2.5">
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (status !== 'idle') setStatus('idle');
+                  }}
+                  placeholder={t.download.android.placeholder}
+                  aria-label={t.download.android.placeholder}
+                  className={`h-11 flex-1 px-4 text-sm outline-none transition-colors ${
+                    isBrutal
+                      ? 'rounded-xl border-2 border-[#1D2520] bg-[#F6F0DD] text-[#1D2520] placeholder:text-[#676F69] font-mono-num focus-visible:ring-2 focus-visible:ring-[#1D2520]'
+                      : 'rounded-[10px] border border-[rgba(238,242,248,0.12)] bg-[#090C12] text-[#EEF2F8] placeholder:text-[#6E7A8E] focus:border-[#4A8BFF]'
+                  }`}
+                />
+                <button
+                  type="submit"
+                  className={`cuvo-btn h-11 px-5 text-sm font-medium whitespace-nowrap cursor-pointer ${
+                    isBrutal
+                      ? 'bg-[#D9CEFF] text-[#1D2520]'
+                      : 'bg-[#4A8BFF] text-white hover:bg-[#3A7BF0]'
                   }`}
                 >
-                  {t.download.android.desc}
+                  {t.download.android.submitBtn}
+                </button>
+              </form>
+
+              {status === 'saved' && (
+                <p
+                  className={`mt-3 text-xs font-mono-num ${
+                    isBrutal ? 'text-[#16A34A]' : 'text-[#4CC38A]'
+                  }`}
+                >
+                  {t.download.android.successMsg}
                 </p>
-              </div>
-
-              <div className="mt-6">
-                <form onSubmit={handleWaitlist} className="flex flex-col sm:flex-row gap-2.5">
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => {
-                      setEmail(e.target.value);
-                      if (status !== 'idle') setStatus('idle');
-                    }}
-                    placeholder={t.download.android.placeholder}
-                    aria-label={t.download.android.placeholder}
-                    className={`flex-1 px-4 py-3 text-sm outline-none ${
-                      isBrutal
-                        ? 'rounded-sm border-[2.5px] border-[#1D2520] bg-[#F6F0DD] text-[#1D2520] placeholder:text-[#53574F] font-mono-num'
-                        : 'rounded-full border border-white/14 bg-black/35 text-white placeholder:text-[#6B7685] focus:border-[#4A8BFF]'
-                    }`}
-                  />
-                  <button
-                    type="submit"
-                    className={`brutal-btn px-6 py-3 text-sm font-bold whitespace-nowrap cursor-pointer ${
-                      isBrutal
-                        ? 'bg-[#D9CEFF] text-[#1D2520] uppercase font-mono-num'
-                        : 'bg-[#4A8BFF] text-white hover:bg-[#3A7BF0]'
-                    }`}
-                  >
-                    {t.download.android.submitBtn}
-                  </button>
-                </form>
-
-                {status === 'saved' && (
-                  <p
-                    className={`mt-3 text-xs font-mono-num font-semibold ${
-                      isBrutal ? 'text-[#127A4B]' : 'text-[#34D399]'
-                    }`}
-                  >
-                    {t.download.android.successMsg}
-                  </p>
-                )}
-                {status === 'error' && (
-                  <p
-                    className={`mt-3 text-xs font-mono-num font-semibold ${
-                      isBrutal ? 'text-[#D6321E]' : 'text-[#FF6B6B]'
-                    }`}
-                  >
-                    {t.download.android.errorMsg}
-                  </p>
-                )}
-
-                <p className={`mt-3 text-xs ${isBrutal ? 'text-[#53574F]' : 'text-[#7F8A99]'}`}>
-                  {t.download.android.note}
+              )}
+              {status === 'error' && (
+                <p
+                  className={`mt-3 text-xs font-mono-num ${
+                    isBrutal ? 'text-[#DC2626]' : 'text-[#E5484D]'
+                  }`}
+                >
+                  {t.download.android.errorMsg}
                 </p>
-              </div>
+              )}
+
+              <p className="mt-3 text-xs text-[var(--fg-muted)]">{t.download.android.note}</p>
             </div>
           </div>
         </div>

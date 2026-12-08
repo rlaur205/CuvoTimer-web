@@ -160,204 +160,178 @@ export function InteractiveTimer({ mode, t }: InteractiveTimerProps) {
   const timeColorClass =
     phase === 'holding'
       ? isBrutal
-        ? 'text-[#D6321E]'
-        : 'text-[#FF6B6B]'
+        ? 'text-[#DC2626]'
+        : 'text-[#E5484D]'
       : phase === 'ready'
       ? isBrutal
-        ? 'text-[#127A4B]'
-        : 'text-[#34D399]'
+        ? 'text-[#16A34A]'
+        : 'text-[#4CC38A]'
       : isBrutal
       ? 'text-[#1D2520]'
-      : 'text-white';
-
-  const statusText =
-    phase === 'holding'
-      ? t.sandbox.holdMore
-      : phase === 'ready'
-      ? t.sandbox.releaseReady
-      : phase === 'running'
-      ? t.sandbox.running
-      : padFocused
-      ? t.sandbox.holdPrompt
-      : `${t.sandbox.holdPrompt} · ${t.sandbox.spacebarHint}`;
+      : 'text-[#EEF2F8]';
 
   return (
-    <section id="try-timer" className="relative py-8 sm:py-10">
+    <section id="try-timer" className="py-16 sm:py-24">
       <div className="mx-auto max-w-5xl px-4 sm:px-8">
-        <div className="glass-surface overflow-hidden">
-          {/* Retro OS Window Chrome in Brutal Mode */}
-          {isBrutal && (
-            <div className="flex items-center justify-between border-b-[3px] border-[#1D2520] bg-[#1D2520] px-4 py-2.5 text-[#F6F0DD]">
-              <div className="flex items-center gap-2">
-                <span className="h-3 w-3 border border-[#1D2520] bg-[#FF907F]" />
-                <span className="h-3 w-3 border border-[#1D2520] bg-[#FFD269]" />
-                <span className="h-3 w-3 border border-[#1D2520] bg-[#D9F369]" />
-                <span className="ml-2 font-mono-num text-xs font-bold tracking-wider">
-                  {t.sandbox.windowTitle}
-                </span>
-              </div>
-              <span className="font-mono-num text-[11px] font-bold text-[#D9F369]">READY</span>
-            </div>
-          )}
-
-          <div className="p-5 sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
+        <div className="cuvo-surface p-5 sm:p-8">
+          {/* Header */}
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs font-medium text-[var(--fg-secondary)]">
                 <span
-                  className={`inline-block text-[11px] font-mono-num font-bold uppercase tracking-widest ${
-                    isBrutal
-                      ? 'rounded-sm border-2 border-[#1D2520] bg-[#FFD269] px-2.5 py-0.5 text-[#1D2520]'
-                      : 'text-[#4A8BFF]'
+                  className={`h-1.5 w-1.5 rounded-[2px] ${
+                    isBrutal ? 'bg-[#1D2520]' : 'bg-[#4A8BFF]'
                   }`}
-                >
-                  {t.sandbox.eyebrow}
-                </span>
-                <h2
-                  className={`mt-1.5 text-xl sm:text-2xl font-bold tracking-tight ${
-                    isBrutal ? 'uppercase' : ''
-                  }`}
-                >
-                  {t.sandbox.title}
-                </h2>
+                />
+                <span>{t.sandbox.eyebrow}</span>
               </div>
+              <h2 className="mt-2 text-2xl sm:text-3xl font-medium tracking-tight text-[var(--fg)]">
+                {t.sandbox.title}
+              </h2>
+            </div>
 
+            <button
+              type="button"
+              onClick={() => setScramble(generate3x3Scramble())}
+              className={`cuvo-btn inline-flex h-9 items-center gap-2 px-3.5 text-xs font-medium cursor-pointer ${
+                isBrutal
+                  ? 'bg-[#D9CEFF] text-[#1D2520]'
+                  : 'border border-[rgba(238,242,248,0.12)] bg-[#181F2D] text-[#EEF2F8] hover:bg-[#20293B]'
+              }`}
+            >
+              <RefreshCw className="h-3.5 w-3.5 stroke-[1.5]" />
+              <span>{t.sandbox.newScramble}</span>
+            </button>
+          </div>
+
+          {/* Scramble Bar */}
+          <div
+            className={`mt-6 px-4 py-3 text-center font-mono-num text-sm sm:text-base font-medium tracking-wide ${
+              isBrutal
+                ? 'rounded-2xl border-2 border-[#1D2520] bg-[#D9CEFF] text-[#1D2520] shadow-[3px_3px_0px_#1D2520]'
+                : 'rounded-xl border border-[rgba(238,242,248,0.08)] bg-[#0C1018] text-[#EEF2F8]'
+            }`}
+          >
+            {scramble}
+          </div>
+
+          {/* Interactive Pad */}
+          <div
+            role="button"
+            tabIndex={0}
+            aria-label={t.sandbox.holdPrompt}
+            onFocus={() => setPadFocused(true)}
+            onBlur={() => setPadFocused(false)}
+            onKeyDown={handleKeyDown}
+            onKeyUp={handleKeyUp}
+            onPointerDown={(e) => {
+              e.currentTarget.focus();
+              startHolding();
+            }}
+            onPointerUp={releaseHold}
+            onPointerCancel={releaseHold}
+            className={`mt-4 flex flex-col items-center justify-center py-10 sm:py-12 px-4 select-none cursor-pointer touch-none outline-none transition-[background-color,border-color] duration-150 ${
+              isBrutal
+                ? 'rounded-2xl border-2 border-[#1D2520] bg-[#F6F0DD] focus-visible:ring-2 focus-visible:ring-[#1D2520]'
+                : 'rounded-xl border border-[rgba(238,242,248,0.08)] bg-[#090C12] hover:border-[rgba(238,242,248,0.16)] focus-visible:ring-2 focus-visible:ring-[#4A8BFF]'
+            }`}
+          >
+            <div
+              className={`font-mono-num font-medium tracking-[-0.03em] transition-colors duration-150 ${timeColorClass}`}
+              style={{ fontSize: 'clamp(3.5rem, 8.5vw, 6rem)', lineHeight: 1 }}
+            >
+              {displayTime}
+            </div>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5 text-xs sm:text-sm text-[var(--fg-secondary)]">
+              {phase === 'holding' ? (
+                <span>{t.sandbox.holdMore}</span>
+              ) : phase === 'ready' ? (
+                <span>{t.sandbox.releaseReady}</span>
+              ) : phase === 'running' ? (
+                <span>{t.sandbox.running}</span>
+              ) : (
+                <>
+                  <span>{t.sandbox.holdPrompt}</span>
+                  <kbd
+                    className={`rounded-md px-1.5 py-0.5 font-mono-num text-[11px] font-medium ${
+                      isBrutal
+                        ? 'border border-[#1D2520] bg-[#FFFBEE] text-[#1D2520]'
+                        : 'border border-[rgba(238,242,248,0.14)] bg-[#181F2D] text-[#EEF2F8]'
+                    }`}
+                  >
+                    Space
+                  </kbd>
+                  {!padFocused && (
+                    <span className="text-[var(--fg-muted)]">· {t.sandbox.spacebarHint}</span>
+                  )}
+                </>
+              )}
+            </div>
+          </div>
+
+          {/* Bottom Controls + Stats */}
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => setScramble(generate3x3Scramble())}
-                className={`brutal-btn inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-mono-num font-bold cursor-pointer ${
+                disabled={!solves.length}
+                onClick={() => toggleLastPenalty('+2')}
+                className={`cuvo-btn h-9 px-3.5 text-xs font-mono-num font-medium cursor-pointer disabled:opacity-40 ${
                   isBrutal
-                    ? 'bg-[#D9CEFF] text-[#1D2520] uppercase'
-                    : 'border border-white/14 bg-white/6 text-[#E2E8F0] hover:bg-white/12'
+                    ? 'bg-[#FFD269] text-[#1D2520]'
+                    : 'border border-[rgba(238,242,248,0.12)] bg-[#181F2D] text-[#EEF2F8] hover:bg-[#20293B]'
                 }`}
               >
-                <RefreshCw className="h-3.5 w-3.5" />
-                <span>{t.sandbox.newScramble}</span>
+                +2
+              </button>
+              <button
+                type="button"
+                disabled={!solves.length}
+                onClick={() => toggleLastPenalty('DNF')}
+                className={`cuvo-btn h-9 px-3.5 text-xs font-mono-num font-medium cursor-pointer disabled:opacity-40 ${
+                  isBrutal
+                    ? 'bg-[#FF907F] text-[#1D2520]'
+                    : 'border border-[rgba(238,242,248,0.12)] bg-[#181F2D] text-[#EEF2F8] hover:bg-[#20293B]'
+                }`}
+              >
+                DNF
+              </button>
+              <button
+                type="button"
+                disabled={!solves.length}
+                onClick={() => {
+                  setSolves([]);
+                  setElapsedMs(0);
+                }}
+                className={`cuvo-btn inline-flex h-9 items-center gap-1.5 px-3.5 text-xs font-medium cursor-pointer disabled:opacity-40 ${
+                  isBrutal
+                    ? 'bg-[#FFFBEE] text-[#1D2520]'
+                    : 'border border-[rgba(238,242,248,0.12)] bg-[#181F2D] text-[#9BA6B8] hover:text-[#EEF2F8]'
+                }`}
+              >
+                <Trash2 className="h-3.5 w-3.5 stroke-[1.5]" />
+                <span>{t.sandbox.reset}</span>
               </button>
             </div>
 
-            {/* Scramble Bar */}
             <div
-              className={`mt-5 px-4 py-3 text-center font-mono-num text-sm sm:text-base font-bold tracking-wide ${
+              className={`flex items-center gap-5 sm:gap-6 font-mono-num text-xs sm:text-sm ${
                 isBrutal
-                  ? 'rounded-sm border-[2.5px] border-[#1D2520] bg-[#D9CEFF] text-[#1D2520] shadow-[4px_4px_0px_#1D2520]'
-                  : 'rounded-2xl border border-white/10 bg-white/4 text-[#E2E8F0]'
+                  ? 'rounded-xl border-2 border-[#1D2520] bg-[#A8E7CB] px-4 py-2 text-[#1D2520] shadow-[2px_2px_0px_#1D2520]'
+                  : 'text-[#9BA6B8]'
               }`}
             >
-              {scramble}
-            </div>
-
-            {/* Interactive Pad */}
-            <div
-              role="button"
-              tabIndex={0}
-              aria-label={t.sandbox.holdPrompt}
-              onFocus={() => setPadFocused(true)}
-              onBlur={() => setPadFocused(false)}
-              onKeyDown={handleKeyDown}
-              onKeyUp={handleKeyUp}
-              onPointerDown={(e) => {
-                e.currentTarget.focus();
-                startHolding();
-              }}
-              onPointerUp={releaseHold}
-              onPointerCancel={releaseHold}
-              className={`mt-4 flex flex-col items-center justify-center py-7 sm:py-8 px-4 select-none cursor-pointer touch-none outline-none transition-colors ${
-                isBrutal
-                  ? 'rounded-sm border-[3px] border-[#1D2520] bg-[#F6F0DD] shadow-[inset_0_0_0_2px_rgba(29,37,32,0.06)] focus-visible:ring-4 focus-visible:ring-[#D9F369]'
-                  : 'rounded-3xl border border-white/10 bg-black/30 hover:bg-black/45 focus-visible:ring-2 focus-visible:ring-[#4A8BFF]'
-              }`}
-            >
-              <div
-                className={`font-mono-num font-bold tracking-tight transition-colors ${timeColorClass}`}
-                style={{ fontSize: 'clamp(3.2rem, 8vw, 5.75rem)', lineHeight: 1 }}
-              >
-                {displayTime}
+              <div>
+                <span className="opacity-75">{t.sandbox.solves} </span>
+                <span className="font-medium text-[var(--fg)]">{stats.count}</span>
               </div>
-              <div
-                className={`mt-3 text-xs sm:text-sm font-mono-num ${
-                  isBrutal ? 'text-[#53574F] font-bold uppercase' : 'text-[#9AA4B2]'
-                }`}
-              >
-                {statusText}
+              <div>
+                <span className="opacity-75">{t.sandbox.best} </span>
+                <span className="font-medium text-[var(--fg)]">{stats.best}</span>
               </div>
-            </div>
-
-            {/* Bottom Controls + Mini Stats */}
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  disabled={!solves.length}
-                  onClick={() => toggleLastPenalty('+2')}
-                  className={`brutal-btn px-3 py-1.5 text-xs font-mono-num font-bold cursor-pointer disabled:opacity-40 ${
-                    isBrutal
-                      ? 'bg-[#FFD269] text-[#1D2520]'
-                      : 'border border-white/14 bg-white/6 text-white hover:bg-white/12'
-                  }`}
-                >
-                  +2
-                </button>
-                <button
-                  type="button"
-                  disabled={!solves.length}
-                  onClick={() => toggleLastPenalty('DNF')}
-                  className={`brutal-btn px-3 py-1.5 text-xs font-mono-num font-bold cursor-pointer disabled:opacity-40 ${
-                    isBrutal
-                      ? 'bg-[#FF907F] text-[#1D2520]'
-                      : 'border border-white/14 bg-white/6 text-white hover:bg-white/12'
-                  }`}
-                >
-                  DNF
-                </button>
-                <button
-                  type="button"
-                  disabled={!solves.length}
-                  onClick={() => {
-                    setSolves([]);
-                    setElapsedMs(0);
-                  }}
-                  className={`brutal-btn inline-flex items-center gap-1 px-3 py-1.5 text-xs font-mono-num font-bold cursor-pointer disabled:opacity-40 ${
-                    isBrutal
-                      ? 'bg-[#FFFBEE] text-[#1D2520]'
-                      : 'border border-white/14 bg-white/6 text-[#9AA4B2] hover:text-white'
-                  }`}
-                >
-                  <Trash2 className="h-3.5 w-3.5" />
-                  <span>{t.sandbox.reset}</span>
-                </button>
-              </div>
-
-              <div className="flex items-center gap-2.5 sm:gap-4 font-mono-num text-xs sm:text-sm">
-                <div
-                  className={`px-3 py-1.5 ${
-                    isBrutal
-                      ? 'rounded-sm border-2 border-[#1D2520] bg-[#D9F369] text-[#1D2520] font-extrabold shadow-[3px_3px_0px_#1D2520]'
-                      : 'text-[#C7D2E2]'
-                  }`}
-                >
-                  <span className="opacity-70">{t.sandbox.solves}: </span>
-                  <span className="font-bold">{stats.count}</span>
-                </div>
-                <div
-                  className={`px-3 py-1.5 ${
-                    isBrutal
-                      ? 'rounded-sm border-2 border-[#1D2520] bg-[#A8E7CB] text-[#1D2520] font-extrabold shadow-[3px_3px_0px_#1D2520]'
-                      : 'text-[#C7D2E2]'
-                  }`}
-                >
-                  <span className="opacity-70">{t.sandbox.best}: </span>
-                  <span className="font-bold">{stats.best}</span>
-                </div>
-                <div
-                  className={`px-3 py-1.5 ${
-                    isBrutal
-                      ? 'rounded-sm border-2 border-[#1D2520] bg-[#F7A56D] text-[#1D2520] font-extrabold shadow-[3px_3px_0px_#1D2520]'
-                      : 'text-[#C7D2E2]'
-                  }`}
-                >
-                  <span className="opacity-70">{t.sandbox.ao5}: </span>
-                  <span className="font-bold">{stats.ao5}</span>
-                </div>
+              <div>
+                <span className="opacity-75">{t.sandbox.ao5} </span>
+                <span className="font-medium text-[var(--fg)]">{stats.ao5}</span>
               </div>
             </div>
           </div>

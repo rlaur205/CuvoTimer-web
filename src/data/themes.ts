@@ -345,20 +345,20 @@ export const RETRO_STAGE_THEME: CuvoTheme = {
 };
 
 export const FEATURED_STAGE_THEMES: CuvoTheme[] = [
-  ALL_THEMES.find((t) => t.id === 'cosmico')!,
+  ALL_THEMES.find((t) => t.id === 'oscuro')!,
   ALL_THEMES.find((t) => t.id === 'oceano')!,
+  ALL_THEMES.find((t) => t.id === 'arena')!,
   ALL_THEMES.find((t) => t.id === 'bosque')!,
   ALL_THEMES.find((t) => t.id === 'cobalto')!,
   ALL_THEMES.find((t) => t.id === 'terracota')!,
+  ALL_THEMES.find((t) => t.id === 'salvia')!,
   ALL_THEMES.find((t) => t.id === 'atardecer')!,
   ALL_THEMES.find((t) => t.id === 'pizarra')!,
   ALL_THEMES.find((t) => t.id === 'oliva')!,
-  ALL_THEMES.find((t) => t.id === 'arena')!,
   ALL_THEMES.find((t) => t.id === 'limon')!,
   ALL_THEMES.find((t) => t.id === 'melocoton')!,
-  ALL_THEMES.find((t) => t.id === 'salvia')!,
   ALL_THEMES.find((t) => t.id === 'jacinto')!,
-  ALL_THEMES.find((t) => t.id === 'oscuro')!,
   ALL_THEMES.find((t) => t.id === 'claro')!,
+  ALL_THEMES.find((t) => t.id === 'cosmico')!,
   RETRO_STAGE_THEME,
 ];
