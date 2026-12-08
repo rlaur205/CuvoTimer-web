@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Menu, X, ArrowUpRight, Globe, Moon, Palette } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Globe, Moon, Sun } from 'lucide-react';
 import { DesignMode, Lang, Translations } from '../i18n/translations';
 import { LINKS } from '../config/links';
 
@@ -25,36 +25,40 @@ function ThemeSlider({
       <button
         type="button"
         role="switch"
-        aria-checked={isBrutal}
+        aria-checked={!isBrutal}
         aria-label={tooltip}
         title={tooltip}
         onClick={onToggleMode}
-        className={`relative inline-flex h-10 w-[86px] shrink-0 items-center rounded-full p-1 cursor-pointer transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9F369] ${
+        className={`relative inline-flex h-9 w-[76px] shrink-0 items-center p-[3px] cursor-pointer transition-colors duration-200 focus:outline-none focus-visible:ring-2 ${
           isBrutal
-            ? 'border-[2.5px] border-[#1D2520] bg-[#D9F369] shadow-[3px_3px_0px_#1D2520] hover:-translate-y-px hover:shadow-[4px_4px_0px_#1D2520]'
-            : 'border border-[#D9F369]/55 bg-gradient-to-r from-[#131B2B] via-[#172133] to-[#28361E] shadow-[0_0_20px_rgba(217,243,105,0.22),inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-[#D9F369] hover:shadow-[0_0_28px_rgba(217,243,105,0.36)]'
+            ? 'rounded-xl border-2 border-[#1D2520] bg-[#F6F0DD] shadow-[2px_2px_0px_#1D2520] hover:bg-[#EFE7CE] focus-visible:ring-[#1D2520]'
+            : 'rounded-[10px] border border-white/[0.14] bg-[#0D111A] hover:border-white/[0.26] focus-visible:ring-[#EEF2F8]'
         }`}
       >
-        <span
-          aria-hidden="true"
-          className={`pointer-events-none absolute left-1 top-1/2 h-[30px] w-[38px] -translate-y-1/2 rounded-full transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
-            isBrutal
-              ? 'translate-x-[38px] border-2 border-[#1D2520] bg-[#FF907F] shadow-[1.5px_1.5px_0px_#1D2520]'
-              : 'translate-x-0 bg-[#24324E] ring-1 ring-white/25 shadow-[0_2px_8px_rgba(0,0,0,0.5)]'
-          }`}
-        />
-        <span className="relative z-10 grid h-full w-full grid-cols-2 items-center justify-items-center">
-          <Moon
-            className={`h-4 w-4 transition-colors ${
-              isBrutal ? 'text-[#1D2520]/65 stroke-[2.2]' : 'text-[#EEF2F8] stroke-[2]'
+        <div className="relative h-full w-full">
+          <span
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-y-0 left-0 w-1/2 rounded-[7px] transition-transform duration-200 ease-out ${
+              isBrutal ? 'translate-x-0 bg-[#1D2520]' : 'translate-x-full bg-[#EEF2F8]'
             }`}
           />
-          <Palette
-            className={`h-4 w-4 transition-transform duration-200 group-hover:scale-110 ${
-              isBrutal ? 'text-[#1D2520] stroke-[2.25]' : 'text-[#D9F369] stroke-[2.1]'
-            }`}
-          />
-        </span>
+          <span className="relative z-10 grid h-full w-full grid-cols-2 items-center justify-items-center">
+            <Sun
+              className={`h-3.5 w-3.5 transition-colors ${
+                isBrutal
+                  ? 'text-[#D9F369] stroke-[2.25]'
+                  : 'text-[#96A2B6] group-hover:text-[#EEF2F8] stroke-[1.9]'
+              }`}
+            />
+            <Moon
+              className={`h-3.5 w-3.5 transition-colors ${
+                isBrutal
+                  ? 'text-[#1D2520]/70 group-hover:text-[#1D2520] stroke-[2.2]'
+                  : 'text-[#05070B] stroke-[2.1]'
+              }`}
+            />
+          </span>
+        </div>
       </button>
 
       <div

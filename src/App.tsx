@@ -39,9 +39,9 @@ export function App() {
   const [mode, setMode] = useState<DesignMode>(() => {
     try {
       const saved = localStorage.getItem('cuvo_mode');
-      return saved === 'brutal' ? 'brutal' : 'classic';
+      return saved === 'classic' ? 'classic' : 'brutal';
     } catch {
-      return 'classic';
+      return 'brutal';
     }
   });
 
@@ -54,14 +54,18 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.dataset.mode = mode;
-    try {
-      localStorage.setItem('cuvo_mode', mode);
-    } catch {
-      // Ignore storage errors
-    }
   }, [mode]);
 
-  const toggleMode = () => setMode((prev) => (prev === 'classic' ? 'brutal' : 'classic'));
+  const toggleMode = () =>
+    setMode((prev) => {
+      const next: DesignMode = prev === 'classic' ? 'brutal' : 'classic';
+      try {
+        localStorage.setItem('cuvo_mode', next);
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
   const toggleLang = () =>
     setLang((prev) => {
       const next: Lang = prev === 'en' ? 'es' : 'en';
