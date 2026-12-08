@@ -219,7 +219,20 @@ export function ThemeShowcase({ mode, onToggleMode, lang, t }: ThemeShowcaseProp
             >
               {t.themes.title}
             </h2>
-            <p className="mt-3 max-w-xl text-sm sm:text-base lg:text-lg opacity-80 leading-relaxed">
+            <p
+              className={`mt-3 max-w-xl text-sm sm:text-base leading-relaxed ${
+                isBrutal ? 'rounded-2xl px-4 py-2.5 font-medium' : 'lg:text-lg opacity-80'
+              }`}
+              style={
+                isBrutal
+                  ? {
+                      backgroundColor: displayTheme.surface,
+                      border: `2px solid ${displayTheme.line}`,
+                      boxShadow: `4px 4px 0px ${displayTheme.line}`,
+                    }
+                  : undefined
+              }
+            >
               {t.themes.subtitle}
             </p>
           </div>
@@ -229,7 +242,7 @@ export function ThemeShowcase({ mode, onToggleMode, lang, t }: ThemeShowcaseProp
             onClick={onToggleMode}
             className={`inline-flex h-11 items-center self-start md:self-auto px-5 text-xs sm:text-sm cursor-pointer transition-opacity hover:opacity-90 ${
               isBrutal
-                ? 'rounded-[4px] font-mono-num font-extrabold uppercase'
+                ? 'rounded-xl font-mono-num font-extrabold uppercase'
                 : 'rounded-xl font-medium'
             }`}
             style={{
@@ -377,7 +390,7 @@ export function ThemeShowcase({ mode, onToggleMode, lang, t }: ThemeShowcaseProp
       {/* All 27 Themes + Retro Matrix */}
       <div className="mx-auto mt-10 max-w-[1520px] px-5 sm:px-8 lg:px-12">
         <div
-          className={`p-6 sm:p-8 ${isBrutal ? 'rounded-[6px]' : 'rounded-[22px]'}`}
+          className={`p-6 sm:p-8 ${isBrutal ? 'rounded-3xl' : 'rounded-[22px]'}`}
           style={{
             backgroundColor: displayTheme.surface,
             border: `${isBrutal ? '3px' : '1px'} solid ${displayTheme.line}`,

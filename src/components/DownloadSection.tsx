@@ -66,7 +66,7 @@ export function DownloadSection({ mode, t }: DownloadSectionProps) {
       <div className="relative z-10 mx-auto max-w-[1520px] px-5 sm:px-8 lg:px-12">
         <div className="text-center max-w-2xl mx-auto">
           {isBrutal ? (
-            <span className="inline-block rounded-[4px] border-[2.5px] border-[#1D2520] bg-[#D9F369] px-3 py-1 font-mono-num text-xs font-extrabold uppercase tracking-wider text-[#1D2520] shadow-[4px_4px_0px_#1D2520]">
+            <span className="inline-block rounded-xl border-[2.5px] border-[#1D2520] bg-[#D9F369] px-3.5 py-1 font-mono-num text-xs font-extrabold uppercase tracking-wider text-[#1D2520] shadow-[4px_4px_0px_#1D2520]">
               04 // {t.download.eyebrow}
             </span>
           ) : (
@@ -84,14 +84,20 @@ export function DownloadSection({ mode, t }: DownloadSectionProps) {
           >
             {t.download.titlePrefix}{' '}
             {isBrutal ? (
-              <span className="inline-block rounded-[4px] border-[2.5px] border-[#1D2520] bg-[#FFD269] px-2.5 py-0.5 text-[#1D2520] shadow-[4px_4px_0px_#1D2520]">
+              <span className="inline-block rounded-2xl border-[2.5px] border-[#1D2520] bg-[#FFD269] px-3 py-0.5 text-[#1D2520] shadow-[4px_4px_0px_#1D2520]">
                 {t.download.titleAccent}
               </span>
             ) : (
               <em className="font-serif-italic text-[#6CA3FF]">{t.download.titleAccent}</em>
             )}
           </h2>
-          <p className="mt-3 text-base sm:text-lg text-[var(--fg-secondary)]">
+          <p
+            className={`mt-4 leading-relaxed ${
+              isBrutal
+                ? 'inline-block rounded-2xl border-[2.5px] border-[#1D2520] bg-[#FFFBEE] px-5 py-2.5 font-mono-num text-sm font-bold text-[#1D2520] shadow-[4px_4px_0px_#1D2520]'
+                : 'text-base sm:text-lg text-[var(--fg-secondary)]'
+            }`}
+          >
             {t.download.subtitle}
           </p>
         </div>
@@ -123,15 +129,28 @@ export function DownloadSection({ mode, t }: DownloadSectionProps) {
                 >
                   {t.download.ios.title}
                 </h3>
-                <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[var(--fg-secondary)]">
+                <p
+                  className={`mt-2.5 text-sm sm:text-base leading-relaxed ${
+                    isBrutal
+                      ? 'rounded-xl border-2 border-[#1D2520] bg-[#F6F0DD] px-4 py-3 font-medium text-[#1D2520]'
+                      : 'text-[var(--fg-secondary)]'
+                  }`}
+                >
                   {t.download.ios.desc}
                 </p>
 
                 <ul className="mt-6 space-y-2.5">
                   {t.download.ios.specs.map((spec) => (
-                    <li key={spec} className="flex items-center gap-2.5 text-sm font-medium text-[var(--fg)]">
+                    <li
+                      key={spec}
+                      className={`flex items-center gap-2.5 text-sm font-medium text-[var(--fg)] ${
+                        isBrutal
+                          ? 'rounded-xl border-2 border-[#1D2520] bg-[#FFFBEE] px-3 py-2 shadow-[2px_2px_0px_#1D2520]'
+                          : ''
+                      }`}
+                    >
                       {isBrutal ? (
-                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[3px] border-2 border-[#1D2520] bg-[#A8E7CB] text-[#1D2520]">
+                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 border-[#1D2520] bg-[#A8E7CB] text-[#1D2520]">
                           <Check className="h-3 w-3 stroke-[2.5]" />
                         </span>
                       ) : (
@@ -182,10 +201,10 @@ export function DownloadSection({ mode, t }: DownloadSectionProps) {
           <div className="studio-card overflow-hidden flex flex-col justify-between">
             {isBrutal && (
               <div className="brutal-stripes border-b-[3px] border-[#1D2520] px-6 py-2 flex items-center justify-between">
-                <span className="border-2 border-[#1D2520] bg-[#FFD269] px-2.5 py-0.5 font-mono-num text-[11px] font-extrabold uppercase tracking-wider text-[#1D2520]">
+                <span className="rounded-xl border-2 border-[#1D2520] bg-[#FFD269] px-3 py-0.5 font-mono-num text-[11px] font-extrabold uppercase tracking-wider text-[#1D2520]">
                   {t.download.android.badge}
                 </span>
-                <Bell className="h-5 w-5 bg-[#FFD269] p-0.5 border-2 border-[#1D2520] text-[#1D2520]" />
+                <Bell className="h-5 w-5 rounded-lg bg-[#FFD269] p-0.5 border-2 border-[#1D2520] text-[#1D2520]" />
               </div>
             )}
 
@@ -204,7 +223,13 @@ export function DownloadSection({ mode, t }: DownloadSectionProps) {
                 >
                   {t.download.android.title}
                 </h3>
-                <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[var(--fg-secondary)]">
+                <p
+                  className={`mt-2.5 text-sm sm:text-base leading-relaxed ${
+                    isBrutal
+                      ? 'rounded-xl border-2 border-[#1D2520] bg-[#F6F0DD] px-4 py-3 font-medium text-[#1D2520]'
+                      : 'text-[var(--fg-secondary)]'
+                  }`}
+                >
                   {t.download.android.desc}
                 </p>
               </div>
@@ -222,7 +247,7 @@ export function DownloadSection({ mode, t }: DownloadSectionProps) {
                     aria-label={t.download.android.placeholder}
                     className={`h-12 flex-1 px-4 text-sm outline-none transition-colors ${
                       isBrutal
-                        ? 'rounded-[4px] border-[2.5px] border-[#1D2520] bg-[#F6F0DD] text-[#1D2520] placeholder:text-[#53574F] font-mono-num focus-visible:ring-2 focus-visible:ring-[#1D2520]'
+                        ? 'rounded-xl border-[2.5px] border-[#1D2520] bg-[#F6F0DD] text-[#1D2520] placeholder:text-[#53574F] font-mono-num focus-visible:ring-2 focus-visible:ring-[#1D2520]'
                         : 'rounded-xl border border-white/[0.12] bg-[#070A10] text-[#EEF2F8] placeholder:text-[#647084] focus:border-[#4A8BFF]'
                     }`}
                   />

@@ -43,7 +43,7 @@ export function Footer({ mode, onToggleMode, lang, onToggleLang, t }: FooterProp
             src="/media/logo.png"
             alt={`${LINKS.appNameShort} logo`}
             className={`h-8 w-8 object-cover ${
-              isBrutal ? 'rounded-[4px] border-2 border-[#1D2520]' : 'rounded-lg ring-1 ring-white/10'
+              isBrutal ? 'rounded-xl border-2 border-[#1D2520]' : 'rounded-lg ring-1 ring-white/10'
             }`}
           />
           <div>
@@ -60,7 +60,7 @@ export function Footer({ mode, onToggleMode, lang, onToggleLang, t }: FooterProp
             onClick={onToggleMode}
             className={`h-9 px-3.5 text-xs cursor-pointer transition-colors ${
               isBrutal
-                ? 'rounded-[4px] border-2 border-[#1D2520] bg-[#D9F369] font-mono-num font-extrabold uppercase text-[#1D2520] shadow-[2px_2px_0px_#1D2520]'
+                ? 'rounded-xl border-2 border-[#1D2520] bg-[#D9F369] font-mono-num font-extrabold uppercase text-[#1D2520] shadow-[2px_2px_0px_#1D2520]'
                 : 'rounded-xl border border-white/[0.12] bg-[#0D111A] font-medium text-[#EEF2F8] hover:bg-[#151C29]'
             }`}
           >
@@ -72,7 +72,7 @@ export function Footer({ mode, onToggleMode, lang, onToggleLang, t }: FooterProp
             onClick={onToggleLang}
             className={`h-9 px-3.5 text-xs font-mono-num cursor-pointer transition-colors ${
               isBrutal
-                ? 'rounded-[4px] border-2 border-[#1D2520] bg-[#FFD269] font-extrabold uppercase text-[#1D2520] shadow-[2px_2px_0px_#1D2520]'
+                ? 'rounded-xl border-2 border-[#1D2520] bg-[#FFD269] font-extrabold uppercase text-[#1D2520] shadow-[2px_2px_0px_#1D2520]'
                 : 'rounded-xl border border-white/[0.12] bg-[#0D111A] font-medium text-[#96A2B6] hover:text-[#EEF2F8]'
             }`}
           >

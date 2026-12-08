@@ -49,16 +49,16 @@ export function Navbar({ mode, onToggleMode, lang, onToggleLang, t }: NavbarProp
   if (isBrutal) {
     return (
       <header className="fixed inset-x-0 top-0 z-50 px-4 sm:px-8 lg:px-12 pt-3.5 pointer-events-none text-[#1D2520]">
-        <div className="pointer-events-auto mx-auto flex h-14 sm:h-15 max-w-[1520px] items-center justify-between gap-2 rounded-[6px] border-[3px] border-[#1D2520] bg-[#FFFBEE] px-2.5 sm:px-3.5 shadow-[6px_6px_0px_#1D2520]">
+        <div className="pointer-events-auto mx-auto flex h-14 sm:h-15 max-w-[1520px] items-center justify-between gap-2 rounded-2xl border-[3px] border-[#1D2520] bg-[#FFFBEE] px-2.5 sm:px-3.5 shadow-[6px_6px_0px_#1D2520]">
           {/* Brand Stamp */}
           <a
             href="#"
-            className="flex items-center gap-2 rounded-[4px] border-2 border-[#1D2520] bg-[#1D2520] px-2.5 py-1 text-[#D9F369] shrink-0 whitespace-nowrap"
+            className="flex items-center gap-2 rounded-xl border-2 border-[#1D2520] bg-[#1D2520] px-2.5 py-1 text-[#D9F369] shrink-0 whitespace-nowrap"
           >
             <img
               src="/media/logo.png"
               alt={`${LINKS.appNameShort} logo`}
-              className="h-6 w-6 rounded-[3px] border border-[#D9F369]/60 object-cover"
+              className="h-6 w-6 rounded-lg border border-[#D9F369]/60 object-cover"
             />
             <span className="text-sm sm:text-base font-extrabold uppercase tracking-tight">
               {LINKS.appNameShort}®
@@ -71,7 +71,7 @@ export function Navbar({ mode, onToggleMode, lang, onToggleLang, t }: NavbarProp
               <a
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-1.5 rounded-[4px] px-3 py-1.5 font-mono-num text-xs font-extrabold uppercase tracking-wider whitespace-nowrap transition-colors ${item.hoverBg}`}
+                className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 font-mono-num text-xs font-extrabold uppercase tracking-wider whitespace-nowrap transition-colors ${item.hoverBg}`}
               >
                 <span className="opacity-45">{item.num}</span>
                 <span>{item.label}</span>
@@ -86,16 +86,16 @@ export function Navbar({ mode, onToggleMode, lang, onToggleLang, t }: NavbarProp
                 type="button"
                 onClick={onToggleMode}
                 title={t.nav.brutalTooltip}
-                className="rounded-[4px] px-2 py-1 font-mono-num text-[11px] font-bold uppercase text-[#53574F] hover:bg-[#E8E2CE] hover:text-[#1D2520] transition-colors cursor-pointer whitespace-nowrap"
+                className="rounded-xl px-2 py-1 font-mono-num text-[11px] font-bold uppercase text-[#53574F] hover:bg-[#E8E2CE] hover:text-[#1D2520] transition-colors cursor-pointer whitespace-nowrap"
               >
                 {t.nav.classicLabel}
               </button>
               <button
                 type="button"
                 aria-pressed="true"
-                className="inline-flex items-center gap-1.5 rounded-[4px] border-2 border-[#1D2520] bg-[#FF907F] px-2.5 py-1 font-mono-num text-[11px] font-extrabold uppercase text-[#1D2520] whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#1D2520] bg-[#FF907F] px-2.5 py-1 font-mono-num text-[11px] font-extrabold uppercase text-[#1D2520] whitespace-nowrap"
               >
-                <span className="h-2 w-2 bg-[#1D2520]" />
+                <span className="h-2 w-2 rounded-[2px] bg-[#1D2520]" />
                 <span>{t.nav.brutalLabel}</span>
               </button>
             </div>
@@ -104,7 +104,7 @@ export function Navbar({ mode, onToggleMode, lang, onToggleLang, t }: NavbarProp
               type="button"
               onClick={onToggleLang}
               aria-label={lang === 'en' ? 'Switch language to Spanish' : 'Cambiar idioma a inglés'}
-              className="inline-flex items-center gap-1 rounded-[4px] border-2 border-[#1D2520] bg-[#FFD269] hover:bg-[#F7A56D] px-2.5 py-1 font-mono-num text-[11px] font-extrabold uppercase cursor-pointer transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1 rounded-xl border-2 border-[#1D2520] bg-[#FFD269] hover:bg-[#F7A56D] px-2.5 py-1 font-mono-num text-[11px] font-extrabold uppercase cursor-pointer transition-colors whitespace-nowrap"
             >
               <Globe className="h-3 w-3 hidden sm:block" />
               <span>{lang.toUpperCase()}</span>
@@ -112,7 +112,7 @@ export function Navbar({ mode, onToggleMode, lang, onToggleLang, t }: NavbarProp
 
             <a
               href="#download"
-              className="hidden sm:inline-flex items-center gap-1 rounded-[4px] border-2 border-[#1D2520] bg-[#D9F369] hover:bg-[#1D2520] hover:text-[#D9F369] px-3.5 py-1.5 font-mono-num text-xs font-extrabold uppercase whitespace-nowrap transition-colors"
+              className="hidden sm:inline-flex items-center gap-1 rounded-xl border-2 border-[#1D2520] bg-[#D9F369] hover:bg-[#1D2520] hover:text-[#D9F369] px-3.5 py-1.5 font-mono-num text-xs font-extrabold uppercase whitespace-nowrap transition-colors"
             >
               <span>{t.nav.getIos}</span>
               <ArrowUpRight className="h-3.5 w-3.5 stroke-[2.25]" />
@@ -123,7 +123,7 @@ export function Navbar({ mode, onToggleMode, lang, onToggleLang, t }: NavbarProp
               onClick={() => setMenuOpen((v) => !v)}
               aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
               aria-expanded={menuOpen}
-              className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-[4px] border-2 border-[#1D2520] bg-[#F6F0DD] hover:bg-[#D9F369] cursor-pointer"
+              className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-xl border-2 border-[#1D2520] bg-[#F6F0DD] hover:bg-[#D9F369] cursor-pointer"
             >
               {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -132,7 +132,7 @@ export function Navbar({ mode, onToggleMode, lang, onToggleLang, t }: NavbarProp
 
         {/* Brutal Mobile Drawer */}
         {menuOpen && (
-          <div className="pointer-events-auto lg:hidden mx-auto mt-2 max-w-[1520px] rounded-[6px] border-[3px] border-[#1D2520] bg-[#FFFBEE] shadow-[6px_6px_0px_#1D2520] overflow-hidden">
+          <div className="pointer-events-auto lg:hidden mx-auto mt-2 max-w-[1520px] rounded-2xl border-[3px] border-[#1D2520] bg-[#FFFBEE] shadow-[6px_6px_0px_#1D2520] overflow-hidden">
             <nav className="flex flex-col divide-y-2 divide-[#1D2520]">
               {navItems.map((item) => (
                 <a

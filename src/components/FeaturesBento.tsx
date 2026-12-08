@@ -8,6 +8,8 @@ interface FeaturesBentoProps {
   t: Translations;
 }
 
+const RETRO_CHIP_BG = ['#D9F369', '#FFD269', '#D9CEFF', '#A8E7CB', '#FF907F', '#FFFBEE'];
+
 export function FeaturesBento({ mode, t }: FeaturesBentoProps) {
   const isBrutal = mode === 'brutal';
 
@@ -68,7 +70,7 @@ export function FeaturesBento({ mode, t }: FeaturesBentoProps) {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
             {isBrutal ? (
-              <span className="inline-block rounded-[4px] border-[2.5px] border-[#1D2520] bg-[#D9F369] px-3 py-1 font-mono-num text-xs font-extrabold uppercase tracking-wider text-[#1D2520] shadow-[4px_4px_0px_#1D2520]">
+              <span className="inline-block rounded-xl border-[2.5px] border-[#1D2520] bg-[#D9F369] px-3.5 py-1 font-mono-num text-xs font-extrabold uppercase tracking-wider text-[#1D2520] shadow-[4px_4px_0px_#1D2520]">
                 02 // {t.features.eyebrow}
               </span>
             ) : (
@@ -78,14 +80,14 @@ export function FeaturesBento({ mode, t }: FeaturesBentoProps) {
               </div>
             )}
             <h2
-              className={`mt-3 tracking-[-0.03em] leading-[1.02] text-[var(--fg)] ${
+              className={`mt-3 tracking-[-0.03em] leading-[1.04] text-[var(--fg)] ${
                 isBrutal ? 'font-extrabold uppercase' : 'font-semibold'
               }`}
               style={{ fontSize: 'clamp(2.25rem, 4.2vw, 4rem)' }}
             >
               {t.features.titlePrefix}{' '}
               {isBrutal ? (
-                <span className="inline-block rounded-[4px] border-[2.5px] border-[#1D2520] bg-[#FFD269] px-2.5 py-0.5 text-[#1D2520] shadow-[4px_4px_0px_#1D2520]">
+                <span className="inline-block rounded-2xl border-[2.5px] border-[#1D2520] bg-[#FFD269] px-3 py-0.5 text-[#1D2520] shadow-[4px_4px_0px_#1D2520]">
                   {t.features.titleAccent}
                 </span>
               ) : (
@@ -96,8 +98,10 @@ export function FeaturesBento({ mode, t }: FeaturesBentoProps) {
           </div>
 
           <p
-            className={`max-w-md text-base sm:text-lg leading-relaxed ${
-              isBrutal ? 'text-[#1D2520] font-medium' : 'text-[var(--fg-secondary)]'
+            className={`max-w-md leading-relaxed ${
+              isBrutal
+                ? 'rounded-2xl border-[2.5px] border-[#1D2520] bg-[#FFFBEE] px-4 py-3 font-mono-num text-sm font-bold text-[#1D2520] shadow-[4px_4px_0px_#1D2520]'
+                : 'text-base sm:text-lg text-[var(--fg-secondary)]'
             }`}
           >
             {t.features.subtitle}
@@ -124,7 +128,7 @@ export function FeaturesBento({ mode, t }: FeaturesBentoProps) {
                   <span className="font-mono-num text-xs font-extrabold uppercase tracking-wider text-[#1D2520]">
                     {card.num} // {card.data.tag}
                   </span>
-                  <span className="h-3 w-3 border-2 border-[#1D2520] bg-[#FFFBEE]" />
+                  <span className="h-3 w-3 rounded-[3px] border-2 border-[#1D2520] bg-[#FFFBEE]" />
                 </div>
               )}
 
@@ -146,15 +150,28 @@ export function FeaturesBento({ mode, t }: FeaturesBentoProps) {
                       >
                         {card.data.title}
                       </h3>
-                      <p className="mt-3 text-sm sm:text-base leading-relaxed text-[var(--fg-secondary)]">
+                      <p
+                        className={`mt-3 text-sm sm:text-base leading-relaxed ${
+                          isBrutal
+                            ? 'rounded-xl border-2 border-[#1D2520] bg-[#F6F0DD] px-3.5 py-2.5 font-medium text-[#1D2520]'
+                            : 'text-[var(--fg-secondary)]'
+                        }`}
+                      >
                         {card.data.desc}
                       </p>
 
                       <ul className="mt-5 space-y-2.5">
                         {card.data.bullets.map((bullet) => (
-                          <li key={bullet} className="flex items-center gap-2.5 text-sm font-medium text-[var(--fg)]">
+                          <li
+                            key={bullet}
+                            className={`flex items-center gap-2.5 text-sm font-medium text-[var(--fg)] ${
+                              isBrutal
+                                ? 'rounded-xl border-2 border-[#1D2520] bg-[#FFFBEE] px-3 py-2 shadow-[2px_2px_0px_#1D2520]'
+                                : ''
+                            }`}
+                          >
                             {isBrutal ? (
-                              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[3px] border-2 border-[#1D2520] bg-[#D9F369] text-[#1D2520]">
+                              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 border-[#1D2520] bg-[#D9F369] text-[#1D2520]">
                                 <Check className="h-3 w-3 stroke-[2.5]" />
                               </span>
                             ) : (
@@ -168,14 +185,19 @@ export function FeaturesBento({ mode, t }: FeaturesBentoProps) {
 
                     {card.showPuzzles && (
                       <div className="flex flex-wrap gap-1.5">
-                        {PUZZLE_CATEGORIES.map((p) => (
+                        {PUZZLE_CATEGORIES.map((p, pIdx) => (
                           <span
                             key={p.id}
                             className={`px-2.5 py-1 text-[11px] font-mono-num ${
                               isBrutal
-                                ? 'rounded-[4px] border-2 border-[#1D2520] bg-[#F6F0DD] font-bold text-[#1D2520]'
+                                ? 'rounded-lg border-2 border-[#1D2520] font-extrabold text-[#1D2520]'
                                 : 'rounded-md border border-white/[0.08] bg-[#070A10] font-medium text-[#96A2B6]'
                             }`}
+                            style={
+                              isBrutal
+                                ? { backgroundColor: RETRO_CHIP_BG[pIdx % RETRO_CHIP_BG.length] }
+                                : undefined
+                            }
                           >
                             {p.label}
                           </span>
@@ -218,15 +240,28 @@ export function FeaturesBento({ mode, t }: FeaturesBentoProps) {
                     >
                       {card.data.title}
                     </h3>
-                    <p className="mt-3 text-sm sm:text-base leading-relaxed text-[var(--fg-secondary)]">
+                    <p
+                      className={`mt-3 text-sm sm:text-base leading-relaxed ${
+                        isBrutal
+                          ? 'rounded-xl border-2 border-[#1D2520] bg-[#F6F0DD] px-3.5 py-2.5 font-medium text-[#1D2520]'
+                          : 'text-[var(--fg-secondary)]'
+                      }`}
+                    >
                       {card.data.desc}
                     </p>
 
                     <ul className="mt-5 space-y-2.5">
                       {card.data.bullets.map((bullet) => (
-                        <li key={bullet} className="flex items-center gap-2.5 text-sm font-medium text-[var(--fg)]">
+                        <li
+                          key={bullet}
+                          className={`flex items-center gap-2.5 text-sm font-medium text-[var(--fg)] ${
+                            isBrutal
+                              ? 'rounded-xl border-2 border-[#1D2520] bg-[#FFFBEE] px-3 py-2 shadow-[2px_2px_0px_#1D2520]'
+                              : ''
+                          }`}
+                        >
                           {isBrutal ? (
-                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[3px] border-2 border-[#1D2520] bg-[#D9F369] text-[#1D2520]">
+                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 border-[#1D2520] bg-[#D9F369] text-[#1D2520]">
                               <Check className="h-3 w-3 stroke-[2.5]" />
                             </span>
                           ) : (

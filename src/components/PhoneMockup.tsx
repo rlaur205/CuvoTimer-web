@@ -18,8 +18,8 @@ interface PhoneMockupProps {
 const SIZE_CLASSES: Record<PhoneSize, string> = {
   sm: 'w-[186px] sm:w-[210px] lg:w-[228px]',
   md: 'w-[236px] sm:w-[268px] lg:w-[292px] xl:w-[312px]',
-  hero: 'w-[212px] sm:w-[240px] lg:w-[190px] xl:w-[252px] 2xl:w-[292px]',
-  heroSide: 'w-[152px] lg:w-[138px] xl:w-[178px] 2xl:w-[204px]',
+  hero: 'w-[204px] sm:w-[232px] lg:w-[206px] xl:w-[244px] 2xl:w-[280px]',
+  heroSide: 'w-[144px] lg:w-[142px] xl:w-[174px] 2xl:w-[198px]',
 };
 
 export function PhoneMockup({

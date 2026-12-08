@@ -217,7 +217,7 @@ export function InteractiveTimer({ mode, t }: InteractiveTimerProps) {
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                   {isBrutal ? (
-                    <span className="inline-block rounded-[4px] border-2 border-[#1D2520] bg-[#FFD269] px-2.5 py-0.5 font-mono-num text-[11px] font-extrabold uppercase tracking-wider text-[#1D2520] shadow-[3px_3px_0px_#1D2520]">
+                    <span className="inline-block rounded-xl border-2 border-[#1D2520] bg-[#FFD269] px-3 py-0.5 font-mono-num text-[11px] font-extrabold uppercase tracking-wider text-[#1D2520] shadow-[3px_3px_0px_#1D2520]">
                       01 // {t.sandbox.eyebrow}
                     </span>
                   ) : (
@@ -249,7 +249,7 @@ export function InteractiveTimer({ mode, t }: InteractiveTimerProps) {
               <div
                 className={`mt-6 px-4 py-3.5 text-center font-mono-num text-sm sm:text-base lg:text-lg font-bold tracking-wide ${
                   isBrutal
-                    ? 'rounded-[4px] border-[2.5px] border-[#1D2520] bg-[#D9CEFF] text-[#1D2520] shadow-[4px_4px_0px_#1D2520]'
+                    ? 'rounded-2xl border-[2.5px] border-[#1D2520] bg-[#D9CEFF] text-[#1D2520] shadow-[4px_4px_0px_#1D2520]'
                     : 'rounded-xl border border-white/[0.08] bg-[#070A10] text-[#EEF2F8]'
                 }`}
               >
@@ -273,7 +273,7 @@ export function InteractiveTimer({ mode, t }: InteractiveTimerProps) {
                 onPointerCancel={releaseHold}
                 className={`relative mt-5 flex min-h-[240px] sm:min-h-[280px] lg:min-h-[310px] flex-col items-center justify-center overflow-hidden px-4 py-10 select-none cursor-pointer touch-none outline-none transition-[background-color,border-color] duration-150 ${
                   isBrutal
-                    ? 'rounded-[4px] border-[3px] border-[#1D2520] bg-[#F6F0DD] focus-visible:ring-4 focus-visible:ring-[#D9F369]'
+                    ? 'rounded-2xl border-[3px] border-[#1D2520] bg-[#F6F0DD] focus-visible:ring-4 focus-visible:ring-[#D9F369]'
                     : 'rounded-2xl border border-white/[0.08] bg-[#06080D] hover:border-white/[0.16] focus-visible:ring-2 focus-visible:ring-[#4A8BFF]'
                 }`}
               >
@@ -303,7 +303,7 @@ export function InteractiveTimer({ mode, t }: InteractiveTimerProps) {
                       <kbd
                         className={`px-2 py-0.5 font-mono-num text-[11px] font-bold ${
                           isBrutal
-                            ? 'rounded-[3px] border-2 border-[#1D2520] bg-[#FFFBEE] text-[#1D2520]'
+                            ? 'rounded-lg border-2 border-[#1D2520] bg-[#FFFBEE] text-[#1D2520]'
                             : 'rounded-md border border-white/[0.14] bg-[#151C29] text-[#EEF2F8]'
                         }`}
                       >
@@ -340,7 +340,7 @@ export function InteractiveTimer({ mode, t }: InteractiveTimerProps) {
                     onClick={() => toggleLastPenalty('+2')}
                     className={`h-9 px-3.5 text-xs font-mono-num cursor-pointer disabled:opacity-40 transition-colors ${
                       isBrutal
-                        ? 'rounded-[4px] border-2 border-[#1D2520] bg-[#FFD269] font-extrabold text-[#1D2520] shadow-[3px_3px_0px_#1D2520]'
+                        ? 'rounded-xl border-2 border-[#1D2520] bg-[#FFD269] font-extrabold text-[#1D2520] shadow-[3px_3px_0px_#1D2520]'
                         : 'rounded-xl border border-white/[0.12] bg-[#151C29] font-semibold text-[#EEF2F8] hover:bg-[#1E2738]'
                     }`}
                   >
@@ -352,7 +352,7 @@ export function InteractiveTimer({ mode, t }: InteractiveTimerProps) {
                     onClick={() => toggleLastPenalty('DNF')}
                     className={`h-9 px-3.5 text-xs font-mono-num cursor-pointer disabled:opacity-40 transition-colors ${
                       isBrutal
-                        ? 'rounded-[4px] border-2 border-[#1D2520] bg-[#FF907F] font-extrabold text-[#1D2520] shadow-[3px_3px_0px_#1D2520]'
+                        ? 'rounded-xl border-2 border-[#1D2520] bg-[#FF907F] font-extrabold text-[#1D2520] shadow-[3px_3px_0px_#1D2520]'
                         : 'rounded-xl border border-white/[0.12] bg-[#151C29] font-semibold text-[#EEF2F8] hover:bg-[#1E2738]'
                     }`}
                   >
@@ -367,7 +367,7 @@ export function InteractiveTimer({ mode, t }: InteractiveTimerProps) {
                     }}
                     className={`inline-flex h-9 items-center gap-1.5 px-3.5 text-xs cursor-pointer disabled:opacity-40 transition-colors ${
                       isBrutal
-                        ? 'rounded-[4px] border-2 border-[#1D2520] bg-[#FFFBEE] font-mono-num font-extrabold uppercase text-[#1D2520] shadow-[3px_3px_0px_#1D2520]'
+                        ? 'rounded-xl border-2 border-[#1D2520] bg-[#FFFBEE] font-mono-num font-extrabold uppercase text-[#1D2520] shadow-[3px_3px_0px_#1D2520]'
                         : 'rounded-xl border border-white/[0.12] bg-[#151C29] font-medium text-[#96A2B6] hover:text-[#EEF2F8]'
                     }`}
                   >
@@ -390,7 +390,7 @@ export function InteractiveTimer({ mode, t }: InteractiveTimerProps) {
                 <span className="font-mono-num text-xs font-extrabold uppercase tracking-wider text-[#A8E7CB]">
                   TELEMETRY // LIVE
                 </span>
-                <span className="h-2.5 w-2.5 bg-[#D9F369]" />
+                <span className="h-2.5 w-2.5 rounded-sm bg-[#D9F369]" />
               </div>
             )}
 
@@ -407,7 +407,7 @@ export function InteractiveTimer({ mode, t }: InteractiveTimerProps) {
                   <span
                     className={`px-2.5 py-1 font-mono-num text-[11px] ${
                       isBrutal
-                        ? 'rounded-[4px] border-2 border-[#1D2520] bg-[#D9F369] font-extrabold uppercase text-[#1D2520]'
+                        ? 'rounded-xl border-2 border-[#1D2520] bg-[#D9F369] font-extrabold uppercase text-[#1D2520]'
                         : 'rounded-lg border border-white/[0.08] bg-[#151C29] font-medium text-[#96A2B6]'
                     }`}
                   >
@@ -427,7 +427,7 @@ export function InteractiveTimer({ mode, t }: InteractiveTimerProps) {
                       key={stat.label}
                       className={`p-4 ${
                         isBrutal
-                          ? 'rounded-[4px] border-[2.5px] border-[#1D2520] shadow-[3px_3px_0px_#1D2520]'
+                          ? 'rounded-2xl border-[2.5px] border-[#1D2520] shadow-[3px_3px_0px_#1D2520]'
                           : 'rounded-2xl border border-white/[0.07] bg-[#121826]'
                       }`}
                       style={isBrutal ? { backgroundColor: stat.bg } : undefined}
@@ -457,7 +457,7 @@ export function InteractiveTimer({ mode, t }: InteractiveTimerProps) {
               <div
                 className={`flex-1 p-4 min-h-[160px] flex flex-col ${
                   isBrutal
-                    ? 'rounded-[4px] border-[2.5px] border-[#1D2520] bg-[#F6F0DD]'
+                    ? 'rounded-2xl border-[2.5px] border-[#1D2520] bg-[#F6F0DD]'
                     : 'rounded-2xl border border-white/[0.07] bg-[#070A10]'
                 }`}
               >
@@ -489,7 +489,7 @@ export function InteractiveTimer({ mode, t }: InteractiveTimerProps) {
                           key={solve.id}
                           className={`flex items-center justify-between px-3 py-2 font-mono-num text-sm ${
                             isBrutal
-                              ? 'rounded-[4px] border-2 border-[#1D2520] bg-[#FFFBEE]'
+                              ? 'rounded-xl border-2 border-[#1D2520] bg-[#FFFBEE]'
                               : 'rounded-xl bg-[#111622]'
                           }`}
                         >

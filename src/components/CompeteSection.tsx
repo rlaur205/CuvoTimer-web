@@ -60,7 +60,7 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-xl">
             {isBrutal ? (
-              <span className="inline-block rounded-[4px] border-[2.5px] border-[#1D2520] bg-[#FF907F] px-3 py-1 font-mono-num text-xs font-extrabold uppercase tracking-wider text-[#1D2520] shadow-[4px_4px_0px_#1D2520]">
+              <span className="inline-block rounded-xl border-[2.5px] border-[#1D2520] bg-[#FF907F] px-3.5 py-1 font-mono-num text-xs font-extrabold uppercase tracking-wider text-[#1D2520] shadow-[4px_4px_0px_#1D2520]">
                 03 // {t.compete.eyebrow}
               </span>
             ) : (
@@ -76,7 +76,13 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
             >
               {t.compete.title}
             </h2>
-            <p className="mt-3 text-base sm:text-lg text-[var(--fg-secondary)]">
+            <p
+              className={`mt-3 leading-relaxed ${
+                isBrutal
+                  ? 'rounded-2xl border-[2.5px] border-[#1D2520] bg-[#FFFBEE] px-4 py-3 font-mono-num text-sm font-bold text-[#1D2520] shadow-[4px_4px_0px_#1D2520]'
+                  : 'text-base sm:text-lg text-[var(--fg-secondary)]'
+              }`}
+            >
               {t.compete.subtitle}
             </p>
           </div>
@@ -85,7 +91,7 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
           <div
             className={`inline-flex p-1.5 self-start ${
               isBrutal
-                ? 'rounded-[6px] border-[2.5px] border-[#1D2520] bg-[#FFFBEE] shadow-[5px_5px_0px_#1D2520]'
+                ? 'rounded-2xl border-[2.5px] border-[#1D2520] bg-[#FFFBEE] shadow-[5px_5px_0px_#1D2520]'
                 : 'rounded-xl border border-white/[0.1] bg-[#0D111A]'
             }`}
           >
@@ -93,7 +99,7 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
               type="button"
               onClick={() => handleTabChange('rooms')}
               className={`inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm transition-colors cursor-pointer ${
-                isBrutal ? 'rounded-[4px] font-mono-num font-extrabold uppercase' : 'rounded-lg font-medium'
+                isBrutal ? 'rounded-xl font-mono-num font-extrabold uppercase' : 'rounded-lg font-medium'
               } ${
                 activeTab === 'rooms'
                   ? isBrutal
@@ -111,7 +117,7 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
               type="button"
               onClick={() => handleTabChange('tournament')}
               className={`inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm transition-colors cursor-pointer ${
-                isBrutal ? 'rounded-[4px] font-mono-num font-extrabold uppercase' : 'rounded-lg font-medium'
+                isBrutal ? 'rounded-xl font-mono-num font-extrabold uppercase' : 'rounded-lg font-medium'
               } ${
                 activeTab === 'tournament'
                   ? isBrutal
@@ -135,7 +141,7 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
               <span className="font-mono-num text-xs font-extrabold uppercase tracking-wider text-[#1D2520]">
                 {activeTab === 'rooms' ? 'MODE // ONLINE ROOMS' : 'MODE // WCA TOURNAMENT'}
               </span>
-              <span className="rounded-[4px] border-2 border-[#1D2520] bg-[#FFFBEE] px-2.5 py-0.5 font-mono-num text-[11px] font-extrabold uppercase text-[#1D2520]">
+              <span className="rounded-xl border-2 border-[#1D2520] bg-[#FFFBEE] px-2.5 py-0.5 font-mono-num text-[11px] font-extrabold uppercase text-[#1D2520]">
                 {content.badge}
               </span>
             </div>
@@ -156,15 +162,28 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
               >
                 {content.headline}
               </h3>
-              <p className="mt-3 text-base leading-relaxed text-[var(--fg-secondary)]">
+              <p
+                className={`mt-3 text-base leading-relaxed ${
+                  isBrutal
+                    ? 'rounded-xl border-2 border-[#1D2520] bg-[#F6F0DD] px-4 py-3 font-medium text-[#1D2520]'
+                    : 'text-[var(--fg-secondary)]'
+                }`}
+              >
                 {content.desc}
               </p>
 
-              <ul className="mt-6 space-y-3">
+              <ul className="mt-6 space-y-2.5">
                 {content.points.map((pt) => (
-                  <li key={pt} className="flex items-center gap-3 text-sm sm:text-base font-medium text-[var(--fg)]">
+                  <li
+                    key={pt}
+                    className={`flex items-center gap-3 text-sm sm:text-base font-medium text-[var(--fg)] ${
+                      isBrutal
+                        ? 'rounded-xl border-2 border-[#1D2520] bg-[#FFFBEE] px-3.5 py-2 shadow-[2px_2px_0px_#1D2520]'
+                        : ''
+                    }`}
+                  >
                     {isBrutal ? (
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[3px] border-2 border-[#1D2520] bg-[#D9F369] text-[#1D2520]">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border-2 border-[#1D2520] bg-[#D9F369] text-[#1D2520]">
                         <Check className="h-3.5 w-3.5 stroke-[2.5]" />
                       </span>
                     ) : (
@@ -185,7 +204,7 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
                       type="button"
                       onClick={() => setScreenIndex(idx)}
                       className={`h-9 px-3.5 text-xs cursor-pointer transition-colors ${
-                        isBrutal ? 'rounded-[4px] font-mono-num font-extrabold uppercase' : 'rounded-xl font-medium'
+                        isBrutal ? 'rounded-xl font-mono-num font-extrabold uppercase' : 'rounded-xl font-medium'
                       } ${
                         active
                           ? isBrutal

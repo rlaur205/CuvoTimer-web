@@ -59,7 +59,7 @@ export function Hero({ mode, t }: HeroProps) {
     <section
       ref={sceneRef}
       style={{ ['--mx' as string]: '0', ['--my' as string]: '0' }}
-      className="relative overflow-hidden pt-20 sm:pt-24 pb-0 lg:min-h-[760px] lg:h-[min(100svh,1000px)] flex flex-col justify-between"
+      className="relative overflow-hidden pt-24 sm:pt-28 pb-0 lg:min-h-[min(100svh,960px)] flex flex-col justify-between gap-4"
     >
       {/* Architectural Container Hairlines / Brutal Crosshairs */}
       <div className="pointer-events-none absolute inset-0 z-0">
@@ -97,11 +97,7 @@ export function Hero({ mode, t }: HeroProps) {
       )}
 
       {/* Upper Monumental Stage: Giant CUVO Wordmark + Dominant Center Phone */}
-      <div
-        className={`relative z-10 flex-1 flex items-center justify-center px-4 sm:px-8 min-h-[320px] sm:min-h-[380px] lg:min-h-0 ${
-          isBrutal ? 'pt-2 pb-2' : 'pt-2 pb-3'
-        }`}
-      >
+      <div className="relative z-10 flex-1 flex items-center justify-center px-4 sm:px-8 pt-3 pb-2 min-h-[320px] sm:min-h-[380px] lg:min-h-0">
         {/* Giant Background Architectural Wordmark */}
         <div
           aria-hidden="true"
@@ -149,7 +145,7 @@ export function Hero({ mode, t }: HeroProps) {
             initial={{ opacity: 0, y: 20, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className={`relative z-30 ${isBrutal ? 'lg:scale-[0.86] xl:scale-[0.94] origin-center' : ''}`}
+            className="relative z-30"
             style={{
               transform: 'translate3d(calc(var(--mx) * 24px), calc(var(--my) * 10px), 0)',
             }}
@@ -159,19 +155,19 @@ export function Hero({ mode, t }: HeroProps) {
               <>
                 <div
                   aria-hidden="true"
-                  className="hidden sm:block absolute top-8 -right-8 z-40 rotate-3 rounded-[4px] border-[2.5px] border-[#1D2520] bg-[#D9F369] px-3 py-1 font-mono-num text-[11px] font-extrabold uppercase tracking-wider text-[#1D2520] shadow-[4px_4px_0px_#1D2520]"
+                  className="hidden sm:block absolute top-6 -right-8 z-40 rotate-3 rounded-xl border-[2.5px] border-[#1D2520] bg-[#D9F369] px-3 py-1 font-mono-num text-[11px] font-extrabold uppercase tracking-wider text-[#1D2520] shadow-[4px_4px_0px_#1D2520]"
                 >
                   RETRO ENGINE
                 </div>
                 <div
                   aria-hidden="true"
-                  className="hidden sm:block absolute -left-8 bottom-16 z-40 -rotate-6 rounded-[4px] border-[2.5px] border-[#1D2520] bg-[#FF907F] px-3 py-1 font-mono-num text-[11px] font-extrabold uppercase text-[#1D2520] shadow-[4px_4px_0px_#1D2520]"
+                  className="hidden sm:block absolute -left-8 bottom-16 z-40 -rotate-6 rounded-xl border-[2.5px] border-[#1D2520] bg-[#FF907F] px-3 py-1 font-mono-num text-[11px] font-extrabold uppercase text-[#1D2520] shadow-[4px_4px_0px_#1D2520]"
                 >
                   0.01S PRECISION
                 </div>
                 <div
                   aria-hidden="true"
-                  className="hidden sm:block absolute -right-8 bottom-28 z-40 rotate-6 rounded-[4px] border-[2.5px] border-[#1D2520] bg-[#D9CEFF] px-3 py-1 font-mono-num text-[11px] font-extrabold uppercase text-[#1D2520] shadow-[4px_4px_0px_#1D2520]"
+                  className="hidden sm:block absolute -right-8 bottom-28 z-40 rotate-6 rounded-xl border-[2.5px] border-[#1D2520] bg-[#D9CEFF] px-3 py-1 font-mono-num text-[11px] font-extrabold uppercase text-[#1D2520] shadow-[4px_4px_0px_#1D2520]"
                 >
                   WCA READY
                 </div>
@@ -224,8 +220,8 @@ export function Hero({ mode, t }: HeroProps) {
           {/* Bottom-Left: Headline + Sub + CTAs */}
           <div className="lg:col-span-7">
             {isBrutal && (
-              <div className="mb-3.5 inline-flex items-center gap-2 rounded-[4px] border-[2.5px] border-[#1D2520] bg-[#FFD269] px-3 py-1 font-mono-num text-xs font-extrabold uppercase tracking-wider text-[#1D2520] shadow-[4px_4px_0px_#1D2520]">
-                <span className="h-2 w-2 bg-[#1D2520]" />
+              <div className="mb-3.5 inline-flex items-center gap-2 rounded-xl border-[2.5px] border-[#1D2520] bg-[#FFD269] px-3.5 py-1 font-mono-num text-xs font-extrabold uppercase tracking-wider text-[#1D2520] shadow-[4px_4px_0px_#1D2520]">
+                <span className="h-2 w-2 rounded-[2px] bg-[#1D2520]" />
                 <span>{t.hero.eyebrow}</span>
               </div>
             )}
@@ -238,7 +234,7 @@ export function Hero({ mode, t }: HeroProps) {
             >
               <span>{t.hero.titleLine1} </span>
               {isBrutal ? (
-                <span className="mt-1 inline-block -rotate-1 rounded-[4px] border-[3px] border-[#1D2520] bg-[#D9F369] px-3.5 py-0.5 text-[#1D2520] shadow-[7px_7px_0px_#1D2520]">
+                <span className="mt-1 inline-block -rotate-1 rounded-2xl border-[3px] border-[#1D2520] bg-[#D9F369] px-4 py-0.5 text-[#1D2520] shadow-[6px_6px_0px_#1D2520]">
                   {t.hero.titleLine2}
                 </span>
               ) : (
@@ -247,8 +243,10 @@ export function Hero({ mode, t }: HeroProps) {
             </h1>
 
             <p
-              className={`mt-4 max-w-xl text-sm sm:text-base lg:text-lg leading-relaxed ${
-                isBrutal ? 'text-[#1D2520] font-medium' : 'text-[var(--fg-secondary)]'
+              className={`mt-4 max-w-xl text-sm sm:text-base leading-relaxed ${
+                isBrutal
+                  ? 'rounded-2xl border-[2.5px] border-[#1D2520] bg-[#FFFBEE] px-4 py-3 font-medium text-[#1D2520] shadow-[4px_4px_0px_#1D2520]'
+                  : 'lg:text-lg text-[var(--fg-secondary)]'
               }`}
             >
               {t.hero.subtitle}
@@ -276,23 +274,23 @@ export function Hero({ mode, t }: HeroProps) {
             )}
 
             {isBrutal ? (
-              <div className="mt-2 grid w-full max-w-md grid-cols-3 border-[3px] border-[#1D2520] bg-[#FFFBEE] shadow-[6px_6px_0px_#1D2520]">
+              <div className="mt-2 grid w-full max-w-md grid-cols-3 overflow-hidden rounded-2xl border-[3px] border-[#1D2520] bg-[#FFFBEE] shadow-[6px_6px_0px_#1D2520]">
                 <div className="border-r-[3px] border-[#1D2520] p-3.5">
-                  <div className="h-1.5 w-full bg-[#D9F369] border border-[#1D2520] mb-2" />
+                  <div className="h-1.5 w-full rounded-full bg-[#D9F369] border border-[#1D2520] mb-2" />
                   <div className="text-2xl sm:text-3xl font-extrabold font-mono-num">27</div>
                   <div className="text-[11px] font-mono-num font-bold uppercase text-[#53574F] mt-0.5">
                     {t.hero.metrics.themes}
                   </div>
                 </div>
                 <div className="border-r-[3px] border-[#1D2520] p-3.5">
-                  <div className="h-1.5 w-full bg-[#D9CEFF] border border-[#1D2520] mb-2" />
+                  <div className="h-1.5 w-full rounded-full bg-[#D9CEFF] border border-[#1D2520] mb-2" />
                   <div className="text-2xl sm:text-3xl font-extrabold font-mono-num">15</div>
                   <div className="text-[11px] font-mono-num font-bold uppercase text-[#53574F] mt-0.5">
                     {t.hero.metrics.puzzles}
                   </div>
                 </div>
                 <div className="p-3.5">
-                  <div className="h-1.5 w-full bg-[#FFD269] border border-[#1D2520] mb-2" />
+                  <div className="h-1.5 w-full rounded-full bg-[#FFD269] border border-[#1D2520] mb-2" />
                   <div className="text-2xl sm:text-3xl font-extrabold font-mono-num">2</div>
                   <div className="text-[11px] font-mono-num font-bold uppercase text-[#53574F] mt-0.5">
                     {t.hero.metrics.designs}
