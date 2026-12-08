@@ -1,7 +1,7 @@
 import { ReactNode, useState } from 'react';
 import { DesignMode } from '../i18n/translations';
 
-export type PhoneSize = 'sm' | 'md' | 'hero' | 'heroSide';
+export type PhoneSize = 'sm' | 'md' | 'hero' | 'heroSide' | 'heroOuter';
 
 interface PhoneMockupProps {
   mode: DesignMode;
@@ -20,6 +20,7 @@ const SIZE_CLASSES: Record<PhoneSize, string> = {
   md: 'w-[236px] sm:w-[268px] lg:w-[292px] xl:w-[312px]',
   hero: 'w-[204px] sm:w-[232px] lg:w-[206px] xl:w-[244px] 2xl:w-[280px]',
   heroSide: 'w-[144px] lg:w-[142px] xl:w-[174px] 2xl:w-[198px]',
+  heroOuter: 'w-[120px] xl:w-[138px] 2xl:w-[158px]',
 };
 
 export function PhoneMockup({

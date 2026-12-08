@@ -155,47 +155,76 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
                 </span>
               )}
 
-              <h3
-                className={`text-2xl sm:text-4xl tracking-tight text-[var(--fg)] ${
-                  isBrutal ? 'font-extrabold uppercase' : 'mt-4 font-semibold'
-                }`}
-              >
-                {content.headline}
-              </h3>
-              <p
-                className={`mt-3 text-base leading-relaxed ${
-                  isBrutal
-                    ? 'rounded-xl border-2 border-[#1D2520] bg-[#F6F0DD] px-4 py-3 font-medium text-[#1D2520]'
-                    : 'text-[var(--fg-secondary)]'
-                }`}
-              >
-                {content.desc}
-              </p>
+              {isBrutal ? (
+                <div
+                  className={`inline-block rounded-2xl border-[2.5px] border-[#1D2520] px-4 py-2 shadow-[5px_5px_0px_#1D2520] ${
+                    activeTab === 'rooms' ? 'bg-[#FFD269]' : 'bg-[#D9F369]'
+                  }`}
+                >
+                  <h3 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-[#1D2520]">
+                    {content.headline}
+                  </h3>
+                </div>
+              ) : (
+                <h3 className="mt-4 text-2xl sm:text-4xl font-semibold tracking-tight text-[var(--fg)]">
+                  {content.headline}
+                </h3>
+              )}
+
+              {isBrutal ? (
+                <div className="mt-5 overflow-hidden rounded-2xl border-[2.5px] border-[#1D2520] bg-[#FFFBEE] shadow-[4px_4px_0px_#1D2520]">
+                  <div className="flex items-center justify-between border-b-2 border-[#1D2520] bg-[#A8E7CB] px-3.5 py-1.5 font-mono-num text-[11px] font-extrabold uppercase tracking-wider text-[#1D2520]">
+                    <span>{activeTab === 'rooms' ? 'SYNC // HEAD-TO-HEAD' : 'WCA // MULTI-ROUND'}</span>
+                    <span>READY</span>
+                  </div>
+                  <p className="px-4 py-3 text-base font-semibold leading-relaxed text-[#1D2520]">
+                    {content.desc}
+                  </p>
+                </div>
+              ) : (
+                <p className="mt-3 text-base leading-relaxed text-[var(--fg-secondary)]">
+                  {content.desc}
+                </p>
+              )}
 
               <ul className="mt-6 space-y-2.5">
-                {content.points.map((pt) => (
-                  <li
-                    key={pt}
-                    className={`flex items-center gap-3 text-sm sm:text-base font-medium text-[var(--fg)] ${
-                      isBrutal
-                        ? 'rounded-xl border-2 border-[#1D2520] bg-[#FFFBEE] px-3.5 py-2 shadow-[2px_2px_0px_#1D2520]'
-                        : ''
-                    }`}
-                  >
-                    {isBrutal ? (
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border-2 border-[#1D2520] bg-[#D9F369] text-[#1D2520]">
-                        <Check className="h-3.5 w-3.5 stroke-[2.5]" />
-                      </span>
-                    ) : (
-                      <Check className="h-4 w-4 shrink-0 stroke-[1.75] text-[#4A8BFF]" />
-                    )}
-                    <span>{pt}</span>
-                  </li>
-                ))}
+                {content.points.map((pt, i) => {
+                  const rowBgs = ['#D9F369', '#A8E7CB', '#FFD269'];
+                  const rowBg = rowBgs[i % rowBgs.length];
+                  return (
+                    <li
+                      key={pt}
+                      style={isBrutal ? { backgroundColor: rowBg } : undefined}
+                      className={`flex items-center gap-3 text-sm sm:text-base text-[var(--fg)] ${
+                        isBrutal
+                          ? 'rounded-2xl border-[2.5px] border-[#1D2520] px-4 py-2.5 font-bold text-[#1D2520] shadow-[3px_3px_0px_#1D2520]'
+                          : 'font-medium'
+                      }`}
+                    >
+                      {isBrutal ? (
+                        <span className="flex h-6 w-7 shrink-0 items-center justify-center rounded-lg border-2 border-[#1D2520] bg-[#1D2520] font-mono-num text-[11px] font-extrabold text-[#D9F369]">
+                          0{i + 1}
+                        </span>
+                      ) : (
+                        <Check className="h-4 w-4 shrink-0 stroke-[1.75] text-[#4A8BFF]" />
+                      )}
+                      <span>{pt}</span>
+                    </li>
+                  );
+                })}
               </ul>
 
+              {isBrutal && (
+                <div className="mt-6 flex items-center justify-between rounded-2xl border-[2.5px] border-[#1D2520] bg-[#1D2520] px-4 py-2.5 font-mono-num text-xs font-extrabold uppercase text-[#D9F369] shadow-[4px_4px_0px_#FFD269]">
+                  <span>{activeTab === 'rooms' ? 'CODE: CUVO-3X3' : 'ROUNDS: 1–4'}</span>
+                  <span className="text-[#FFFBEE]">
+                    {activeTab === 'rooms' ? 'LIVE SYNC 100%' : 'OFFICIAL +2 / DNF'}
+                  </span>
+                </div>
+              )}
+
               {/* Screen Selector */}
-              <div className="mt-8 flex flex-wrap items-center gap-2">
+              <div className="mt-7 flex flex-wrap items-center gap-2.5">
                 {screenLabels.map((label, idx) => {
                   const active = screenIndex === idx;
                   return (
@@ -203,15 +232,17 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
                       key={label}
                       type="button"
                       onClick={() => setScreenIndex(idx)}
-                      className={`h-9 px-3.5 text-xs cursor-pointer transition-colors ${
-                        isBrutal ? 'rounded-xl font-mono-num font-extrabold uppercase' : 'rounded-xl font-medium'
+                      className={`cursor-pointer transition-colors ${
+                        isBrutal
+                          ? 'h-10 rounded-xl border-[2.5px] border-[#1D2520] px-4 font-mono-num text-xs font-extrabold uppercase shadow-[3px_3px_0px_#1D2520]'
+                          : 'h-9 rounded-xl px-3.5 text-xs font-medium'
                       } ${
                         active
                           ? isBrutal
-                            ? 'border-2 border-[#1D2520] bg-[#D9F369] text-[#1D2520] shadow-[3px_3px_0px_#1D2520]'
+                            ? 'bg-[#FF907F] text-[#1D2520]'
                             : 'bg-[#EEF2F8] text-[#05070B]'
                           : isBrutal
-                          ? 'border-2 border-[#1D2520] bg-[#F6F0DD] text-[#1D2520]'
+                          ? 'bg-[#D9CEFF] text-[#1D2520]'
                           : 'border border-white/[0.12] bg-[#151C29] text-[#96A2B6] hover:text-[#EEF2F8]'
                       }`}
                     >
@@ -224,8 +255,24 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
 
             {/* Dual-Phone Depth Stage */}
             <div className="lg:col-span-7 flex items-center justify-center">
-              <div className="relative flex items-center justify-center">
+              <div
+                className={
+                  isBrutal
+                    ? 'relative flex items-center justify-center rounded-3xl border-[2.5px] border-[#1D2520] bg-[#F6F0DD] p-6 sm:p-8 shadow-[5px_5px_0px_#1D2520]'
+                    : 'relative flex items-center justify-center'
+                }
+              >
                 <div className="relative z-20">
+                  {isBrutal && (
+                    <div
+                      aria-hidden="true"
+                      className={`hidden sm:block absolute -top-3 -left-5 z-30 -rotate-3 rounded-xl border-[2.5px] border-[#1D2520] px-3 py-1 font-mono-num text-[11px] font-extrabold uppercase text-[#1D2520] shadow-[3px_3px_0px_#1D2520] ${
+                        activeTab === 'rooms' ? 'bg-[#D9F369]' : 'bg-[#FF907F]'
+                      }`}
+                    >
+                      {activeTab === 'rooms' ? 'LIVE SYNC' : 'WCA SIM'}
+                    </div>
+                  )}
                   <PhoneMockup
                     mode={mode}
                     size="md"

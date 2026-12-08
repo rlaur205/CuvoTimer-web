@@ -116,19 +116,41 @@ export function Hero({ mode, t }: HeroProps) {
           </span>
         </div>
 
-        {/* 3-Phone Fan: Center Phone Clearly Dominates */}
+        {/* 5-Phone Graduated Depth Fan: Center Phone Clearly Dominates */}
         <div className="relative z-20 flex items-center justify-center">
-          {/* Left Receding Flanking Screen */}
+          {/* Far-Left Outer Flanking Screen */}
           <motion.div
-            initial={{ opacity: 0, x: 24, y: 16 }}
-            animate={{ opacity: isBrutal ? 0.55 : 0.42, x: 0, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className={`hidden md:block -mr-8 lg:-mr-10 -translate-y-2 z-10 origin-bottom-right ${
-              isBrutal ? 'saturate-75' : 'blur-[1.2px] brightness-75'
+            initial={{ opacity: 0, x: 36, y: 24 }}
+            animate={{ opacity: isBrutal ? 0.34 : 0.24, x: 0, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className={`hidden xl:block -mr-9 -translate-y-4 z-0 origin-bottom-right ${
+              isBrutal ? 'saturate-50' : 'blur-[2px] brightness-65'
             }`}
             style={{
               transform:
-                'translate3d(calc(var(--mx) * 10px), calc(var(--my) * 4px), 0) rotate(-12deg)',
+                'translate3d(calc(var(--mx) * 5px), calc(var(--my) * 2px), 0) rotate(-18deg)',
+            }}
+          >
+            <PhoneMockup
+              mode={mode}
+              size="heroOuter"
+              subdued
+              imageSrc={isBrutal ? '/media/screens/sessions-retro.png' : '/media/screens/sessions-classic.png'}
+              alt="CuvoTimer unlimited sessions preview"
+            />
+          </motion.div>
+
+          {/* Inner-Left Receding Flanking Screen */}
+          <motion.div
+            initial={{ opacity: 0, x: 24, y: 16 }}
+            animate={{ opacity: isBrutal ? 0.62 : 0.48, x: 0, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className={`hidden md:block -mr-8 lg:-mr-10 -translate-y-2 z-10 origin-bottom-right ${
+              isBrutal ? 'saturate-80' : 'blur-[0.8px] brightness-80'
+            }`}
+            style={{
+              transform:
+                'translate3d(calc(var(--mx) * 12px), calc(var(--my) * 5px), 0) rotate(-10deg)',
             }}
           >
             <PhoneMockup
@@ -183,17 +205,17 @@ export function Hero({ mode, t }: HeroProps) {
             />
           </motion.div>
 
-          {/* Right Receding Flanking Screen */}
+          {/* Inner-Right Receding Flanking Screen */}
           <motion.div
             initial={{ opacity: 0, x: -24, y: 16 }}
-            animate={{ opacity: isBrutal ? 0.55 : 0.42, x: 0, y: 0 }}
+            animate={{ opacity: isBrutal ? 0.62 : 0.48, x: 0, y: 0 }}
             transition={{ duration: 0.7, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
             className={`hidden md:block -ml-8 lg:-ml-10 -translate-y-2 z-10 origin-bottom-left ${
-              isBrutal ? 'saturate-75' : 'blur-[1.2px] brightness-75'
+              isBrutal ? 'saturate-80' : 'blur-[0.8px] brightness-80'
             }`}
             style={{
               transform:
-                'translate3d(calc(var(--mx) * 10px), calc(var(--my) * 4px), 0) rotate(12deg)',
+                'translate3d(calc(var(--mx) * 12px), calc(var(--my) * 5px), 0) rotate(10deg)',
             }}
           >
             <PhoneMockup
@@ -202,6 +224,28 @@ export function Hero({ mode, t }: HeroProps) {
               subdued
               imageSrc={isBrutal ? '/media/screens/stats-retro.png' : '/media/screens/stats-classic.png'}
               alt="CuvoTimer statistics and averages preview"
+            />
+          </motion.div>
+
+          {/* Far-Right Outer Flanking Screen */}
+          <motion.div
+            initial={{ opacity: 0, x: -36, y: 24 }}
+            animate={{ opacity: isBrutal ? 0.34 : 0.24, x: 0, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            className={`hidden xl:block -ml-9 -translate-y-4 z-0 origin-bottom-left ${
+              isBrutal ? 'saturate-50' : 'blur-[2px] brightness-65'
+            }`}
+            style={{
+              transform:
+                'translate3d(calc(var(--mx) * 5px), calc(var(--my) * 2px), 0) rotate(18deg)',
+            }}
+          >
+            <PhoneMockup
+              mode={mode}
+              size="heroOuter"
+              subdued
+              imageSrc={isBrutal ? '/media/screens/room-retro-timer.png' : '/media/screens/room-classic-timer.png'}
+              alt="CuvoTimer live online rooms preview"
             />
           </motion.div>
         </div>
