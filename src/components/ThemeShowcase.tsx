@@ -189,7 +189,7 @@ export function ThemeShowcase({ mode, onToggleMode, lang, t }: ThemeShowcaseProp
         if (e.key === 'ArrowLeft') goTo(stageIndex - 1, -1);
       }}
       className={`relative pt-20 sm:pt-28 pb-28 sm:pb-36 transition-colors duration-500 outline-none ${
-        isBrutal ? 'border-t-2 border-[#1D2520]' : ''
+        isBrutal ? 'border-y-[3px] border-[#1D2520]' : ''
       }`}
       style={{
         backgroundColor: displayTheme.bg,
@@ -202,18 +202,24 @@ export function ThemeShowcase({ mode, onToggleMode, lang, t }: ThemeShowcaseProp
           <div>
             <div className="inline-flex items-center gap-2 text-xs font-medium opacity-85">
               <span
-                className="h-2.5 w-2.5 rounded-[3px]"
+                className={`h-2.5 w-2.5 ${isBrutal ? 'rounded-none' : 'rounded-[3px]'}`}
                 style={{
                   backgroundColor: displayTheme.accent,
-                  border: `1px solid ${displayTheme.line}`,
+                  border: `1.5px solid ${displayTheme.line}`,
                 }}
               />
-              <span>{t.themes.eyebrow}</span>
+              <span className={isBrutal ? 'font-mono-num font-extrabold uppercase tracking-wider' : ''}>
+                {t.themes.eyebrow}
+              </span>
             </div>
-            <h2 className="mt-2.5 text-3xl sm:text-5xl xl:text-6xl font-semibold tracking-tight">
+            <h2
+              className={`mt-2.5 text-3xl sm:text-5xl xl:text-6xl tracking-tight ${
+                isBrutal ? 'font-extrabold uppercase' : 'font-semibold'
+              }`}
+            >
               {t.themes.title}
             </h2>
-            <p className="mt-3 max-w-xl text-sm sm:text-base lg:text-lg opacity-75 leading-relaxed">
+            <p className="mt-3 max-w-xl text-sm sm:text-base lg:text-lg opacity-80 leading-relaxed">
               {t.themes.subtitle}
             </p>
           </div>
@@ -221,12 +227,16 @@ export function ThemeShowcase({ mode, onToggleMode, lang, t }: ThemeShowcaseProp
           <button
             type="button"
             onClick={onToggleMode}
-            className="inline-flex h-11 items-center self-start md:self-auto rounded-xl px-5 text-xs sm:text-sm font-medium cursor-pointer transition-opacity hover:opacity-90"
+            className={`inline-flex h-11 items-center self-start md:self-auto px-5 text-xs sm:text-sm cursor-pointer transition-opacity hover:opacity-90 ${
+              isBrutal
+                ? 'rounded-[4px] font-mono-num font-extrabold uppercase'
+                : 'rounded-xl font-medium'
+            }`}
             style={{
               backgroundColor: displayTheme.surface,
               color: displayTheme.text,
-              border: `${isBrutal ? '2px' : '1px'} solid ${displayTheme.line}`,
-              boxShadow: isBrutal ? `3px 3px 0px ${displayTheme.line}` : undefined,
+              border: `${isBrutal ? '2.5px' : '1px'} solid ${displayTheme.line}`,
+              boxShadow: isBrutal ? `4px 4px 0px ${displayTheme.line}` : undefined,
             }}
           >
             {isBrutal ? t.themes.backClassicBtn : t.themes.tryRetroBtn}
@@ -367,15 +377,21 @@ export function ThemeShowcase({ mode, onToggleMode, lang, t }: ThemeShowcaseProp
       {/* All 27 Themes + Retro Matrix */}
       <div className="mx-auto mt-10 max-w-[1520px] px-5 sm:px-8 lg:px-12">
         <div
-          className="rounded-[22px] p-6 sm:p-8"
+          className={`p-6 sm:p-8 ${isBrutal ? 'rounded-[6px]' : 'rounded-[22px]'}`}
           style={{
             backgroundColor: displayTheme.surface,
-            border: `${isBrutal ? '2px' : '1px'} solid ${displayTheme.line}`,
-            boxShadow: isBrutal ? `4px 4px 0px ${displayTheme.line}` : undefined,
+            border: `${isBrutal ? '3px' : '1px'} solid ${displayTheme.line}`,
+            boxShadow: isBrutal ? `8px 8px 0px ${displayTheme.line}` : undefined,
           }}
         >
           <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
-            <h3 className="text-lg sm:text-xl font-semibold tracking-tight">{t.themes.matrixTitle}</h3>
+            <h3
+              className={`text-lg sm:text-xl tracking-tight ${
+                isBrutal ? 'font-extrabold uppercase' : 'font-semibold'
+              }`}
+            >
+              {t.themes.matrixTitle}
+            </h3>
             <span className="font-mono-num text-xs opacity-70">27 Classic + Retro</span>
           </div>
 

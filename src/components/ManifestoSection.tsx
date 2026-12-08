@@ -45,26 +45,24 @@ export function ManifestoSection({ mode, t }: ManifestoSectionProps) {
 
   return (
     <section className="relative">
-      {/* Architectural Metadata Divider Bar */}
-      <div
-        className={
-          isBrutal
-            ? 'border-y-2 border-[#1D2520] bg-[#FFFBEE]'
-            : 'border-y border-white/[0.08] bg-[#070A10]'
-        }
-      >
-        <div className="mx-auto flex max-w-[1520px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12 py-4 font-mono-num text-[11px] sm:text-xs tracking-[0.14em] uppercase text-[var(--fg-muted)]">
-          <span>{t.manifesto.leftMeta}</span>
-          <span className="hidden sm:inline">{t.manifesto.centerMeta}</span>
-          <span>{t.manifesto.rightMeta}</span>
+      {/* Classic Metadata Divider Bar (Brutal mode has the Lime Marquee Ticker directly above) */}
+      {!isBrutal && (
+        <div className="border-y border-white/[0.08] bg-[#070A10]">
+          <div className="mx-auto flex max-w-[1520px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12 py-4 font-mono-num text-[11px] sm:text-xs tracking-[0.14em] uppercase text-[var(--fg-muted)]">
+            <span>{t.manifesto.leftMeta}</span>
+            <span className="hidden sm:inline">{t.manifesto.centerMeta}</span>
+            <span>{t.manifesto.rightMeta}</span>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Scroll-Driven Word-Fill Manifesto */}
       <div ref={containerRef} className="py-16 sm:py-24 px-5 sm:px-8 lg:px-12">
         <p
-          className="mx-auto max-w-5xl text-center font-medium leading-[1.2] tracking-[-0.025em] text-[var(--fg)]"
-          style={{ fontSize: 'clamp(1.65rem, 3.1vw, 3.25rem)' }}
+          className={`mx-auto max-w-5xl text-center leading-[1.18] tracking-[-0.03em] text-[var(--fg)] ${
+            isBrutal ? 'font-extrabold uppercase' : 'font-medium'
+          }`}
+          style={{ fontSize: 'clamp(1.6rem, 3vw, 3.2rem)' }}
         >
           {words.map((word, idx) => {
             const start = idx / words.length;

@@ -1,21 +1,25 @@
 import { ReactNode, useState } from 'react';
 import { DesignMode } from '../i18n/translations';
 
+export type PhoneSize = 'sm' | 'md' | 'hero' | 'heroSide';
+
 interface PhoneMockupProps {
   mode: DesignMode;
   videoSrc?: string;
   imageSrc?: string;
   posterSrc?: string;
   alt: string;
-  size?: 'sm' | 'md' | 'lg';
+  size?: PhoneSize;
+  subdued?: boolean;
   className?: string;
   children?: ReactNode;
 }
 
-const SIZE_CLASSES: Record<'sm' | 'md' | 'lg', string> = {
-  sm: 'w-[190px] sm:w-[216px] lg:w-[236px]',
-  md: 'w-[240px] sm:w-[272px] lg:w-[296px] xl:w-[316px]',
-  lg: 'w-[196px] sm:w-[224px] lg:w-[208px] xl:w-[242px] 2xl:w-[276px]',
+const SIZE_CLASSES: Record<PhoneSize, string> = {
+  sm: 'w-[186px] sm:w-[210px] lg:w-[228px]',
+  md: 'w-[236px] sm:w-[268px] lg:w-[292px] xl:w-[312px]',
+  hero: 'w-[212px] sm:w-[240px] lg:w-[190px] xl:w-[252px] 2xl:w-[292px]',
+  heroSide: 'w-[152px] lg:w-[138px] xl:w-[178px] 2xl:w-[204px]',
 };
 
 export function PhoneMockup({
@@ -25,6 +29,7 @@ export function PhoneMockup({
   posterSrc,
   alt,
   size = 'md',
+  subdued = false,
   className = '',
   children,
 }: PhoneMockupProps) {
@@ -36,8 +41,12 @@ export function PhoneMockup({
       <div
         className={`relative aspect-[9/19.4] w-full overflow-hidden rounded-[40px] p-2 transition-[background-color,border-color,box-shadow] duration-200 ${
           isBrutal
-            ? 'border-2 border-[#1D2520] bg-[#1D2520] shadow-[8px_8px_0px_#1D2520]'
-            : 'border border-white/[0.14] bg-[#0F1420] shadow-[0_32px_90px_rgba(0,0,0,0.7)] ring-1 ring-inset ring-white/15'
+            ? subdued
+              ? 'border-[2.5px] border-[#1D2520] bg-[#1D2520] shadow-[5px_5px_0px_#1D2520]'
+              : 'border-[3.5px] border-[#1D2520] bg-[#1D2520] shadow-[10px_10px_0px_#1D2520]'
+            : subdued
+            ? 'border border-white/[0.1] bg-[#0D111B] shadow-[0_20px_50px_rgba(0,0,0,0.5)]'
+            : 'border border-white/[0.16] bg-[#0F1420] shadow-[0_36px_100px_rgba(0,0,0,0.75)] ring-1 ring-inset ring-white/15'
         }`}
       >
         {/* Dynamic Island */}

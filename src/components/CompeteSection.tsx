@@ -59,15 +59,21 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
       <div className="mx-auto max-w-[1520px] px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 text-xs font-medium text-[var(--fg-secondary)]">
-              <span
-                className={`h-1.5 w-1.5 rounded-[2px] ${
-                  isBrutal ? 'bg-[#1D2520]' : 'bg-[#4A8BFF]'
-                }`}
-              />
-              <span>{t.compete.eyebrow}</span>
-            </div>
-            <h2 className="mt-2.5 text-3xl sm:text-5xl xl:text-6xl font-semibold tracking-tight text-[var(--fg)]">
+            {isBrutal ? (
+              <span className="inline-block rounded-[4px] border-[2.5px] border-[#1D2520] bg-[#FF907F] px-3 py-1 font-mono-num text-xs font-extrabold uppercase tracking-wider text-[#1D2520] shadow-[4px_4px_0px_#1D2520]">
+                03 // {t.compete.eyebrow}
+              </span>
+            ) : (
+              <div className="inline-flex items-center gap-2 text-xs font-medium text-[var(--fg-secondary)]">
+                <span className="h-1.5 w-1.5 rounded-[2px] bg-[#4A8BFF]" />
+                <span>{t.compete.eyebrow}</span>
+              </div>
+            )}
+            <h2
+              className={`mt-3 text-3xl sm:text-5xl xl:text-6xl tracking-tight text-[var(--fg)] ${
+                isBrutal ? 'font-extrabold uppercase' : 'font-semibold'
+              }`}
+            >
               {t.compete.title}
             </h2>
             <p className="mt-3 text-base sm:text-lg text-[var(--fg-secondary)]">
@@ -77,62 +83,77 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
 
           {/* Tab Switcher */}
           <div
-            className={`inline-flex p-1 self-start ${
+            className={`inline-flex p-1.5 self-start ${
               isBrutal
-                ? 'rounded-xl border-2 border-[#1D2520] bg-[#FFFBEE] shadow-[3px_3px_0px_#1D2520]'
+                ? 'rounded-[6px] border-[2.5px] border-[#1D2520] bg-[#FFFBEE] shadow-[5px_5px_0px_#1D2520]'
                 : 'rounded-xl border border-white/[0.1] bg-[#0D111A]'
             }`}
           >
             <button
               type="button"
               onClick={() => handleTabChange('rooms')}
-              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm transition-colors cursor-pointer ${
+                isBrutal ? 'rounded-[4px] font-mono-num font-extrabold uppercase' : 'rounded-lg font-medium'
+              } ${
                 activeTab === 'rooms'
                   ? isBrutal
-                    ? 'bg-[#D9F369] text-[#1D2520] border border-[#1D2520]'
+                    ? 'bg-[#D9F369] text-[#1D2520] border-2 border-[#1D2520]'
                     : 'bg-[#EEF2F8] text-[#05070B]'
                   : isBrutal
-                  ? 'text-[#4A524C] hover:text-[#1D2520]'
+                  ? 'text-[#53574F] hover:text-[#1D2520]'
                   : 'text-[#96A2B6] hover:text-[#EEF2F8]'
               }`}
             >
-              <Users className="h-4 w-4 stroke-[1.5]" />
+              <Users className="h-4 w-4 stroke-[1.75]" />
               <span>{t.compete.tabs.rooms}</span>
             </button>
             <button
               type="button"
               onClick={() => handleTabChange('tournament')}
-              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm transition-colors cursor-pointer ${
+                isBrutal ? 'rounded-[4px] font-mono-num font-extrabold uppercase' : 'rounded-lg font-medium'
+              } ${
                 activeTab === 'tournament'
                   ? isBrutal
-                    ? 'bg-[#FFD269] text-[#1D2520] border border-[#1D2520]'
+                    ? 'bg-[#FFD269] text-[#1D2520] border-2 border-[#1D2520]'
                     : 'bg-[#EEF2F8] text-[#05070B]'
                   : isBrutal
-                  ? 'text-[#4A524C] hover:text-[#1D2520]'
+                  ? 'text-[#53574F] hover:text-[#1D2520]'
                   : 'text-[#96A2B6] hover:text-[#EEF2F8]'
               }`}
             >
-              <Trophy className="h-4 w-4 stroke-[1.5]" />
+              <Trophy className="h-4 w-4 stroke-[1.75]" />
               <span>{t.compete.tabs.tournament}</span>
             </button>
           </div>
         </div>
 
         {/* Wide Dual-Phone Stage Card */}
-        <div className="studio-card mt-10 p-6 sm:p-10 lg:p-14">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <span
-                className={`inline-block px-2.5 py-1 text-xs font-medium ${
-                  isBrutal
-                    ? 'rounded-lg border-2 border-[#1D2520] bg-[#D9CEFF] text-[#1D2520]'
-                    : 'rounded-md border border-[rgba(74,139,255,0.3)] bg-[rgba(74,139,255,0.12)] text-[#8AB4FF]'
-                }`}
-              >
+        <div className="studio-card mt-10 overflow-hidden">
+          {isBrutal && (
+            <div className="flex items-center justify-between border-b-[3px] border-[#1D2520] bg-[#D9CEFF] px-6 py-2.5">
+              <span className="font-mono-num text-xs font-extrabold uppercase tracking-wider text-[#1D2520]">
+                {activeTab === 'rooms' ? 'MODE // ONLINE ROOMS' : 'MODE // WCA TOURNAMENT'}
+              </span>
+              <span className="rounded-[4px] border-2 border-[#1D2520] bg-[#FFFBEE] px-2.5 py-0.5 font-mono-num text-[11px] font-extrabold uppercase text-[#1D2520]">
                 {content.badge}
               </span>
+            </div>
+          )}
 
-              <h3 className="mt-4 text-2xl sm:text-4xl font-semibold tracking-tight text-[var(--fg)]">
+          <div className="grid grid-cols-1 items-center gap-10 p-6 sm:p-10 lg:p-14 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              {!isBrutal && (
+                <span className="inline-block rounded-md border border-[rgba(74,139,255,0.3)] bg-[rgba(74,139,255,0.12)] px-2.5 py-1 text-xs font-medium text-[#8AB4FF]">
+                  {content.badge}
+                </span>
+              )}
+
+              <h3
+                className={`text-2xl sm:text-4xl tracking-tight text-[var(--fg)] ${
+                  isBrutal ? 'font-extrabold uppercase' : 'mt-4 font-semibold'
+                }`}
+              >
                 {content.headline}
               </h3>
               <p className="mt-3 text-base leading-relaxed text-[var(--fg-secondary)]">
@@ -141,12 +162,14 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
 
               <ul className="mt-6 space-y-3">
                 {content.points.map((pt) => (
-                  <li key={pt} className="flex items-center gap-3 text-sm sm:text-base text-[var(--fg)]">
-                    <Check
-                      className={`h-4 w-4 shrink-0 stroke-[1.75] ${
-                        isBrutal ? 'text-[#1D2520]' : 'text-[#4A8BFF]'
-                      }`}
-                    />
+                  <li key={pt} className="flex items-center gap-3 text-sm sm:text-base font-medium text-[var(--fg)]">
+                    {isBrutal ? (
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[3px] border-2 border-[#1D2520] bg-[#D9F369] text-[#1D2520]">
+                        <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                      </span>
+                    ) : (
+                      <Check className="h-4 w-4 shrink-0 stroke-[1.75] text-[#4A8BFF]" />
+                    )}
                     <span>{pt}</span>
                   </li>
                 ))}
@@ -161,10 +184,12 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
                       key={label}
                       type="button"
                       onClick={() => setScreenIndex(idx)}
-                      className={`h-9 rounded-xl px-3.5 text-xs font-medium cursor-pointer transition-colors ${
+                      className={`h-9 px-3.5 text-xs cursor-pointer transition-colors ${
+                        isBrutal ? 'rounded-[4px] font-mono-num font-extrabold uppercase' : 'rounded-xl font-medium'
+                      } ${
                         active
                           ? isBrutal
-                            ? 'border-2 border-[#1D2520] bg-[#D9F369] text-[#1D2520] shadow-[2px_2px_0px_#1D2520]'
+                            ? 'border-2 border-[#1D2520] bg-[#D9F369] text-[#1D2520] shadow-[3px_3px_0px_#1D2520]'
                             : 'bg-[#EEF2F8] text-[#05070B]'
                           : isBrutal
                           ? 'border-2 border-[#1D2520] bg-[#F6F0DD] text-[#1D2520]'
@@ -196,11 +221,12 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
                   type="button"
                   onClick={() => setScreenIndex(secondaryIndex)}
                   aria-label={screenLabels[secondaryIndex]}
-                  className="hidden sm:block relative z-10 -ml-10 lg:-ml-12 rotate-6 scale-[0.82] opacity-70 hover:opacity-95 transition-opacity duration-200 cursor-pointer focus:outline-none"
+                  className="hidden sm:block relative z-10 -ml-12 lg:-ml-14 rotate-8 scale-[0.76] opacity-60 hover:opacity-90 transition-opacity duration-200 cursor-pointer focus:outline-none"
                 >
                   <PhoneMockup
                     mode={mode}
                     size="md"
+                    subdued
                     imageSrc={secondaryMedia.imageSrc ?? secondaryMedia.posterSrc}
                     alt={secondaryMedia.alt}
                   />

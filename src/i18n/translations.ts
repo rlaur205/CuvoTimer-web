@@ -22,6 +22,7 @@ export interface Translations {
     subtitle: string;
     ctaIos: string;
     ctaSecondary: string;
+    marqueeTape: string;
     metrics: {
       themes: string;
       puzzles: string;
@@ -36,6 +37,7 @@ export interface Translations {
   };
   sandbox: {
     eyebrow: string;
+    windowTitle: string;
     title: string;
     newScramble: string;
     holdPrompt: string;
@@ -130,6 +132,7 @@ export interface Translations {
     subtitle: string;
     ios: {
       badge: string;
+      brutalBanner: string;
       title: string;
       desc: string;
       specs: string[];
@@ -178,6 +181,8 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         'A native speedcubing timer built for focus: offline WCA scrambles, 27 handcrafted themes, private live rooms, and a tactile Retro mode.',
       ctaIos: 'Download for iOS',
       ctaSecondary: 'Try the timer',
+      marqueeTape:
+        'CUVO // CUVOTIMER // OFFLINE WCA SCRAMBLES // 27 THEMES // RETRO ENGINE // PRIVATE ROOMS // WCA INSPECTION // ',
       metrics: {
         themes: 'Themes',
         puzzles: 'WCA & FTO',
@@ -192,6 +197,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     },
     sandbox: {
       eyebrow: 'Interactive timer',
+      windowTitle: 'CUVO_TIMER // 3×3 WCA',
       title: 'Hold, release, and solve',
       newScramble: 'New scramble',
       holdPrompt: 'Press & hold pad or',
@@ -295,6 +301,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       subtitle: 'CuvoTimer is ready for iPhone, with Android in active development',
       ios: {
         badge: 'iOS 17.4+ · Native SwiftUI',
+        brutalBanner: 'iOS 17.4+ // READY',
         title: 'CuvoTimer for iPhone',
         desc: 'Offline WCA scrambles, 27 Classic themes, Retro mode, private rooms, and full csTimer import.',
         specs: ['iOS 17.4 or later', '100% offline timer & scrambles', 'Cloud rooms & Google Sign-In'],
@@ -341,6 +348,8 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         'Un cronómetro nativo de speedcubing diseñado para concentrarte: scrambles WCA offline, 27 temas cuidados, salas privadas en vivo y modo Retro táctil.',
       ctaIos: 'Descargar para iOS',
       ctaSecondary: 'Probar cronómetro',
+      marqueeTape:
+        'CUVO // CUVOTIMER // SCRAMBLES WCA OFFLINE // 27 TEMAS // MOTOR RETRO // SALAS PRIVADAS // INSPECCIÓN WCA // ',
       metrics: {
         themes: 'Temas',
         puzzles: 'WCA y FTO',
@@ -355,6 +364,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     },
     sandbox: {
       eyebrow: 'Cronómetro interactivo',
+      windowTitle: 'CUVO_TIMER // 3×3 WCA',
       title: 'Mantén, suelta y resuelve',
       newScramble: 'Nuevo scramble',
       holdPrompt: 'Mantén pulsado o usa',
@@ -458,6 +468,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       subtitle: 'CuvoTimer está listo para iPhone, con la versión de Android en desarrollo',
       ios: {
         badge: 'iOS 17.4+ · SwiftUI nativo',
+        brutalBanner: 'iOS 17.4+ // LISTO',
         title: 'CuvoTimer para iPhone',
         desc: 'Scrambles WCA offline, 27 temas Clásicos, modo Retro, salas privadas e importación desde csTimer.',
         specs: ['iOS 17.4 o posterior', 'Cronómetro y scrambles 100% offline', 'Salas online e inicio con Google'],
