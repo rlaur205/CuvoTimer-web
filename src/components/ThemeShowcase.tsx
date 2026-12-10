@@ -188,7 +188,7 @@ export function ThemeShowcase({ mode, onToggleMode, lang, t }: ThemeShowcaseProp
         if (e.key === 'ArrowRight') goTo(stageIndex + 1, 1);
         if (e.key === 'ArrowLeft') goTo(stageIndex - 1, -1);
       }}
-      className={`relative pt-20 sm:pt-28 pb-28 sm:pb-36 transition-colors duration-500 outline-none ${
+      className={`site-themes relative pt-20 sm:pt-28 pb-28 sm:pb-36 transition-colors duration-500 outline-none ${
         isBrutal ? 'border-y-[3px] border-[#1D2520]' : ''
       }`}
       style={{

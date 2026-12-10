@@ -1,0 +1,15 @@
+Ardia
+Copyright 2026 Mantra Patel
+
+The following images are redistributed unchanged from the Ardia website source.
+https://github.com/ardia-browser/ardia
+
+ardia-impasto-soft.webp
+https://github.com/ardia-browser/ardia/blob/main/apps/site/src/assets/paint/impasto-soft.webp
+
+ardia-impasto.webp
+https://github.com/ardia-browser/ardia/blob/main/apps/site/src/assets/paint/impasto.webp
+
+Ardia's NOTICE identifies Apache License 2.0 for its own source files.
+https://github.com/ardia-browser/ardia/blob/main/NOTICE
+See ARDIA-LICENSE.txt.

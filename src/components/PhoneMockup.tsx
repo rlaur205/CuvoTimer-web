@@ -89,7 +89,7 @@ export function PhoneMockup({
   const frame = FRAME_STYLES[size];
 
   return (
-    <div className={`relative mx-auto select-none ${SIZE_CLASSES[size]} ${className}`}>
+    <div className={`phone-mockup relative mx-auto select-none ${SIZE_CLASSES[size]} ${className}`}>
       <div
         className={`relative aspect-[9/19.4] w-full overflow-hidden transition-[background-color,border-color,box-shadow] duration-200 ${frame.outer} ${
           isBrutal

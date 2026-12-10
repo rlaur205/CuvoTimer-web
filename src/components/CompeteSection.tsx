@@ -1,3 +1,4 @@
+import { useModeScreens } from '../data/modeScreens';
 import { useState } from 'react';
 import { Check, Trophy, Users } from 'lucide-react';
 import { DesignMode, Translations } from '../i18n/translations';
@@ -10,6 +11,7 @@ interface CompeteSectionProps {
 
 export function CompeteSection({ mode, t }: CompeteSectionProps) {
   const isBrutal = mode === 'brutal';
+  const screens = useModeScreens();
   const [activeTab, setActiveTab] = useState<'rooms' | 'tournament'>('rooms');
   const [screenIndex, setScreenIndex] = useState(0);
 
@@ -25,22 +27,22 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
     if (activeTab === 'rooms') {
       if (idx === 0) {
         return {
-          videoSrc: !isBrutal ? '/media/videos/room-classic.mp4' : undefined,
-          imageSrc: isBrutal ? '/media/screens/room-retro-timer.png' : undefined,
+          videoSrc: !screens['room-timer'] && !isBrutal ? '/media/videos/room-classic.mp4' : undefined,
+          imageSrc: screens['room-timer'] ?? (isBrutal ? '/media/screens/room-retro-timer.png' : undefined),
           posterSrc: '/media/screens/room-classic-timer.png',
           alt: 'CuvoTimer private online room',
         };
       }
       return {
-        imageSrc: isBrutal
+        imageSrc: screens['room-done'] ?? (isBrutal
           ? '/media/screens/room-retro-done.png'
-          : '/media/screens/room-classic-done.png',
+          : '/media/screens/room-classic-done.png'),
         alt: 'CuvoTimer private room finished round',
       };
     }
 
     const tournamentImages = [
-      '/media/screens/comp-timer.png',
+      screens['comp-timer'] ?? '/media/screens/comp-timer.png',
       '/media/screens/comp-config.png',
       '/media/screens/comp-result.png',
     ];

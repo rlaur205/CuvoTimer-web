@@ -183,15 +183,6 @@ export function InteractiveTimer({ mode, t }: InteractiveTimerProps) {
       ? 'text-[#1D2520]'
       : 'text-[#EEF2F8]';
 
-  const readinessBarColor =
-    phase === 'holding'
-      ? '#E5484D'
-      : phase === 'ready'
-      ? '#4CC38A'
-      : phase === 'running'
-      ? '#4A8BFF'
-      : 'transparent';
-
   return (
     <section id="try-timer" className="pb-20 sm:pb-28">
       <div className="mx-auto max-w-[1520px] px-5 sm:px-8 lg:px-12">
@@ -247,7 +238,7 @@ export function InteractiveTimer({ mode, t }: InteractiveTimerProps) {
 
               {/* Scramble Bar */}
               <div
-                className={`mt-6 px-4 py-3.5 text-center font-mono-num text-sm sm:text-base lg:text-lg font-bold tracking-wide ${
+                className={`timer-scramble mt-6 px-4 py-3.5 text-center font-mono-num text-sm sm:text-base lg:text-lg font-bold tracking-wide ${
                   isBrutal
                     ? 'rounded-2xl border-[2.5px] border-[#1D2520] bg-[#D9CEFF] text-[#1D2520] shadow-[4px_4px_0px_#1D2520]'
                     : 'rounded-xl border border-white/[0.08] bg-[#070A10] text-[#EEF2F8]'
@@ -316,19 +307,6 @@ export function InteractiveTimer({ mode, t }: InteractiveTimerProps) {
                   )}
                 </div>
 
-                {/* Bottom Readiness Edge Bar */}
-                <div
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1.5 transition-all duration-200"
-                  style={{
-                    backgroundColor: readinessBarColor,
-                    width:
-                      phase === 'holding'
-                        ? '55%'
-                        : phase === 'ready' || phase === 'running'
-                        ? '100%'
-                        : '0%',
-                  }}
-                />
               </div>
 
               {/* Bottom Controls */}
@@ -416,7 +394,7 @@ export function InteractiveTimer({ mode, t }: InteractiveTimerProps) {
                 </div>
 
                 {/* 2x2 Metrics Grid */}
-                <div className="mt-5 grid grid-cols-2 gap-3">
+                <div className="timer-metrics mt-5 grid grid-cols-2 gap-3">
                   {[
                     { label: t.sandbox.solves, value: String(stats.count), bg: '#D9F369' },
                     { label: t.sandbox.best, value: stats.best, bg: '#A8E7CB' },
@@ -455,7 +433,7 @@ export function InteractiveTimer({ mode, t }: InteractiveTimerProps) {
 
               {/* Solves Log */}
               <div
-                className={`flex-1 p-4 min-h-[160px] flex flex-col ${
+                className={`timer-log flex-1 p-4 min-h-[160px] flex flex-col ${
                   isBrutal
                     ? 'rounded-2xl border-[2.5px] border-[#1D2520] bg-[#F6F0DD]'
                     : 'rounded-2xl border border-white/[0.07] bg-[#070A10]'

@@ -1,5 +1,5 @@
 export type Lang = 'en' | 'es';
-export type DesignMode = 'classic' | 'brutal';
+export type DesignMode = 'classic' | 'brutal' | 'horizonte' | 'plumon';
 
 export interface Translations {
   metaTitle: string;
@@ -193,7 +193,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       leftMeta: 'WCA SCRAMBLER · OFFLINE',
       centerMeta: 'SCROLL TO EXPLORE',
       rightMeta: 'SWIFTUI NATIVE · 0.01S',
-      text: 'Built for cubers who care about feel: instant hold-to-start precision, zero distraction during inspection, and two complete visual worlds in your pocket.',
+      text: 'Built for cubers who care about feel: instant hold-to-start precision, zero distraction during inspection, and four complete visual worlds in your pocket.',
     },
     sandbox: {
       eyebrow: 'Interactive timer',
@@ -360,7 +360,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       leftMeta: 'SCRAMBLER WCA · OFFLINE',
       centerMeta: 'DESLIZA PARA EXPLORAR',
       rightMeta: 'SWIFTUI NATIVO · 0.01S',
-      text: 'Hecho para cubers que valoran el tacto: precisión instantánea al soltar, cero ruido durante la inspección y dos mundos visuales completos en tu bolsillo.',
+      text: 'Hecho para cubers que valoran el tacto: precisión instantánea al soltar, cero ruido durante la inspección y cuatro mundos visuales completos en tu bolsillo.',
     },
     sandbox: {
       eyebrow: 'Cronómetro interactivo',

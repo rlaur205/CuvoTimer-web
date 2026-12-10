@@ -1,3 +1,4 @@
+import { useModeScreens } from '../data/modeScreens';
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
@@ -11,6 +12,7 @@ interface HeroProps {
 
 export function Hero({ mode, t }: HeroProps) {
   const isBrutal = mode === 'brutal';
+  const screens = useModeScreens();
   const sceneRef = useRef<HTMLElement | null>(null);
 
   // Smooth rAF pointer parallax for the 3-phone stage on desktop fine pointers
@@ -138,7 +140,7 @@ export function Hero({ mode, t }: HeroProps) {
                 mode={mode}
                 size="heroOuter"
                 subdued
-                imageSrc={isBrutal ? '/media/screens/sessions-retro.png' : '/media/screens/sessions-classic.png'}
+                imageSrc={screens.sessions ?? (isBrutal ? '/media/screens/sessions-retro.png' : '/media/screens/sessions-classic.png')}
                 alt="CuvoTimer unlimited sessions preview"
               />
             </div>
@@ -164,7 +166,7 @@ export function Hero({ mode, t }: HeroProps) {
                 mode={mode}
                 size="heroSide"
                 subdued
-                imageSrc={isBrutal ? '/media/screens/detail-retro.png' : '/media/screens/detail-classic.png'}
+                imageSrc={screens.detail ?? (isBrutal ? '/media/screens/detail-retro.png' : '/media/screens/detail-classic.png')}
                 alt="CuvoTimer scramble and 2D diagram preview"
               />
             </div>
@@ -209,7 +211,8 @@ export function Hero({ mode, t }: HeroProps) {
               <PhoneMockup
                 mode={mode}
                 size="hero"
-                videoSrc={isBrutal ? '/media/videos/timer-retro.mp4' : '/media/videos/timer-classic.mp4'}
+                videoSrc={screens.timer ? undefined : (isBrutal ? '/media/videos/timer-retro.mp4' : '/media/videos/timer-classic.mp4')}
+                imageSrc={screens.timer}
                 posterSrc={isBrutal ? '/media/themes/retro-light.png' : '/media/themes/dark.png'}
                 alt="CuvoTimer iOS live timer preview"
               />
@@ -236,7 +239,7 @@ export function Hero({ mode, t }: HeroProps) {
                 mode={mode}
                 size="heroSide"
                 subdued
-                imageSrc={isBrutal ? '/media/screens/stats-retro.png' : '/media/screens/stats-classic.png'}
+                imageSrc={screens.stats ?? (isBrutal ? '/media/screens/stats-retro.png' : '/media/screens/stats-classic.png')}
                 alt="CuvoTimer statistics and averages preview"
               />
             </div>
@@ -262,7 +265,7 @@ export function Hero({ mode, t }: HeroProps) {
                 mode={mode}
                 size="heroOuter"
                 subdued
-                imageSrc={isBrutal ? '/media/screens/room-retro-timer.png' : '/media/screens/room-classic-timer.png'}
+                imageSrc={screens['room-timer'] ?? (isBrutal ? '/media/screens/room-retro-timer.png' : '/media/screens/room-classic-timer.png')}
                 alt="CuvoTimer live online rooms preview"
               />
             </div>
@@ -354,7 +357,7 @@ export function Hero({ mode, t }: HeroProps) {
                 </div>
                 <div className="p-3.5">
                   <div className="h-1.5 w-full rounded-full bg-[#FFD269] border border-[#1D2520] mb-2" />
-                  <div className="text-2xl sm:text-3xl font-extrabold font-mono-num">2</div>
+                  <div className="text-2xl sm:text-3xl font-extrabold font-mono-num">4</div>
                   <div className="text-[11px] font-mono-num font-bold uppercase text-[#53574F] mt-0.5">
                     {t.hero.metrics.designs}
                   </div>
@@ -376,7 +379,7 @@ export function Hero({ mode, t }: HeroProps) {
                 </div>
                 <div>
                   <div className="text-2xl sm:text-3xl xl:text-4xl font-medium font-mono-num text-[#EEF2F8]">
-                    2
+                    4
                   </div>
                   <div className="text-xs text-[#647084] mt-1">{t.hero.metrics.designs}</div>
                 </div>

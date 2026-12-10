@@ -1,23 +1,24 @@
 import { DesignMode, Lang, Translations } from '../i18n/translations';
 import { LINKS } from '../config/links';
+import { DesignSelector } from './DesignSelector';
 
 interface FooterProps {
   mode: DesignMode;
-  onToggleMode: () => void;
+  onSelectMode: (mode: DesignMode) => void;
   lang: Lang;
   onToggleLang: () => void;
   t: Translations;
 }
 
-export function Footer({ mode, onToggleMode, lang, onToggleLang, t }: FooterProps) {
+export function Footer({ mode, onSelectMode, lang, onToggleLang, t }: FooterProps) {
   const isBrutal = mode === 'brutal';
 
   return (
     <footer
       className={
         isBrutal
-          ? 'border-t-[3px] border-[#1D2520] bg-[#FFFBEE]'
-          : 'border-t border-white/[0.08] bg-[#040609]'
+          ? 'site-footer border-t-[3px] border-[#1D2520] bg-[#FFFBEE]'
+          : 'site-footer border-t border-white/[0.08] bg-[#040609]'
       }
     >
       {/* Monumental Brutalist Banner */}
@@ -55,17 +56,7 @@ export function Footer({ mode, onToggleMode, lang, onToggleLang, t }: FooterProp
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <button
-            type="button"
-            onClick={onToggleMode}
-            className={`h-9 px-3.5 text-xs cursor-pointer transition-colors ${
-              isBrutal
-                ? 'rounded-xl border-2 border-[#1D2520] bg-[#D9F369] font-mono-num font-extrabold uppercase text-[#1D2520] shadow-[2px_2px_0px_#1D2520]'
-                : 'rounded-xl border border-white/[0.12] bg-[#0D111A] font-medium text-[#EEF2F8] hover:bg-[#151C29]'
-            }`}
-          >
-            {isBrutal ? t.footer.switchToClassic : t.footer.switchToRetro}
-          </button>
+          <DesignSelector mode={mode} lang={lang} onSelectMode={onSelectMode} />
 
           <button
             type="button"

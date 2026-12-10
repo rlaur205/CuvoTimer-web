@@ -1,3 +1,4 @@
+import { useModeScreens } from '../data/modeScreens';
 import { motion } from 'framer-motion';
 import { Check } from 'lucide-react';
 import { DesignMode, Translations } from '../i18n/translations';
@@ -12,6 +13,7 @@ const RETRO_CHIP_BG = ['#D9F369', '#FFD269', '#D9CEFF', '#A8E7CB', '#FF907F', '#
 
 export function FeaturesBento({ mode, t }: FeaturesBentoProps) {
   const isBrutal = mode === 'brutal';
+  const screens = useModeScreens();
 
   const cards = [
     {
@@ -21,7 +23,7 @@ export function FeaturesBento({ mode, t }: FeaturesBentoProps) {
       wide: true,
       data: t.features.cards.wca,
       retroTagBg: '#D9F369',
-      img: isBrutal ? '/media/screens-cropped/detail-retro.png' : '/media/screens-cropped/detail-classic.png',
+      img: screens.detail ?? (isBrutal ? '/media/screens-cropped/detail-retro.png' : '/media/screens-cropped/detail-classic.png'),
       showPuzzles: true,
     },
     {
@@ -31,7 +33,7 @@ export function FeaturesBento({ mode, t }: FeaturesBentoProps) {
       wide: false,
       data: t.features.cards.stats,
       retroTagBg: '#FFD269',
-      img: isBrutal ? '/media/screens-cropped/stats-retro.png' : '/media/screens-cropped/stats-classic.png',
+      img: screens.stats ?? (isBrutal ? '/media/screens-cropped/stats-retro.png' : '/media/screens-cropped/stats-classic.png'),
       showPuzzles: false,
     },
     {
@@ -41,7 +43,7 @@ export function FeaturesBento({ mode, t }: FeaturesBentoProps) {
       wide: false,
       data: t.features.cards.importExport,
       retroTagBg: '#D9CEFF',
-      img: isBrutal ? '/media/screens-cropped/sessions-retro.png' : '/media/screens-cropped/sessions-classic.png',
+      img: screens.sessions ?? (isBrutal ? '/media/screens-cropped/sessions-retro.png' : '/media/screens-cropped/sessions-classic.png'),
       showPuzzles: false,
     },
     {
@@ -51,7 +53,7 @@ export function FeaturesBento({ mode, t }: FeaturesBentoProps) {
       wide: true,
       data: t.features.cards.history,
       retroTagBg: '#A8E7CB',
-      img: isBrutal ? '/media/screens-cropped/times-retro.png' : '/media/screens-cropped/times-classic.png',
+      img: screens.times ?? (isBrutal ? '/media/screens-cropped/times-retro.png' : '/media/screens-cropped/times-classic.png'),
       showPuzzles: false,
     },
   ];
@@ -207,7 +209,7 @@ export function FeaturesBento({ mode, t }: FeaturesBentoProps) {
                   </div>
 
                   {/* Right Bottom-Anchored Phone Top-Crop */}
-                  <div className="md:col-span-5 px-6 pt-2 md:pt-8 md:pr-6 md:pl-0 flex items-end justify-center">
+                  <div className="feature-phone md:col-span-5 px-6 pt-2 md:pt-8 md:pr-6 md:pl-0 flex items-end justify-center">
                     <div
                       className={`w-[236px] sm:w-[256px] xl:w-[276px] h-[300px] sm:h-[330px] overflow-hidden rounded-t-[30px] p-1.5 pb-0 ${
                         isBrutal
@@ -274,7 +276,7 @@ export function FeaturesBento({ mode, t }: FeaturesBentoProps) {
                   </div>
 
                   {/* Bottom-Anchored Phone Top-Crop */}
-                  <div className="px-6 pt-2 flex justify-center items-end">
+                  <div className="feature-phone px-6 pt-2 flex justify-center items-end">
                     <div
                       className={`w-[244px] sm:w-[264px] h-[268px] sm:h-[296px] overflow-hidden rounded-t-[30px] p-1.5 pb-0 ${
                         isBrutal

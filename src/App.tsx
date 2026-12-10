@@ -10,6 +10,8 @@ import { FeaturesBento } from './components/FeaturesBento';
 import { CompeteSection } from './components/CompeteSection';
 import { DownloadSection } from './components/DownloadSection';
 import { Footer } from './components/Footer';
+import './design-selector.css';
+import { ModeScreensProvider } from './data/modeScreens';
 
 function detectSystemLang(): Lang {
   if (typeof navigator === 'undefined') return 'en';
@@ -39,7 +41,8 @@ export function App() {
   const [mode, setMode] = useState<DesignMode>(() => {
     try {
       const saved = localStorage.getItem('cuvo_mode');
-      return saved === 'classic' ? 'classic' : 'brutal';
+      return saved === 'classic' || saved === 'brutal' || saved === 'horizonte' || saved === 'plumon'
+        ? saved : 'brutal';
     } catch {
       return 'brutal';
     }
@@ -56,16 +59,15 @@ export function App() {
     document.documentElement.dataset.mode = mode;
   }, [mode]);
 
-  const toggleMode = () =>
-    setMode((prev) => {
-      const next: DesignMode = prev === 'classic' ? 'brutal' : 'classic';
-      try {
-        localStorage.setItem('cuvo_mode', next);
-      } catch {
-        // Ignore storage errors
-      }
-      return next;
-    });
+  const selectMode = (next: DesignMode) => {
+    setMode(next);
+    try {
+      localStorage.setItem('cuvo_mode', next);
+    } catch {
+      // The selected design still works for this session.
+    }
+  };
+  const toggleMode = () => selectMode(mode === 'brutal' ? 'classic' : 'brutal');
   const toggleLang = () =>
     setLang((prev) => {
       const next: Lang = prev === 'en' ? 'es' : 'en';
@@ -83,23 +85,25 @@ export function App() {
         <div className="film-grain" aria-hidden="true" />
         <Navbar
           mode={mode}
-          onToggleMode={toggleMode}
+          onSelectMode={selectMode}
           lang={lang}
           onToggleLang={toggleLang}
           t={t}
         />
+        <ModeScreensProvider mode={mode}>
         <main>
-          <Hero mode={mode} t={t} />
-          <ManifestoSection mode={mode} t={t} />
-          <InteractiveTimer mode={mode} t={t} />
+          <div className="site-hero"><Hero mode={mode} t={t} /></div>
+          <div className="site-manifesto"><ManifestoSection mode={mode} t={t} /></div>
+          <div className="site-timer"><InteractiveTimer mode={mode} t={t} /></div>
           <ThemeShowcase mode={mode} onToggleMode={toggleMode} lang={lang} t={t} />
-          <FeaturesBento mode={mode} t={t} />
-          <CompeteSection mode={mode} t={t} />
-          <DownloadSection mode={mode} t={t} />
+          <div className="site-features"><FeaturesBento mode={mode} t={t} /></div>
+          <div className="site-compete"><CompeteSection mode={mode} t={t} /></div>
+          <div className="site-download"><DownloadSection mode={mode} t={t} /></div>
         </main>
+        </ModeScreensProvider>
         <Footer
           mode={mode}
-          onToggleMode={toggleMode}
+          onSelectMode={selectMode}
           lang={lang}
           onToggleLang={toggleLang}
           t={t}

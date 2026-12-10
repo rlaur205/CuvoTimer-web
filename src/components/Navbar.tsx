@@ -1,83 +1,24 @@
 import { useEffect, useState } from 'react';
-import { Menu, X, ArrowUpRight, Globe, Moon, Sun } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Globe } from 'lucide-react';
+import { DesignSelector } from './DesignSelector';
 import { DesignMode, Lang, Translations } from '../i18n/translations';
 import { LINKS } from '../config/links';
 
 interface NavbarProps {
   mode: DesignMode;
-  onToggleMode: () => void;
+  onSelectMode: (mode: DesignMode) => void;
   lang: Lang;
   onToggleLang: () => void;
   t: Translations;
 }
 
-function ThemeSlider({
-  isBrutal,
-  onToggleMode,
-  tooltip,
-}: {
-  isBrutal: boolean;
-  onToggleMode: () => void;
-  tooltip: string;
-}) {
-  return (
-    <div className="relative group">
-      <button
-        type="button"
-        role="switch"
-        aria-checked={!isBrutal}
-        aria-label={tooltip}
-        title={tooltip}
-        onClick={onToggleMode}
-        className={`relative inline-flex h-9 w-[76px] shrink-0 items-center p-[3px] cursor-pointer transition-colors duration-200 focus:outline-none focus-visible:ring-2 ${
-          isBrutal
-            ? 'rounded-xl border-2 border-[#1D2520] bg-[#F6F0DD] shadow-[2px_2px_0px_#1D2520] hover:bg-[#EFE7CE] focus-visible:ring-[#1D2520]'
-            : 'rounded-[10px] border border-white/[0.14] bg-[#0D111A] hover:border-white/[0.26] focus-visible:ring-[#EEF2F8]'
-        }`}
-      >
-        <div className="relative h-full w-full">
-          <span
-            aria-hidden="true"
-            className={`pointer-events-none absolute inset-y-0 left-0 w-1/2 rounded-[7px] transition-transform duration-200 ease-out ${
-              isBrutal ? 'translate-x-0 bg-[#1D2520]' : 'translate-x-full bg-[#EEF2F8]'
-            }`}
-          />
-          <span className="relative z-10 grid h-full w-full grid-cols-2 items-center justify-items-center">
-            <Sun
-              className={`h-3.5 w-3.5 transition-colors ${
-                isBrutal
-                  ? 'text-[#D9F369] stroke-[2.25]'
-                  : 'text-[#96A2B6] group-hover:text-[#EEF2F8] stroke-[1.9]'
-              }`}
-            />
-            <Moon
-              className={`h-3.5 w-3.5 transition-colors ${
-                isBrutal
-                  ? 'text-[#1D2520]/70 group-hover:text-[#1D2520] stroke-[2.2]'
-                  : 'text-[#05070B] stroke-[2.1]'
-              }`}
-            />
-          </span>
-        </div>
-      </button>
-
-      <div
-        aria-hidden="true"
-        className={`hidden sm:block pointer-events-none absolute left-1/2 top-full mt-2.5 -translate-x-1/2 whitespace-nowrap rounded-lg px-2.5 py-1 text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity ${
-          isBrutal
-            ? 'border-2 border-[#1D2520] bg-[#1D2520] text-[#D9F369] shadow-[3px_3px_0px_#FFD269] font-mono-num uppercase'
-            : 'border border-white/15 bg-[#0D1320]/95 text-[#EEF2F8] shadow-xl'
-        }`}
-      >
-        {tooltip}
-      </div>
-    </div>
-  );
-}
-
-export function Navbar({ mode, onToggleMode, lang, onToggleLang, t }: NavbarProps) {
+export function Navbar({ mode, onSelectMode, lang, onToggleLang, t }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const isBrutal = mode === 'brutal';
+  const selectDesign = (next: DesignMode) => {
+    setMenuOpen(false);
+    onSelectMode(next);
+  };
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -112,8 +53,8 @@ export function Navbar({ mode, onToggleMode, lang, onToggleLang, t }: NavbarProp
    * ======================================================= */
   if (isBrutal) {
     return (
-      <header className="fixed inset-x-0 top-0 z-50 px-4 sm:px-8 lg:px-12 pt-3.5 pointer-events-none text-[#1D2520]">
-        <div className="pointer-events-auto mx-auto flex h-14 sm:h-15 max-w-[1520px] items-center justify-between gap-2 rounded-2xl border-[3px] border-[#1D2520] bg-[#FFFBEE] px-2.5 sm:px-3.5 shadow-[6px_6px_0px_#1D2520]">
+      <header className="site-nav fixed inset-x-0 top-0 z-50 px-4 sm:px-8 lg:px-12 pt-3.5 pointer-events-none text-[#1D2520]">
+        <div className="site-nav-bar pointer-events-auto mx-auto flex h-14 sm:h-15 max-w-[1520px] items-center justify-between gap-2 rounded-2xl border-[3px] border-[#1D2520] bg-[#FFFBEE] px-2.5 sm:px-3.5 shadow-[6px_6px_0px_#1D2520]">
           {/* Brand Stamp */}
           <a
             href="#"
@@ -145,7 +86,7 @@ export function Navbar({ mode, onToggleMode, lang, onToggleLang, t }: NavbarProp
 
           {/* Right Controls */}
           <div className="flex items-center gap-2 shrink-0">
-            <ThemeSlider isBrutal={isBrutal} onToggleMode={onToggleMode} tooltip={t.nav.brutalTooltip} />
+            <DesignSelector mode={mode} lang={lang} onSelectMode={selectDesign} />
 
             <button
               type="button"
@@ -179,7 +120,7 @@ export function Navbar({ mode, onToggleMode, lang, onToggleLang, t }: NavbarProp
 
         {/* Brutal Mobile Drawer */}
         {menuOpen && (
-          <div className="pointer-events-auto lg:hidden mx-auto mt-2 max-w-[1520px] rounded-2xl border-[3px] border-[#1D2520] bg-[#FFFBEE] shadow-[6px_6px_0px_#1D2520] overflow-hidden">
+          <div className="site-nav-drawer pointer-events-auto lg:hidden mx-auto mt-2 max-w-[1520px] rounded-2xl border-[3px] border-[#1D2520] bg-[#FFFBEE] shadow-[6px_6px_0px_#1D2520] overflow-hidden">
             <nav className="flex flex-col divide-y-2 divide-[#1D2520]">
               {navItems.map((item) => (
                 <a
@@ -214,8 +155,8 @@ export function Navbar({ mode, onToggleMode, lang, onToggleLang, t }: NavbarProp
    * CLASSIC MODE: Sleek Frosted Obsidian Bar
    * ======================================================= */
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 sm:px-8 lg:px-12 pt-3.5 pointer-events-none">
-      <div className="pointer-events-auto mx-auto flex h-14 sm:h-15 max-w-[1520px] items-center justify-between gap-4 rounded-2xl border border-white/[0.1] bg-[#0A0E17]/82 backdrop-blur-xl px-3.5 sm:px-5 text-[#EEF2F8] shadow-[0_12px_40px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.08)]">
+    <header className="site-nav fixed inset-x-0 top-0 z-50 px-4 sm:px-8 lg:px-12 pt-3.5 pointer-events-none">
+      <div className="site-nav-bar pointer-events-auto mx-auto flex h-14 sm:h-15 max-w-[1520px] items-center justify-between gap-4 rounded-2xl border border-white/[0.1] bg-[#0A0E17]/82 backdrop-blur-xl px-3.5 sm:px-5 text-[#EEF2F8] shadow-[0_12px_40px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.08)]">
         <div className="flex items-center gap-3 shrink-0">
           <a
             href="#"
@@ -246,7 +187,7 @@ export function Navbar({ mode, onToggleMode, lang, onToggleLang, t }: NavbarProp
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
-          <ThemeSlider isBrutal={isBrutal} onToggleMode={onToggleMode} tooltip={t.nav.brutalTooltip} />
+          <DesignSelector mode={mode} lang={lang} onSelectMode={selectDesign} />
 
           <button
             type="button"
@@ -277,7 +218,7 @@ export function Navbar({ mode, onToggleMode, lang, onToggleLang, t }: NavbarProp
       </div>
 
       {menuOpen && (
-        <div className="pointer-events-auto lg:hidden mx-auto mt-2 max-w-[1520px] rounded-2xl border border-white/[0.1] bg-[#0D121D]/95 backdrop-blur-xl p-3 shadow-2xl">
+        <div className="site-nav-drawer pointer-events-auto lg:hidden mx-auto mt-2 max-w-[1520px] rounded-2xl border border-white/[0.1] bg-[#0D121D]/95 backdrop-blur-xl p-3 shadow-2xl">
           <nav className="flex flex-col gap-1">
             {navItems.map((item) => (
               <a
