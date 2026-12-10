@@ -40,7 +40,7 @@ export function DownloadSection({ mode, t }: DownloadSectionProps) {
       {!isBrutal && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-96"
+          className="download-spotlight pointer-events-none absolute inset-x-0 top-0 h-96"
           style={{
             background:
               'radial-gradient(ellipse 55% 60% at 50% 0%, rgba(74, 139, 255, 0.14), transparent 72%)',
@@ -71,7 +71,7 @@ export function DownloadSection({ mode, t }: DownloadSectionProps) {
             </span>
           ) : (
             <div className="inline-flex items-center gap-2 text-xs font-medium text-[var(--fg-secondary)]">
-              <span className="h-1.5 w-1.5 rounded-[2px] bg-[#4A8BFF]" />
+              <span className="eyebrow-dot h-1.5 w-1.5 rounded-[2px] bg-[#4A8BFF]" />
               <span>{t.download.eyebrow}</span>
             </div>
           )}
@@ -117,7 +117,7 @@ export function DownloadSection({ mode, t }: DownloadSectionProps) {
             <div className="p-6 sm:p-8 lg:p-10 flex-1 flex flex-col justify-between gap-8">
               <div>
                 {!isBrutal && (
-                  <span className="inline-block rounded-md border border-[rgba(74,139,255,0.3)] bg-[rgba(74,139,255,0.12)] px-2.5 py-1 text-xs font-medium text-[#8AB4FF]">
+                  <span className="download-badge inline-block rounded-md border border-[rgba(74,139,255,0.3)] bg-[rgba(74,139,255,0.12)] px-2.5 py-1 text-xs font-medium text-[#8AB4FF]">
                     {t.download.ios.badge}
                   </span>
                 )}
@@ -154,7 +154,7 @@ export function DownloadSection({ mode, t }: DownloadSectionProps) {
                           <Check className="h-3 w-3 stroke-[2.5]" />
                         </span>
                       ) : (
-                        <Check className="h-4 w-4 shrink-0 stroke-[1.75] text-[#4A8BFF]" />
+                        <Check className="download-check h-4 w-4 shrink-0 stroke-[1.75] text-[#4A8BFF]" />
                       )}
                       <span>{spec}</span>
                     </li>
@@ -211,7 +211,7 @@ export function DownloadSection({ mode, t }: DownloadSectionProps) {
             <div className="p-6 sm:p-8 lg:p-10 flex-1 flex flex-col justify-between gap-8">
               <div>
                 {!isBrutal && (
-                  <span className="inline-block rounded-md border border-white/[0.1] bg-[#151C29] px-2.5 py-1 text-xs font-medium text-[#96A2B6]">
+                  <span className="download-badge inline-block rounded-md border border-white/[0.1] bg-[#151C29] px-2.5 py-1 text-xs font-medium text-[#96A2B6]">
                     {t.download.android.badge}
                   </span>
                 )}
@@ -245,7 +245,7 @@ export function DownloadSection({ mode, t }: DownloadSectionProps) {
                     }}
                     placeholder={t.download.android.placeholder}
                     aria-label={t.download.android.placeholder}
-                    className={`h-12 flex-1 px-4 text-sm outline-none transition-colors ${
+                    className={`download-input h-12 flex-1 px-4 text-sm outline-none transition-colors ${
                       isBrutal
                         ? 'rounded-xl border-[2.5px] border-[#1D2520] bg-[#F6F0DD] text-[#1D2520] placeholder:text-[#53574F] font-mono-num focus-visible:ring-2 focus-visible:ring-[#1D2520]'
                         : 'rounded-xl border border-white/[0.12] bg-[#070A10] text-[#EEF2F8] placeholder:text-[#647084] focus:border-[#4A8BFF]'
@@ -253,7 +253,7 @@ export function DownloadSection({ mode, t }: DownloadSectionProps) {
                   />
                   <button
                     type="submit"
-                    className={`h-12 px-6 text-sm whitespace-nowrap cursor-pointer transition-colors ${
+                    className={`download-submit h-12 px-6 text-sm whitespace-nowrap cursor-pointer transition-colors ${
                       isBrutal
                         ? 'btn-glass'
                         : 'rounded-xl bg-[#4A8BFF] font-medium text-white hover:bg-[#3A7BF0]'
@@ -265,7 +265,8 @@ export function DownloadSection({ mode, t }: DownloadSectionProps) {
 
                 {status === 'saved' && (
                   <p
-                    className={`mt-3 text-xs font-mono-num font-bold ${
+                    data-status="saved"
+                    className={`download-status mt-3 text-xs font-mono-num font-bold ${
                       isBrutal ? 'text-[#127A4B]' : 'text-[#4CC38A]'
                     }`}
                   >
@@ -274,7 +275,8 @@ export function DownloadSection({ mode, t }: DownloadSectionProps) {
                 )}
                 {status === 'error' && (
                   <p
-                    className={`mt-3 text-xs font-mono-num font-bold ${
+                    data-status="error"
+                    className={`download-status mt-3 text-xs font-mono-num font-bold ${
                       isBrutal ? 'text-[#D6321E]' : 'text-[#E5484D]'
                     }`}
                   >

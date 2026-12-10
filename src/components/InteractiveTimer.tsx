@@ -213,7 +213,7 @@ export function InteractiveTimer({ mode, t }: InteractiveTimerProps) {
                     </span>
                   ) : (
                     <div className="inline-flex items-center gap-2 text-xs font-medium text-[var(--fg-secondary)]">
-                      <span className="h-1.5 w-1.5 rounded-[2px] bg-[#4A8BFF]" />
+                      <span className="eyebrow-dot h-1.5 w-1.5 rounded-[2px] bg-[#4A8BFF]" />
                       <span>{t.sandbox.eyebrow}</span>
                     </div>
                   )}
@@ -262,14 +262,15 @@ export function InteractiveTimer({ mode, t }: InteractiveTimerProps) {
                 }}
                 onPointerUp={releaseHold}
                 onPointerCancel={releaseHold}
-                className={`relative mt-5 flex min-h-[240px] sm:min-h-[280px] lg:min-h-[310px] flex-col items-center justify-center overflow-hidden px-4 py-10 select-none cursor-pointer touch-none outline-none transition-[background-color,border-color] duration-150 ${
+                className={`timer-pad relative mt-5 flex min-h-[240px] sm:min-h-[280px] lg:min-h-[310px] flex-col items-center justify-center overflow-hidden px-4 py-10 select-none cursor-pointer touch-none outline-none transition-[background-color,border-color] duration-150 ${
                   isBrutal
                     ? 'rounded-2xl border-[3px] border-[#1D2520] bg-[#F6F0DD] focus-visible:ring-4 focus-visible:ring-[#D9F369]'
                     : 'rounded-2xl border border-white/[0.08] bg-[#06080D] hover:border-white/[0.16] focus-visible:ring-2 focus-visible:ring-[#4A8BFF]'
                 }`}
               >
                 <div
-                  className={`font-mono-num tracking-[-0.03em] transition-colors duration-150 ${
+                  data-phase={phase}
+                  className={`timer-digits font-mono-num tracking-[-0.03em] transition-colors duration-150 ${
                     isBrutal ? 'font-extrabold' : 'font-medium'
                   } ${timeColorClass}`}
                   style={{ fontSize: 'clamp(4.2rem, 8.5vw, 7.25rem)', lineHeight: 1 }}
@@ -292,7 +293,7 @@ export function InteractiveTimer({ mode, t }: InteractiveTimerProps) {
                     <>
                       <span>{t.sandbox.holdPrompt}</span>
                       <kbd
-                        className={`px-2 py-0.5 font-mono-num text-[11px] font-bold ${
+                        className={`timer-kbd px-2 py-0.5 font-mono-num text-[11px] font-bold ${
                           isBrutal
                             ? 'rounded-lg border-2 border-[#1D2520] bg-[#FFFBEE] text-[#1D2520]'
                             : 'rounded-md border border-white/[0.14] bg-[#151C29] text-[#EEF2F8]'
@@ -316,7 +317,7 @@ export function InteractiveTimer({ mode, t }: InteractiveTimerProps) {
                     type="button"
                     disabled={!solves.length}
                     onClick={() => toggleLastPenalty('+2')}
-                    className={`h-9 px-3.5 text-xs font-mono-num cursor-pointer disabled:opacity-40 transition-colors ${
+                    className={`timer-pen-plus2 h-9 px-3.5 text-xs font-mono-num cursor-pointer disabled:opacity-40 transition-colors ${
                       isBrutal
                         ? 'rounded-xl border-2 border-[#1D2520] bg-[#FFD269] font-extrabold text-[#1D2520] shadow-[3px_3px_0px_#1D2520]'
                         : 'rounded-xl border border-white/[0.12] bg-[#151C29] font-semibold text-[#EEF2F8] hover:bg-[#1E2738]'
@@ -328,7 +329,7 @@ export function InteractiveTimer({ mode, t }: InteractiveTimerProps) {
                     type="button"
                     disabled={!solves.length}
                     onClick={() => toggleLastPenalty('DNF')}
-                    className={`h-9 px-3.5 text-xs font-mono-num cursor-pointer disabled:opacity-40 transition-colors ${
+                    className={`timer-pen-dnf h-9 px-3.5 text-xs font-mono-num cursor-pointer disabled:opacity-40 transition-colors ${
                       isBrutal
                         ? 'rounded-xl border-2 border-[#1D2520] bg-[#FF907F] font-extrabold text-[#1D2520] shadow-[3px_3px_0px_#1D2520]'
                         : 'rounded-xl border border-white/[0.12] bg-[#151C29] font-semibold text-[#EEF2F8] hover:bg-[#1E2738]'
@@ -343,7 +344,7 @@ export function InteractiveTimer({ mode, t }: InteractiveTimerProps) {
                       setSolves([]);
                       setElapsedMs(0);
                     }}
-                    className={`inline-flex h-9 items-center gap-1.5 px-3.5 text-xs cursor-pointer disabled:opacity-40 transition-colors ${
+                    className={`timer-pen-reset inline-flex h-9 items-center gap-1.5 px-3.5 text-xs cursor-pointer disabled:opacity-40 transition-colors ${
                       isBrutal
                         ? 'rounded-xl border-2 border-[#1D2520] bg-[#FFFBEE] font-mono-num font-extrabold uppercase text-[#1D2520] shadow-[3px_3px_0px_#1D2520]'
                         : 'rounded-xl border border-white/[0.12] bg-[#151C29] font-medium text-[#96A2B6] hover:text-[#EEF2F8]'
@@ -383,7 +384,7 @@ export function InteractiveTimer({ mode, t }: InteractiveTimerProps) {
                     {t.sandbox.sessionLog}
                   </h3>
                   <span
-                    className={`px-2.5 py-1 font-mono-num text-[11px] ${
+                    className={`timer-ready-pill px-2.5 py-1 font-mono-num text-[11px] ${
                       isBrutal
                         ? 'rounded-xl border-2 border-[#1D2520] bg-[#D9F369] font-extrabold uppercase text-[#1D2520]'
                         : 'rounded-lg border border-white/[0.08] bg-[#151C29] font-medium text-[#96A2B6]'

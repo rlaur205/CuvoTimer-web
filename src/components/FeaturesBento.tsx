@@ -63,8 +63,8 @@ export function FeaturesBento({ mode, t }: FeaturesBentoProps) {
       id="features"
       className={
         isBrutal
-          ? 'relative z-10 py-20 sm:py-28'
-          : 'relative z-10 -mt-10 sm:-mt-14 rounded-t-[36px] sm:rounded-t-[52px] border-t border-white/[0.08] bg-[var(--bg)] py-20 sm:py-28'
+          ? 'features-surface relative z-10 py-20 sm:py-28'
+          : 'features-surface relative z-10 -mt-10 sm:-mt-14 rounded-t-[36px] sm:rounded-t-[52px] border-t border-white/[0.08] bg-[var(--bg)] py-20 sm:py-28'
       }
     >
       <div className="mx-auto max-w-[1520px] px-5 sm:px-8 lg:px-12">
@@ -77,7 +77,7 @@ export function FeaturesBento({ mode, t }: FeaturesBentoProps) {
               </span>
             ) : (
               <div className="inline-flex items-center gap-2 text-xs font-medium text-[var(--fg-secondary)]">
-                <span className="h-1.5 w-1.5 rounded-[2px] bg-[#4A8BFF]" />
+                <span className="eyebrow-dot h-1.5 w-1.5 rounded-[2px] bg-[#4A8BFF]" />
                 <span>{t.features.eyebrow}</span>
               </div>
             )}
@@ -140,7 +140,7 @@ export function FeaturesBento({ mode, t }: FeaturesBentoProps) {
                   <div className="md:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
                     <div>
                       {!isBrutal && (
-                        <span className="inline-block rounded-md border border-white/[0.1] bg-[#151C29] px-2.5 py-1 text-xs font-medium text-[#96A2B6]">
+                        <span className="feature-tag inline-block rounded-md border border-white/[0.1] bg-[#151C29] px-2.5 py-1 text-xs font-medium text-[#96A2B6]">
                           {card.data.tag}
                         </span>
                       )}
@@ -177,7 +177,7 @@ export function FeaturesBento({ mode, t }: FeaturesBentoProps) {
                                 <Check className="h-3 w-3 stroke-[2.5]" />
                               </span>
                             ) : (
-                              <Check className="h-4 w-4 shrink-0 stroke-[1.75] text-[#4A8BFF]" />
+                              <Check className="feature-check h-4 w-4 shrink-0 stroke-[1.75] text-[#4A8BFF]" />
                             )}
                             <span>{bullet}</span>
                           </li>
@@ -190,7 +190,7 @@ export function FeaturesBento({ mode, t }: FeaturesBentoProps) {
                         {PUZZLE_CATEGORIES.map((p, pIdx) => (
                           <span
                             key={p.id}
-                            className={`px-2.5 py-1 text-[11px] font-mono-num ${
+                            className={`puzzle-chip px-2.5 py-1 text-[11px] font-mono-num ${
                               isBrutal
                                 ? 'rounded-lg border-2 border-[#1D2520] font-extrabold text-[#1D2520]'
                                 : 'rounded-md border border-white/[0.08] bg-[#070A10] font-medium text-[#96A2B6]'
@@ -230,7 +230,7 @@ export function FeaturesBento({ mode, t }: FeaturesBentoProps) {
                 <div className="flex flex-1 flex-col justify-between">
                   <div className="p-6 sm:p-8 lg:p-10 pb-4">
                     {!isBrutal && (
-                      <span className="inline-block rounded-md border border-white/[0.1] bg-[#151C29] px-2.5 py-1 text-xs font-medium text-[#96A2B6]">
+                      <span className="feature-tag inline-block rounded-md border border-white/[0.1] bg-[#151C29] px-2.5 py-1 text-xs font-medium text-[#96A2B6]">
                         {card.data.tag}
                       </span>
                     )}
@@ -267,7 +267,7 @@ export function FeaturesBento({ mode, t }: FeaturesBentoProps) {
                               <Check className="h-3 w-3 stroke-[2.5]" />
                             </span>
                           ) : (
-                            <Check className="h-4 w-4 shrink-0 stroke-[1.75] text-[#4A8BFF]" />
+                            <Check className="feature-check h-4 w-4 shrink-0 stroke-[1.75] text-[#4A8BFF]" />
                           )}
                           <span>{bullet}</span>
                         </li>

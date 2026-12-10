@@ -67,7 +67,7 @@ export function Hero({ mode, t }: HeroProps) {
       <div className="pointer-events-none absolute inset-0 z-0">
         {!isBrutal && (
           <div
-            className="absolute inset-0"
+            className="hero-spotlight absolute inset-0"
             style={{
               background:
                 'radial-gradient(ellipse 45% 45% at 50% 42%, rgba(74, 139, 255, 0.22), rgba(74, 139, 255, 0.04) 52%, transparent 72%)',
@@ -75,7 +75,7 @@ export function Hero({ mode, t }: HeroProps) {
           />
         )}
         <div
-          className={`mx-auto hidden h-full max-w-[1520px] xl:block border-x ${
+          className={`hero-hairlines mx-auto hidden h-full max-w-[1520px] xl:block border-x ${
             isBrutal ? 'border-[#1D2520]/[0.1]' : 'border-white/[0.05]'
           }`}
         />
@@ -334,7 +334,7 @@ export function Hero({ mode, t }: HeroProps) {
           <div className="lg:col-span-5 lg:flex lg:flex-col lg:items-end">
             {!isBrutal && (
               <div className="inline-flex items-center gap-2 text-xs sm:text-sm text-[var(--fg-secondary)]">
-                <span className="h-2 w-2 rounded-[2px] bg-[#4A8BFF]" />
+                <span className="eyebrow-dot h-2 w-2 rounded-[2px] bg-[#4A8BFF]" />
                 <span>{t.hero.eyebrow}</span>
               </div>
             )}
@@ -364,7 +364,7 @@ export function Hero({ mode, t }: HeroProps) {
                 </div>
               </div>
             ) : (
-              <div className="mt-4 grid w-full max-w-md grid-cols-3 gap-6 pt-4 border-t border-white/[0.1]">
+              <div className="hero-metrics-bar mt-4 grid w-full max-w-md grid-cols-3 gap-6 pt-4 border-t border-white/[0.1]">
                 <div>
                   <div className="text-2xl sm:text-3xl xl:text-4xl font-medium font-mono-num text-[#EEF2F8]">
                     27

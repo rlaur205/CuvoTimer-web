@@ -67,7 +67,7 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
               </span>
             ) : (
               <div className="inline-flex items-center gap-2 text-xs font-medium text-[var(--fg-secondary)]">
-                <span className="h-1.5 w-1.5 rounded-[2px] bg-[#4A8BFF]" />
+                <span className="eyebrow-dot h-1.5 w-1.5 rounded-[2px] bg-[#4A8BFF]" />
                 <span>{t.compete.eyebrow}</span>
               </div>
             )}
@@ -91,7 +91,7 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
 
           {/* Tab Switcher */}
           <div
-            className={`inline-flex p-1.5 self-start ${
+            className={`compete-tabs inline-flex p-1.5 self-start ${
               isBrutal
                 ? 'rounded-2xl border-[2.5px] border-[#1D2520] bg-[#FFFBEE] shadow-[5px_5px_0px_#1D2520]'
                 : 'rounded-xl border border-white/[0.1] bg-[#0D111A]'
@@ -99,8 +99,9 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
           >
             <button
               type="button"
+              data-active={activeTab === 'rooms'}
               onClick={() => handleTabChange('rooms')}
-              className={`inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm transition-colors cursor-pointer ${
+              className={`compete-tab inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm transition-colors cursor-pointer ${
                 isBrutal ? 'rounded-xl font-mono-num font-extrabold uppercase' : 'rounded-lg font-medium'
               } ${
                 activeTab === 'rooms'
@@ -117,8 +118,9 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
             </button>
             <button
               type="button"
+              data-active={activeTab === 'tournament'}
               onClick={() => handleTabChange('tournament')}
-              className={`inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm transition-colors cursor-pointer ${
+              className={`compete-tab inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm transition-colors cursor-pointer ${
                 isBrutal ? 'rounded-xl font-mono-num font-extrabold uppercase' : 'rounded-lg font-medium'
               } ${
                 activeTab === 'tournament'
@@ -152,7 +154,7 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
           <div className="grid grid-cols-1 items-center gap-10 p-6 sm:p-10 lg:p-14 lg:grid-cols-12">
             <div className="lg:col-span-5">
               {!isBrutal && (
-                <span className="inline-block rounded-md border border-[rgba(74,139,255,0.3)] bg-[rgba(74,139,255,0.12)] px-2.5 py-1 text-xs font-medium text-[#8AB4FF]">
+                <span className="compete-badge inline-block rounded-md border border-[rgba(74,139,255,0.3)] bg-[rgba(74,139,255,0.12)] px-2.5 py-1 text-xs font-medium text-[#8AB4FF]">
                   {content.badge}
                 </span>
               )}
@@ -208,7 +210,7 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
                           0{i + 1}
                         </span>
                       ) : (
-                        <Check className="h-4 w-4 shrink-0 stroke-[1.75] text-[#4A8BFF]" />
+                        <Check className="compete-check h-4 w-4 shrink-0 stroke-[1.75] text-[#4A8BFF]" />
                       )}
                       <span>{pt}</span>
                     </li>
@@ -233,8 +235,9 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
                     <button
                       key={label}
                       type="button"
+                      data-active={active}
                       onClick={() => setScreenIndex(idx)}
-                      className={`cursor-pointer transition-colors ${
+                      className={`compete-screen-btn cursor-pointer transition-colors ${
                         isBrutal
                           ? 'h-10 rounded-xl border-[2.5px] border-[#1D2520] px-4 font-mono-num text-xs font-extrabold uppercase shadow-[3px_3px_0px_#1D2520]'
                           : 'h-9 rounded-xl px-3.5 text-xs font-medium'

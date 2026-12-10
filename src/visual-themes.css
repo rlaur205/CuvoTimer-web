@@ -1,18 +1,748 @@
-/* New modes are materials for the shared landing page. */
+/* ==========================================================================
+   HORIZONTE · Óleo impasto suave, bordes pintados y degradado continuo
+   ========================================================================== */
+
 html[data-mode="horizonte"] {
-  --bg: #ded4bb;
-  --surface: #f2e9d1;
-  --surface-raised: #e7dbc0;
-  --fg: #1c2c27;
-  --fg-secondary: #4e5044;
-  --fg-muted: #656657;
-  --border: rgba(39, 48, 37, .25);
-  --border-strong: rgba(39, 48, 37, .58);
-  --accent: #b57a20;
-  --accent-bright: #d89d3a;
-  --accent-fg: #1c2925;
+  --paper: #f1ece2;
+  --paper-deep: #e6dfd1;
+  --ink: #16130f;
+  --ink-2: #494840;
+  --ink-3: #5d5b51;
+  --forest: #1e5141;
+  --forest-deep: #113d2e;
+  --sun: #fbb927;
+  --sun-pale: #fbcf5b;
+  --stamp: #b4532a;
+  --night: #2a2d5c;
+  --night-deep: #1f2448;
+  --night-ink: #f3efe6;
+  --night-ink-2: #e6e2ee;
+  --edge: clamp(26px, 3vw, 44px);
+
+  --bg: var(--paper);
+  --surface: #faf4e6;
+  --surface-raised: var(--paper-deep);
+  --fg: var(--ink);
+  --fg-secondary: var(--ink-2);
+  --fg-muted: var(--ink-3);
+  --border: rgba(22, 19, 15, 0.18);
+  --border-strong: rgba(22, 19, 15, 0.42);
+  --accent: var(--forest);
+  --accent-bright: var(--sun);
+  --accent-fg: var(--paper);
   color-scheme: light;
 }
+
+html[data-mode="horizonte"] .film-grain {
+  display: none;
+}
+
+html[data-mode="horizonte"] body {
+  background-color: var(--night);
+  color: var(--fg);
+}
+
+/* Tipografía moderna de póster: Space Grotesk + JetBrains Mono */
+html[data-mode="horizonte"] :is(h1, h2, h3, .hero-wordmark-classic) {
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+html[data-mode="horizonte"] .timer-digits {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html[data-mode="horizonte"] :is(h1, h2) em,
+html[data-mode="horizonte"] .font-serif-italic {
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Superficies pintadas con impasto suave (~30% más calmo) y bordes orgánicos
+   -------------------------------------------------------------------------- */
+html[data-mode="horizonte"] :is(
+  .site-hero,
+  .site-manifesto,
+  .site-timer,
+  .site-horizon-canvas,
+  .site-footer
+) {
+  position: relative;
+  background-color: var(--band-bg);
+  background-image: url('/media/art/ardia-impasto-soft.webp'), var(--band-wash, none);
+  background-blend-mode: soft-light, normal;
+  background-size: 640px, 100% 100%;
+}
+
+html[data-mode="horizonte"] :is(
+  .site-manifesto,
+  .site-timer,
+  .site-themes,
+  .site-horizon-canvas
+)::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: var(--edge);
+  pointer-events: none;
+  z-index: 3;
+  background-color: var(--band-top, var(--band-bg));
+  background-image: url('/media/art/ardia-impasto-soft.webp');
+  background-size: 640px;
+  background-position: 0 var(--edge);
+  background-blend-mode: soft-light;
+  -webkit-mask: var(--edge-mask, url('/media/art/horizonte-edge-a.svg')) 0 100% / 1200px 100% repeat-x;
+  mask: var(--edge-mask, url('/media/art/horizonte-edge-a.svg')) 0 100% / 1200px 100% repeat-x;
+}
+
+/* Mancha orgánica de pintura en los eyebrows */
+html[data-mode="horizonte"] .eyebrow-dot {
+  width: 18px !important;
+  height: 11px !important;
+  border-radius: 55% 45% 60% 40% / 60% 50% 50% 40% !important;
+  transform: rotate(-8deg);
+  background-image: url('/media/art/ardia-impasto.webp') !important;
+  background-blend-mode: soft-light;
+  background-size: 120px;
+  background-color: var(--dab-color, var(--sun)) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Navbar · Papel cálido Ardia con tinta nítida
+   -------------------------------------------------------------------------- */
+html[data-mode="horizonte"] .site-nav-bar {
+  background-color: var(--paper);
+  background-image: url('/media/art/ardia-impasto-soft.webp');
+  background-size: 520px;
+  background-blend-mode: soft-light;
+  border: 1px solid rgba(22, 19, 15, 0.16);
+  color: var(--ink);
+  box-shadow: 0 10px 28px rgba(22, 19, 15, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html[data-mode="horizonte"] .site-nav-bar [class*="text-[#96A2B6]"] {
+  color: var(--ink-2);
+}
+
+html[data-mode="horizonte"] .site-nav-bar [class*="text-[#EEF2F8]"] {
+  color: var(--ink);
+}
+
+html[data-mode="horizonte"] .site-nav-bar nav a {
+  position: relative;
+}
+
+html[data-mode="horizonte"] .site-nav-bar nav a:hover {
+  color: var(--forest-deep);
+  background: rgba(30, 81, 65, 0.08);
+}
+
+html[data-mode="horizonte"] .site-nav-bar .btn-chrome {
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+  box-shadow: none;
+}
+
+html[data-mode="horizonte"] .site-nav-bar .btn-chrome:hover {
+  background: var(--forest-deep);
+  border-color: var(--forest-deep);
+}
+
+html[data-mode="horizonte"] .site-nav-bar .btn-chrome::after {
+  display: none;
+}
+
+html[data-mode="horizonte"] .site-nav-bar button[aria-expanded] {
+  background: rgba(22, 19, 15, 0.06);
+  border-color: rgba(22, 19, 15, 0.2);
+  color: var(--ink);
+}
+
+html[data-mode="horizonte"] .site-nav-drawer {
+  background-color: var(--paper);
+  background-image: url('/media/art/ardia-impasto-soft.webp');
+  background-size: 520px;
+  background-blend-mode: soft-light;
+  color: var(--ink);
+  border-color: rgba(22, 19, 15, 0.2);
+}
+
+html[data-mode="horizonte"] .design-nav {
+  color: var(--fg);
+}
+
+/* --------------------------------------------------------------------------
+   1. HERO · Noche índigo pintada + Sol dorado (sin líneas blancas)
+   -------------------------------------------------------------------------- */
+html[data-mode="horizonte"] .site-hero {
+  --band-bg: #2c2d58;
+  --band-wash: linear-gradient(180deg, rgba(24, 28, 58, 0.34), rgba(52, 48, 94, 0.2));
+  --dab-color: var(--sun);
+  color: var(--night-ink);
+  --fg: var(--night-ink);
+  --fg-secondary: #efebe2;
+  --fg-muted: #d9d6e4;
+  --border: rgba(241, 236, 226, 0.2);
+  --border-strong: rgba(241, 236, 226, 0.42);
+  padding-bottom: clamp(4rem, 7vw, 6.5rem);
+}
+
+html[data-mode="horizonte"] .site-hero .hero-hairlines {
+  display: none !important;
+}
+
+html[data-mode="horizonte"] .site-hero > section > .pointer-events-none > div:first-child {
+  background: none !important;
+}
+
+html[data-mode="horizonte"] .site-hero .hero-wordmark-classic {
+  color: rgba(241, 236, 226, 0.08);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+html[data-mode="horizonte"] .site-hero .hero-spotlight {
+  background: radial-gradient(
+    circle,
+    rgba(251, 185, 39, 0.2) 0%,
+    rgba(251, 185, 39, 0.05) 45%,
+    transparent 72%
+  ) !important;
+}
+
+html[data-mode="horizonte"] .site-hero h1 em {
+  color: var(--sun);
+}
+
+html[data-mode="horizonte"] .site-hero [class*="text-[#EEF2F8]"] {
+  color: var(--night-ink);
+}
+
+html[data-mode="horizonte"] .site-hero p,
+html[data-mode="horizonte"] .site-hero [class*="text-[#96A2B6]"] {
+  color: #efebe2;
+  text-shadow: 0 1px 8px rgba(14, 17, 38, 0.48);
+}
+
+html[data-mode="horizonte"] .site-hero .eyebrow-dot + span {
+  color: #f4f0e6;
+  font-weight: 500;
+}
+
+html[data-mode="horizonte"] .site-hero [class*="text-[#647084]"] {
+  color: #d9d6e4;
+}
+
+html[data-mode="horizonte"] .site-hero .hero-metrics-bar {
+  border-color: rgba(241, 236, 226, 0.16) !important;
+}
+
+html[data-mode="horizonte"] .site-hero .btn-chrome {
+  background-color: var(--sun);
+  background-image: url('/media/art/ardia-impasto.webp');
+  background-blend-mode: soft-light;
+  background-size: 200px;
+  color: var(--ink);
+  border: 1.5px solid rgba(22, 19, 15, 0.25);
+  box-shadow: 0 12px 28px rgba(10, 12, 30, 0.35);
+}
+
+html[data-mode="horizonte"] .site-hero .btn-chrome:hover {
+  background-color: var(--sun-pale);
+}
+
+html[data-mode="horizonte"] .site-hero .btn-chrome::after {
+  display: none;
+}
+
+html[data-mode="horizonte"] .site-hero .btn-glass {
+  background: rgba(241, 236, 226, 0.1) !important;
+  border: 1.5px solid rgba(241, 236, 226, 0.36) !important;
+  color: var(--night-ink) !important;
+  backdrop-filter: blur(8px);
+}
+
+html[data-mode="horizonte"] .site-hero .btn-glass:hover {
+  background: rgba(241, 236, 226, 0.18) !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. MANIFESTO · Papel cálido Ardia
+   -------------------------------------------------------------------------- */
+html[data-mode="horizonte"] .site-manifesto {
+  --band-bg: var(--paper);
+  --band-top: var(--paper);
+  --edge-mask: url('/media/art/horizonte-edge-b.svg');
+  color: var(--ink);
+  --fg: var(--ink);
+  --fg-secondary: var(--ink-2);
+  --fg-muted: var(--ink-3);
+}
+
+html[data-mode="horizonte"] .site-manifesto section > div:first-child {
+  background: var(--paper-deep) !important;
+  border-color: rgba(22, 19, 15, 0.16) !important;
+  color: var(--ink-2) !important;
+}
+
+html[data-mode="horizonte"] .site-manifesto p {
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   3. INTERACTIVE TIMER · Ocre dorado soleado
+   -------------------------------------------------------------------------- */
+html[data-mode="horizonte"] .site-timer {
+  --band-bg: #ecc67b;
+  --band-top: #efc980;
+  --band-wash: linear-gradient(180deg, rgba(240, 201, 128, 0.35), rgba(232, 182, 114, 0.35));
+  --edge-mask: url('/media/art/horizonte-edge-a.svg');
+  --dab-color: var(--forest);
+  color: var(--ink);
+  --fg: var(--ink);
+  --fg-secondary: #3a372f;
+  --fg-muted: #5d5342;
+  padding-top: clamp(2rem, 4vw, 3.2rem);
+  padding-bottom: clamp(4.5rem, 7vw, 6.5rem);
+}
+
+html[data-mode="horizonte"] .studio-card {
+  color: var(--ink);
+  background-color: #faf2df;
+  background-image: url('/media/art/ardia-impasto-soft.webp');
+  background-size: 520px;
+  background-blend-mode: soft-light;
+  border: 1.5px solid rgba(22, 19, 15, 0.78);
+  border-radius: 9px 14px 10px 15px / 13px 9px 14px 10px;
+  box-shadow: 0 16px 28px -22px rgba(90, 50, 20, 0.48);
+}
+
+html[data-mode="horizonte"] .site-timer .timer-scramble {
+  background-color: #f3e8cf !important;
+  border: 1.5px solid rgba(22, 19, 15, 0.24) !important;
+  color: var(--ink) !important;
+}
+
+html[data-mode="horizonte"] .site-timer .timer-pad {
+  background-color: #fff9ec !important;
+  border: 1.5px solid rgba(22, 19, 15, 0.28) !important;
+  color: var(--ink) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+html[data-mode="horizonte"] .site-timer .timer-pad:hover {
+  border-color: rgba(22, 19, 15, 0.52) !important;
+}
+
+html[data-mode="horizonte"] .site-timer .timer-digits {
+  color: var(--forest-deep) !important;
+}
+
+html[data-mode="horizonte"] .site-timer .timer-digits[data-phase="ready"] {
+  color: #15803d !important;
+}
+
+html[data-mode="horizonte"] .site-timer .timer-digits[data-phase="holding"] {
+  color: #b43428 !important;
+}
+
+html[data-mode="horizonte"] .site-timer .timer-digits[data-phase="running"] {
+  color: var(--ink) !important;
+}
+
+html[data-mode="horizonte"] .site-timer .timer-kbd {
+  background-color: #f3e8cf !important;
+  border-color: rgba(22, 19, 15, 0.28) !important;
+  color: var(--ink) !important;
+}
+
+html[data-mode="horizonte"] .site-timer :is(.timer-pen-plus2, .timer-pen-dnf, .timer-pen-reset) {
+  background-color: #f3e8cf !important;
+  border: 1.5px solid rgba(22, 19, 15, 0.24) !important;
+  color: var(--ink) !important;
+}
+
+html[data-mode="horizonte"] .site-timer :is(.timer-pen-plus2, .timer-pen-dnf, .timer-pen-reset):hover:not(:disabled) {
+  background-color: #e8d8b5 !important;
+}
+
+html[data-mode="horizonte"] .site-timer .timer-metrics > div {
+  background-color: #fff8ea !important;
+  border: 1.5px solid rgba(22, 19, 15, 0.2) !important;
+  color: var(--ink) !important;
+}
+
+html[data-mode="horizonte"] .site-timer .timer-metrics > div > div:first-child {
+  color: #5d5342 !important;
+}
+
+html[data-mode="horizonte"] .site-timer .timer-metrics > div > div:last-child {
+  color: var(--forest-deep) !important;
+}
+
+html[data-mode="horizonte"] .site-timer .timer-log {
+  background-color: #f6ecd7 !important;
+  border: 1.5px solid rgba(22, 19, 15, 0.22) !important;
+}
+
+html[data-mode="horizonte"] .site-timer .timer-log li {
+  background-color: #fff9ec !important;
+  border: 1px solid rgba(22, 19, 15, 0.16) !important;
+  color: var(--ink) !important;
+}
+
+html[data-mode="horizonte"] .site-timer .timer-log li span[class*="4CC38A"] {
+  color: #15803d !important;
+}
+
+html[data-mode="horizonte"] .site-timer .timer-log li span[class*="FF907F"] {
+  color: #b43428 !important;
+}
+
+html[data-mode="horizonte"] .site-timer .timer-ready-pill {
+  background-color: #f3e8cf !important;
+  border-color: rgba(22, 19, 15, 0.22) !important;
+  color: var(--forest-deep) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. THEME SHOWCASE · Borde pintado heredando el fondo activo
+   -------------------------------------------------------------------------- */
+html[data-mode="horizonte"] .site-themes {
+  position: relative;
+  padding-bottom: clamp(6rem, 9vw, 8.5rem);
+}
+
+html[data-mode="horizonte"] .site-themes::before {
+  background-color: inherit;
+  background-image: url('/media/art/ardia-impasto-soft.webp');
+  --edge-mask: url('/media/art/horizonte-edge-b.svg');
+}
+
+/* --------------------------------------------------------------------------
+   5-7. LIENZO CONTINUO · Rosa -> Salvia -> Índigo (degradado enfocado)
+   -------------------------------------------------------------------------- */
+html[data-mode="horizonte"] .site-horizon-canvas {
+  --band-bg: #eabbb0;
+  --band-top: #eabbb0;
+  --edge-mask: url('/media/art/horizonte-edge-a.svg');
+  --band-wash: linear-gradient(
+    180deg,
+    #eabbb0 0%,
+    #e6b3a8 39%,
+    #c9d4af 46%,
+    #c2ceaa 69%,
+    #2a2d5c 77%,
+    #1f2448 100%
+  );
+}
+
+@media (max-width: 1023px) {
+  html[data-mode="horizonte"] .site-horizon-canvas {
+    --band-wash: linear-gradient(
+      180deg,
+      #eabbb0 0%,
+      #e6b3a8 44%,
+      #c9d4af 50%,
+      #c2ceaa 71%,
+      #2a2d5c 78%,
+      #1f2448 100%
+    );
+  }
+}
+
+html[data-mode="horizonte"] :is(.site-features, .site-compete, .site-download) {
+  background: transparent !important;
+}
+
+/* FEATURES BENTO · Sobre rosa luminoso */
+html[data-mode="horizonte"] .site-features {
+  --dab-color: var(--sun);
+  color: var(--ink);
+  --fg: var(--ink);
+  --fg-secondary: #231b18;
+  --fg-muted: #1c1614;
+  padding-bottom: clamp(4rem, 6.5vw, 5.8rem);
+}
+
+html[data-mode="horizonte"] .site-features .features-surface {
+  margin-top: 0 !important;
+  border-radius: 0 !important;
+  border-top: 0 !important;
+  background: transparent !important;
+}
+
+html[data-mode="horizonte"] .site-features .eyebrow-dot + span {
+  color: #1c1614;
+  font-weight: 600;
+}
+
+html[data-mode="horizonte"] .site-features h2 + p {
+  color: #231b18 !important;
+  font-weight: 500;
+}
+
+html[data-mode="horizonte"] .site-features h2 em {
+  color: #7c2d12;
+}
+
+html[data-mode="horizonte"] .site-features .studio-card {
+  background-color: #f7f1e6;
+  border-color: rgba(22, 19, 15, 0.72);
+}
+
+html[data-mode="horizonte"] .site-features [class*="text-[#EEF2F8]"],
+html[data-mode="horizonte"] .site-features [class*="text-white"] {
+  color: var(--ink);
+}
+
+html[data-mode="horizonte"] .site-features [class*="text-[#96A2B6]"],
+html[data-mode="horizonte"] .site-features [class*="text-[#647084]"] {
+  color: #3a2f2c;
+}
+
+html[data-mode="horizonte"] .site-features .feature-tag,
+html[data-mode="horizonte"] .site-features .puzzle-chip {
+  background-color: #eae1d1 !important;
+  border-color: rgba(22, 19, 15, 0.22) !important;
+  color: var(--ink) !important;
+}
+
+html[data-mode="horizonte"] .site-features .feature-check {
+  color: var(--forest) !important;
+}
+
+/* COMPETE · Sobre salvia luminoso */
+html[data-mode="horizonte"] .site-compete {
+  --dab-color: var(--forest);
+  color: var(--ink);
+  --fg: var(--ink);
+  --fg-secondary: #1d261a;
+  --fg-muted: #171f14;
+  padding-top: clamp(3.5rem, 6vw, 5rem);
+  padding-bottom: clamp(4.5rem, 7vw, 6.5rem);
+}
+
+html[data-mode="horizonte"] .site-compete .eyebrow-dot + span {
+  color: #171f14;
+  font-weight: 600;
+}
+
+html[data-mode="horizonte"] .site-compete h2 + p {
+  color: #1d261a !important;
+  font-weight: 500;
+}
+
+html[data-mode="horizonte"] .site-compete .studio-card {
+  background-color: #f7f1e6;
+  border-color: rgba(22, 19, 15, 0.72);
+}
+
+html[data-mode="horizonte"] .site-compete [class*="text-[#EEF2F8]"],
+html[data-mode="horizonte"] .site-compete [class*="text-white"] {
+  color: var(--ink);
+}
+
+html[data-mode="horizonte"] .site-compete [class*="text-[#96A2B6]"],
+html[data-mode="horizonte"] .site-compete [class*="text-[#647084]"] {
+  color: #364030;
+}
+
+html[data-mode="horizonte"] .site-compete .compete-tabs {
+  background-color: #f4eee2 !important;
+  border: 1.5px solid rgba(22, 19, 15, 0.45) !important;
+}
+
+html[data-mode="horizonte"] .site-compete .compete-tab {
+  color: #2f362a !important;
+}
+
+html[data-mode="horizonte"] .site-compete .compete-tab[data-active="true"] {
+  background-color: var(--ink) !important;
+  color: #f7f1e6 !important;
+}
+
+html[data-mode="horizonte"] .site-compete .compete-badge {
+  background-color: rgba(30, 81, 65, 0.12) !important;
+  border-color: rgba(30, 81, 65, 0.34) !important;
+  color: var(--forest-deep) !important;
+}
+
+html[data-mode="horizonte"] .site-compete .compete-check {
+  color: var(--forest) !important;
+}
+
+html[data-mode="horizonte"] .site-compete .compete-screen-btn {
+  background-color: #e9e2d2 !important;
+  border: 1px solid rgba(22, 19, 15, 0.2) !important;
+  color: #2f362a !important;
+}
+
+html[data-mode="horizonte"] .site-compete .compete-screen-btn[data-active="true"] {
+  background-color: var(--ink) !important;
+  border-color: var(--ink) !important;
+  color: #f7f1e6 !important;
+}
+
+/* DOWNLOAD · Sobre noche índigo */
+html[data-mode="horizonte"] .site-download {
+  --dab-color: var(--sun);
+  color: var(--night-ink);
+  --fg: var(--night-ink);
+  --fg-secondary: #e6e2ee;
+  --fg-muted: #cbc7da;
+  padding-top: clamp(3.5rem, 6vw, 5.2rem);
+}
+
+html[data-mode="horizonte"] .site-download .download-spotlight {
+  background: radial-gradient(
+    ellipse 60% 50% at 50% 45%,
+    rgba(251, 185, 39, 0.14) 0%,
+    transparent 70%
+  ) !important;
+}
+
+html[data-mode="horizonte"] .site-download #download > .pointer-events-none span {
+  color: var(--night-ink) !important;
+  opacity: 0.055;
+}
+
+html[data-mode="horizonte"] .site-download .eyebrow-dot + span {
+  color: #f3efe6;
+  font-weight: 500;
+}
+
+html[data-mode="horizonte"] .site-download h2 + p {
+  color: #e6e2ee !important;
+  font-weight: 500;
+  text-shadow: 0 1px 8px rgba(12, 15, 36, 0.5);
+}
+
+html[data-mode="horizonte"] .site-download .studio-card {
+  background-color: rgba(18, 23, 48, 0.76);
+  background-image: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(241, 235, 220, 0.28);
+  color: var(--night-ink);
+  box-shadow: 0 22px 44px rgba(8, 10, 24, 0.45);
+}
+
+html[data-mode="horizonte"] .site-download [class*="text-[#EEF2F8]"],
+html[data-mode="horizonte"] .site-download [class*="text-white"] {
+  color: var(--night-ink);
+}
+
+html[data-mode="horizonte"] .site-download [class*="text-[#96A2B6]"] {
+  color: #e1dde9;
+}
+
+html[data-mode="horizonte"] .site-download [class*="text-[#647084]"] {
+  color: #cbc7da;
+}
+
+html[data-mode="horizonte"] .site-download h2 em,
+html[data-mode="horizonte"] .site-download [class*="text-[#8AB4FF]"],
+html[data-mode="horizonte"] .site-download [class*="text-[#4A8BFF]"] {
+  color: var(--sun);
+}
+
+html[data-mode="horizonte"] .site-download .download-badge {
+  background-color: rgba(251, 185, 39, 0.16) !important;
+  border-color: rgba(251, 185, 39, 0.44) !important;
+  color: var(--sun-pale) !important;
+}
+
+html[data-mode="horizonte"] .site-download .download-check {
+  color: var(--sun) !important;
+}
+
+html[data-mode="horizonte"] .site-download .download-input {
+  background-color: rgba(12, 16, 36, 0.78) !important;
+  border-color: rgba(241, 235, 220, 0.3) !important;
+  color: var(--night-ink) !important;
+}
+
+html[data-mode="horizonte"] .site-download .download-input::placeholder {
+  color: #bcb8cc !important;
+}
+
+html[data-mode="horizonte"] .site-download .download-submit,
+html[data-mode="horizonte"] .site-download .btn-chrome {
+  background-color: var(--sun) !important;
+  background-image: url('/media/art/ardia-impasto.webp') !important;
+  background-blend-mode: soft-light;
+  background-size: 200px;
+  color: var(--ink) !important;
+  border: 1.5px solid rgba(22, 19, 15, 0.25) !important;
+}
+
+html[data-mode="horizonte"] .site-download .download-submit:hover,
+html[data-mode="horizonte"] .site-download .btn-chrome:hover {
+  background-color: var(--sun-pale) !important;
+}
+
+html[data-mode="horizonte"] .site-download .btn-chrome::after {
+  display: none;
+}
+
+html[data-mode="horizonte"] .site-download .download-status[data-status="success"] {
+  color: #7ee787 !important;
+}
+
+html[data-mode="horizonte"] .site-download .download-status[data-status="error"] {
+  color: #ffb4a9 !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. FOOTER · Noche índigo profunda (continuidad exacta con Download)
+   -------------------------------------------------------------------------- */
+html[data-mode="horizonte"] .site-footer {
+  --band-bg: var(--night-deep);
+  --band-wash: linear-gradient(180deg, rgba(31, 36, 72, 0.2), rgba(18, 22, 46, 0.55));
+  color: var(--night-ink);
+  --fg: var(--night-ink);
+  --fg-secondary: #e1dde9;
+  --fg-muted: #b8b4ca;
+  border-top: 1px solid rgba(241, 235, 220, 0.16);
+}
+
+html[data-mode="horizonte"] .site-footer [class*="text-[#EEF2F8]"],
+html[data-mode="horizonte"] .site-footer [class*="text-white"] {
+  color: var(--night-ink);
+}
+
+html[data-mode="horizonte"] .site-footer [class*="text-[#96A2B6]"],
+html[data-mode="horizonte"] .site-footer [class*="text-[#647084]"] {
+  color: #d0cce0;
+}
+
+html[data-mode="horizonte"] .site-footer [class*="border-white"] {
+  border-color: rgba(241, 235, 220, 0.16);
+}
+
+html[data-mode="horizonte"] .site-footer .design-picker summary {
+  background: rgba(241, 236, 226, 0.08);
+  border-color: rgba(241, 236, 226, 0.28);
+  color: var(--night-ink);
+}
+
+html[data-mode="horizonte"] :is(.btn-chrome, .btn-glass):focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   PLUMÓN · Estado original (HEAD)
+   ========================================================================== */
 
 html[data-mode="plumon"] {
   --bg: #f1f0e9;
@@ -29,94 +759,7 @@ html[data-mode="plumon"] {
   color-scheme: light;
 }
 
-/* The reference's soft impasto has translucent neutral pigment. A saturated
-   background underneath it provides the same sense of colored paint. */
-html[data-mode="horizonte"] body {
-  background-color: #ded4bb;
-  background-image: url('/media/art/ardia-impasto-soft.webp');
-  background-size: 360px;
-  background-blend-mode: soft-light;
-}
-html[data-mode="horizonte"] .film-grain,
 html[data-mode="plumon"] .film-grain { display: none; }
-
-html[data-mode="horizonte"] .site-hero {
-  color: #f6f0df;
-  --fg: #f6f0df;
-  --fg-secondary: #d6d5ce;
-  --fg-muted: #b5b9b0;
-  --border: rgba(245, 240, 223, .22);
-  --border-strong: rgba(245, 240, 223, .42);
-  background: #313852 url('/media/art/ardia-impasto-soft.webp') repeat;
-  background-blend-mode: soft-light;
-  background-size: 360px;
-}
-html[data-mode="horizonte"] .site-hero > .pointer-events-none > div:first-child { background: none !important; }
-html[data-mode="horizonte"] .site-hero .hero-wordmark-classic {
-  color: rgba(249, 245, 227, .10);
-  background: none;
-  -webkit-text-fill-color: currentColor;
-}
-html[data-mode="horizonte"] .site-hero h1 em,
-html[data-mode="horizonte"] .site-features h2 em { color: #e3b75b; }
-html[data-mode="horizonte"] .site-hero [class*="text-[#EEF2F8]"] { color: #f6f0df; }
-html[data-mode="horizonte"] .site-hero [class*="text-[#647084]"] { color: #c5c9bb; }
-html[data-mode="horizonte"] .site-hero [class*="border-white"] { border-color: rgba(246,240,223,.24); }
-html[data-mode="horizonte"] .site-hero [class*="bg-[#4A8BFF]"] { background-color: #e4b85b; }
-
-html[data-mode="horizonte"] .site-manifesto > div:first-child {
-  background: #e8dcc0;
-  border-color: rgba(49,58,43,.22);
-}
-html[data-mode="horizonte"] .site-features {
-  background: #ded4bb url('/media/art/ardia-impasto-soft.webp') repeat;
-  background-size: 360px;
-  background-blend-mode: soft-light;
-  border-color: rgba(39,48,37,.18);
-}
-html[data-mode="horizonte"] .studio-card {
-  color: #1c2c27;
-  background-color: #f4ecd8;
-  background-image: linear-gradient(#f7f0dbdd,#f7f0dbdd), url('/media/art/ardia-impasto-soft.webp');
-  background-size: auto, 360px;
-  background-blend-mode: normal, soft-light;
-  border: 1.5px solid #4b5240;
-  border-radius: 9px;
-  box-shadow: 0 5px 0 #4b52401b;
-}
-html[data-mode="horizonte"] :is(.site-timer,.site-features,.site-compete,.site-download) [class*="bg-[#070A10]"],
-html[data-mode="horizonte"] :is(.site-timer,.site-features,.site-compete,.site-download) [class*="bg-[#0D111A]"],
-html[data-mode="horizonte"] :is(.site-timer,.site-features,.site-compete,.site-download) [class*="bg-[#151C29]"] {
-  background: #e7ddc6;
-  border-color: #8c8b71;
-  color: #27392e;
-}
-html[data-mode="horizonte"] :is(.site-timer,.site-features,.site-compete,.site-download) [class*="text-[#EEF2F8]"],
-html[data-mode="horizonte"] :is(.site-timer,.site-features,.site-compete,.site-download) [class*="text-white"] { color: #1c2c27; }
-html[data-mode="horizonte"] :is(.site-timer,.site-features,.site-compete,.site-download) [class*="text-[#96A2B6]"],
-html[data-mode="horizonte"] :is(.site-timer,.site-features,.site-compete,.site-download) [class*="text-[#647084]"] { color: #566152; }
-html[data-mode="horizonte"] :is(.site-timer,.site-features,.site-compete,.site-download) [class*="text-[#8AB4FF]"],
-html[data-mode="horizonte"] :is(.site-timer,.site-features,.site-compete,.site-download) [class*="text-[#4A8BFF]"] { color: #946315; }
-html[data-mode="horizonte"] :is(.site-timer,.site-features,.site-compete,.site-download) [class*="border-white"] { border-color: #a5a28d; }
-html[data-mode="horizonte"] .btn-chrome,
-html[data-mode="horizonte"] .design-nav__download {
-  color: #17281e;
-  background: #e5b956 url('/media/art/ardia-impasto.webp') repeat;
-  background-blend-mode: soft-light;
-  background-size: 200px;
-  border: 1px solid #6b5d31;
-  border-radius: 7px;
-  box-shadow: none;
-}
-html[data-mode="horizonte"] .btn-glass {
-  background: rgba(246,240,223,.16);
-  color: inherit;
-  border: 1px solid currentColor;
-  border-radius: 7px;
-  box-shadow: none;
-}
-html[data-mode="horizonte"] .btn-chrome::after { display: none; }
-html[data-mode="horizonte"] .site-timer [role="button"] { background: #ede4ce; color: #1c2c27; }
 
 /* Marker contours use an actual hand-drawn SVG frame rather than geometric
    rounding. The SVG is sliced so the rounded corners retain their shape. */
@@ -196,26 +839,9 @@ html[data-mode="plumon"] .site-timer [role="button"] { background: #fffefa; colo
 html[data-mode="plumon"] .site-hero [class*="bg-[#4A8BFF]"] { background-color: #315cc3; }
 html[data-mode="plumon"] :is(.site-timer,.site-features,.site-compete,.site-download) [class*="bg-[#4A8BFF]"] { background-color: #315cc3; }
 
-/* Visibility across environments while preserving the four shared sections. */
-html[data-mode="horizonte"] .design-nav,
 html[data-mode="plumon"] .design-nav { color: var(--fg); }
-html[data-mode="horizonte"] :is(.btn-chrome,.btn-glass):focus-visible,
 html[data-mode="plumon"] :is(.btn-chrome,.btn-glass):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-/* Header and footer use the shared navigation markup, tinted per material. */
-html[data-mode="horizonte"] .site-nav-bar {
-  background: rgba(32, 42, 53, .94);
-  border: 1px solid rgba(248, 240, 220, .26);
-  color: #f6f0df;
-  box-shadow: none;
-}
-html[data-mode="horizonte"] .site-nav-bar [class*="text-[#96A2B6]"] { color: #d5d9cd; }
-html[data-mode="horizonte"] .site-nav-bar [class*="text-[#EEF2F8]"] { color: #f6f0df; }
-html[data-mode="horizonte"] .site-nav-drawer { background: #273443; color: #f6f0df; border-color: #ded4bb; }
-html[data-mode="horizonte"] .site-footer {
-  background: #e8dcc0;
-  border-color: #aba68e;
-}
 html[data-mode="plumon"] .site-nav-bar {
   background: #fffefa;
   color: #252b28;
@@ -252,19 +878,10 @@ html[data-mode="plumon"] .site-hero h1 em {
   background-repeat: no-repeat;
   padding-bottom: 5px;
 }
-html[data-mode="horizonte"] .site-hero section > .pointer-events-none > div:first-child,
-html[data-mode="plumon"] .site-hero section > .pointer-events-none > div:first-child {
-  background: none !important;
-}
-html[data-mode="horizonte"] .site-manifesto section > div:first-child { background: #e8dcc0; border-color: rgba(49,58,43,.22); }
+
+html[data-mode="plumon"] .site-hero section > .pointer-events-none > div:first-child { background: none !important; }
 html[data-mode="plumon"] .site-manifesto section > div:first-child { background: #e6e9e2; border-color: #9da79b; }
-html[data-mode="horizonte"] .site-features > section { border-color: rgba(39,48,37,.18); background: transparent; }
 html[data-mode="plumon"] .site-features > section { border-color: #a0a69b; background: transparent; }
-html[data-mode="horizonte"] .site-footer [class*="bg-[#0D111A]"] {
-  background-color: #f4ecd8;
-  color: #1c2c27;
-  border-color: #8c8b71;
-}
 
 /* The compact menu remains a legible ink control on small screens. */
 html[data-mode="plumon"] .site-nav-bar button[aria-expanded] {
@@ -392,105 +1009,3 @@ html[data-mode="plumon"] :is(.site-nav-bar nav a, .design-picker summary) {
 html[data-mode="plumon"] :is(.site-nav-bar nav a, .design-picker summary)::before {
   background-image: url('/media/art/plumon-borde-nav.svg') !important;
 }
-
-/* Horizonte: pigment and impasto across the shared sections. */
-html[data-mode="horizonte"] .site-download #download > .pointer-events-none span {
-  color: #263b32 !important;
-  opacity: .045;
-}
-html[data-mode="horizonte"] .site-download #download > .pointer-events-none { z-index: 0; }
-html[data-mode="horizonte"] .site-download #download > .relative { z-index: 1; }
-html[data-mode="horizonte"] body,
-html[data-mode="horizonte"] .site-features {
-  background-image: url('/media/art/ardia-impasto-soft.webp');
-  background-blend-mode: multiply;
-  background-size: 460px;
-}
-html[data-mode="horizonte"] .site-features { background-color: #e9bda8; }
-html[data-mode="horizonte"] .site-timer {
-  background: #edc996 url('/media/art/ardia-impasto-soft.webp') repeat;
-  background-size: 460px;
-  background-blend-mode: multiply;
-}
-html[data-mode="horizonte"] .site-compete {
-  background: #c4c9a4 url('/media/art/ardia-impasto-soft.webp') repeat;
-  background-size: 460px;
-  background-blend-mode: multiply;
-}
-html[data-mode="horizonte"] .site-download {
-  background: #e7b2ab url('/media/art/ardia-impasto-soft.webp') repeat;
-  background-size: 460px;
-  background-blend-mode: multiply;
-}
-/* Tint the impasto without darkening its highlights and text. */
-html[data-mode="horizonte"] .site-timer { background-image: linear-gradient(#edc99699,#edc99699), url('/media/art/ardia-impasto-soft.webp'); background-blend-mode: normal; background-size: auto, 460px; }
-html[data-mode="horizonte"] .site-features { background-image: linear-gradient(#e9bda899,#e9bda899), url('/media/art/ardia-impasto-soft.webp'); background-blend-mode: normal; background-size: auto, 460px; }
-html[data-mode="horizonte"] .site-compete { background-image: linear-gradient(#c4c9a499,#c4c9a499), url('/media/art/ardia-impasto-soft.webp'); background-blend-mode: normal; background-size: auto, 460px; }
-html[data-mode="horizonte"] .site-download { background-image: linear-gradient(#e7b2ab99,#e7b2ab99), url('/media/art/ardia-impasto-soft.webp'); background-blend-mode: normal; background-size: auto, 460px; }
-
-/* Horizonte: luminous pigment over visible painted texture. */
-html[data-mode="horizonte"] :is(.site-timer,.site-features,.site-compete,.site-download) {
-  position: relative;
-  background-image: linear-gradient(var(--paint-tint),var(--paint-tint)), url('/media/art/ardia-impasto-soft.webp');
-  background-size: auto, 700px;
-  background-blend-mode: normal;
-}
-html[data-mode="horizonte"] .site-timer { --paint-tint: #ffe1a7bb; --paint-color: #ffe1a7; }
-html[data-mode="horizonte"] .site-features { --paint-tint: #ffc5bfbb; --paint-color: #ffc5bf; }
-html[data-mode="horizonte"] .site-compete { --paint-tint: #d6efd0bb; --paint-color: #d6efd0; }
-html[data-mode="horizonte"] .site-download { --paint-tint: #fcd4e1bb; --paint-color: #fcd4e1; }
-html[data-mode="horizonte"] :is(.site-timer,.site-features,.site-compete,.site-download)::before {
-  content: ''; position: absolute; pointer-events: none; z-index: 1;
-  left: 0; right: 0; top: -18px; height: 20px;
-  background: var(--paint-color);
-  clip-path: polygon(0 60%,2% 42%,4% 65%,6% 32%,8% 57%,10% 39%,12% 68%,14% 40%,16% 53%,18% 26%,20% 62%,22% 37%,24% 58%,26% 31%,28% 65%,30% 40%,32% 54%,34% 29%,36% 60%,38% 35%,40% 61%,42% 30%,44% 50%,46% 38%,48% 65%,50% 32%,52% 58%,54% 40%,56% 62%,58% 34%,60% 55%,62% 30%,64% 64%,66% 39%,68% 52%,70% 28%,72% 59%,74% 38%,76% 65%,78% 32%,80% 57%,82% 36%,84% 63%,86% 31%,88% 56%,90% 39%,92% 62%,94% 33%,96% 55%,98% 37%,100% 56%,100% 100%,0 100%);
-}
-html[data-mode="horizonte"] .site-features h2 em { color: #85500b; }
-/* Legible live statistics over the light Horizonte palette. */
-html[data-mode="horizonte"] .timer-metrics > div,
-html[data-mode="horizonte"] .timer-log li { background: #fff9e9 !important; color: #20372e !important; }
-html[data-mode="horizonte"] .timer-metrics > div > div:first-child { color: #53635a !important; }
-html[data-mode="horizonte"] .timer-metrics > div > div:last-child,
-html[data-mode="horizonte"] .timer-log li span { color: #20372e !important; }
-html[data-mode="horizonte"] .timer-log li span[class*="4CC38A"] { color: #1b794b !important; }
-html[data-mode="horizonte"] .timer-log li span[class*="FF907F"] { color: #b13028 !important; }
-/* The theme preview changes its own background color: inherit it at its painted edge. */
-html[data-mode="horizonte"] .site-themes { position: relative; }
-html[data-mode="horizonte"] .site-themes::before {
-  content: ''; position: absolute; pointer-events: none; z-index: 1;
-  left: 0; right: 0; top: -18px; height: 20px; background-color: inherit;
-  clip-path: polygon(0 57%,3% 31%,6% 63%,9% 37%,12% 65%,15% 28%,18% 60%,21% 35%,24% 61%,27% 32%,30% 63%,33% 37%,36% 60%,39% 30%,42% 58%,45% 34%,48% 65%,51% 32%,54% 62%,57% 34%,60% 57%,63% 29%,66% 63%,69% 35%,72% 60%,75% 32%,78% 64%,81% 36%,84% 59%,87% 31%,90% 62%,93% 35%,96% 60%,100% 38%,100% 100%,0 100%);
-}
-
-/* Pigment and relief share one continuous surface across the painted edge. */
-html[data-mode="horizonte"] .site-timer { --paint-tint: #ffe1a790; }
-html[data-mode="horizonte"] .site-features { --paint-tint: #ffc5bf90; }
-html[data-mode="horizonte"] .site-compete { --paint-tint: #d6efd090; }
-html[data-mode="horizonte"] .site-download { --paint-tint: #fcd4e190; }
-html[data-mode="horizonte"] :is(.site-timer,.site-features,.site-compete,.site-download),
-html[data-mode="horizonte"] :is(.site-timer,.site-features,.site-compete,.site-download)::before {
-  background-color: var(--paint-color);
-  background-image: linear-gradient(var(--paint-tint),var(--paint-tint)), url('/media/art/ardia-impasto.webp');
-  background-size: auto, 700px;
-  background-blend-mode: normal, luminosity;
-}
-html[data-mode="horizonte"] :is(.site-timer,.site-features,.site-compete,.site-download)::before {
-  background-position: 0 0, 0 -18px;
-}
-
-/* Balanced impasto and readable manifesto for Horizonte. */
-html[data-mode="horizonte"] .site-manifesto {
-  background: linear-gradient(#fff1d9c4, #fff1d9c4), url('/media/art/ardia-impasto.webp') repeat;
-  background-color: #fff1d9;
-  background-size: auto, 700px;
-  background-blend-mode: normal, luminosity;
-}
-html[data-mode="horizonte"] .site-timer { padding-top: 32px; }
-html[data-mode="horizonte"] :is(.site-timer,.site-features,.site-compete,.site-download),
-html[data-mode="horizonte"] :is(.site-timer,.site-features,.site-compete,.site-download)::before {
-  background-image: linear-gradient(var(--paint-tint),var(--paint-tint)), url('/media/art/ardia-impasto.webp');
-}
-html[data-mode="horizonte"] .site-timer { --paint-tint: #ffe1a7bb; }
-html[data-mode="horizonte"] .site-features { --paint-tint: #ffc5bfbb; }
-html[data-mode="horizonte"] .site-compete { --paint-tint: #d6efd0bb; }
-html[data-mode="horizonte"] .site-download { --paint-tint: #fcd4e1bb; }

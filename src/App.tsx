@@ -40,6 +40,10 @@ export function App() {
 
   const [mode, setMode] = useState<DesignMode>(() => {
     try {
+      const param = new URLSearchParams(window.location.search).get('mode');
+      if (param === 'classic' || param === 'brutal' || param === 'horizonte' || param === 'plumon') {
+        return param;
+      }
       const saved = localStorage.getItem('cuvo_mode');
       return saved === 'classic' || saved === 'brutal' || saved === 'horizonte' || saved === 'plumon'
         ? saved : 'brutal';
@@ -96,9 +100,11 @@ export function App() {
           <div className="site-manifesto"><ManifestoSection mode={mode} t={t} /></div>
           <div className="site-timer"><InteractiveTimer mode={mode} t={t} /></div>
           <ThemeShowcase mode={mode} onToggleMode={toggleMode} lang={lang} t={t} />
-          <div className="site-features"><FeaturesBento mode={mode} t={t} /></div>
-          <div className="site-compete"><CompeteSection mode={mode} t={t} /></div>
-          <div className="site-download"><DownloadSection mode={mode} t={t} /></div>
+          <div className="site-horizon-canvas">
+            <div className="site-features"><FeaturesBento mode={mode} t={t} /></div>
+            <div className="site-compete"><CompeteSection mode={mode} t={t} /></div>
+            <div className="site-download"><DownloadSection mode={mode} t={t} /></div>
+          </div>
         </main>
         </ModeScreensProvider>
         <Footer
