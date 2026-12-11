@@ -799,15 +799,16 @@ html[data-mode="plumon"] .site-hero .hero-wordmark-classic {
   -webkit-text-fill-color: currentColor;
   font-family: 'Space Grotesk', sans-serif;
 }
-html[data-mode="plumon"] .site-hero h1 em,
-html[data-mode="plumon"] .site-features h2 em {
-  color: #252b28;
+html[data-mode="plumon"] :is(.site-hero h1 em, .site-features h2 em, .site-download h2 em) {
+  color: #252b28 !important;
   font: inherit;
-  text-decoration: underline;
-  text-decoration-color: #b74737;
-  text-decoration-thickness: 3px;
-  text-underline-offset: .12em;
-  text-decoration-skip-ink: none;
+  font-style: normal;
+  text-decoration: none !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9 Q45 3 87 7 T177 5 M8 12 Q80 8 151 10' fill='none' stroke='%23bf3e32' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+  background-position: center bottom !important;
+  background-size: 100% 11px !important;
+  background-repeat: no-repeat !important;
+  padding-bottom: 6px;
 }
 html[data-mode="plumon"] .site-hero [class*="text-[#EEF2F8]"] { color: #252b28; }
 html[data-mode="plumon"] .site-hero [class*="text-[#647084]"] { color: #626c63; }
@@ -870,13 +871,11 @@ html[data-mode="plumon"] .site-footer [class*="bg-[#0D111A]"] {
 html[data-mode="plumon"] .phone-mockup > div {
   box-shadow: 2px 3px 0 #252b28 !important;
 }
-html[data-mode="plumon"] .site-hero h1 em {
-  text-decoration: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 9' preserveAspectRatio='none'%3E%3Cpath d='M2 6 Q44 2 82 5 T168 3' fill='none' stroke='%23b74737' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-position: center bottom;
-  background-size: 100% 8px;
-  background-repeat: no-repeat;
-  padding-bottom: 5px;
+html[data-mode="plumon"] .site-hero .hero-hairlines {
+  display: none !important;
+}
+html[data-mode="plumon"] .site-hero .hero-metrics-bar {
+  border-color: rgba(37, 43, 40, 0.22) !important;
 }
 
 html[data-mode="plumon"] .site-hero section > .pointer-events-none > div:first-child { background: none !important; }
@@ -911,11 +910,7 @@ html[data-mode="plumon"] :is(.studio-card,.site-nav-bar,.design-picker summary) 
 html[data-mode="plumon"] .studio-card:nth-child(2n) {
   border-image-source: url('/media/art/plumon-trazo-azul.svg');
 }
-html[data-mode="plumon"] .site-hero h1 em,
-html[data-mode="plumon"] .site-features h2 em {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9 Q45 3 87 7 T177 5 M8 12 Q80 8 151 10' fill='none' stroke='%23bf3e32' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-size: 100% 12px;
-}
+/* Unified underline defined above for hero, features, and download */
 html[data-mode="plumon"] :is(.btn-chrome,.btn-glass) {
   border: 3px solid #252b28;
   border-radius: 16px 12px 17px 11px / 12px 17px 11px 15px;
@@ -951,7 +946,9 @@ html[data-mode="plumon"] :is(.studio-card,.site-nav-bar,.design-picker summary,.
   position: relative;
   border: 3px solid transparent !important;
   border-image: none !important;
-  border-radius: 0;
+  border-radius: 0 !important;
+  background: transparent !important;
+  isolation: isolate;
 }
 html[data-mode="plumon"] :is(.studio-card,.site-nav-bar,.design-picker summary,.site-timer [role="button"],.timer-scramble,.timer-metrics > div,.timer-log,.timer-log li,.site-nav-bar nav a,.site-timer button,.site-nav-drawer)::before {
   content: "";
@@ -962,28 +959,44 @@ html[data-mode="plumon"] :is(.studio-card,.site-nav-bar,.design-picker summary,.
   pointer-events: none;
   background: url('/media/art/plumon-borde-mano.svg') center / 100% 100% no-repeat;
 }
+html[data-mode="plumon"] :is(.studio-card,.site-nav-bar,.design-picker summary,.site-timer [role="button"],.timer-scramble,.timer-metrics > div,.timer-log,.timer-log li,.site-nav-bar nav a,.site-timer button,.site-nav-drawer)::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--plumon-fill, #fffefa);
+  -webkit-mask: var(--plumon-mask, url('/media/art/plumon-borde-mano-fill.svg')) center / 100% 100% no-repeat;
+  mask: var(--plumon-mask, url('/media/art/plumon-borde-mano-fill.svg')) center / 100% 100% no-repeat;
+}
 html[data-mode="plumon"] :is(.studio-card:nth-child(even),.site-nav-bar nav a:nth-child(2),.timer-metrics > div:nth-child(2),.site-timer button:first-child)::before { filter: invert(30%) sepia(78%) saturate(1931%) hue-rotate(213deg) brightness(90%); }
 html[data-mode="plumon"] :is(.site-features .studio-card:nth-child(3n),.site-nav-bar nav a:nth-child(4),.timer-metrics > div:nth-child(3),.site-timer button:nth-child(2))::before { filter: invert(30%) sepia(78%) saturate(1563%) hue-rotate(342deg) brightness(95%); }
-html[data-mode="plumon"] .site-nav-bar nav a { background: #fffefa; padding-inline: 14px; }
-html[data-mode="plumon"] .site-nav-bar nav a:hover { background: #edf3ff; }
-html[data-mode="plumon"] .timer-scramble { background: #fffefa !important; color: #202522 !important; }
-html[data-mode="plumon"] .timer-metrics > div { background: #fffefa !important; color: #202522; }
-html[data-mode="plumon"] .timer-metrics > div:nth-child(2) { background: #eef9ef !important; }
-html[data-mode="plumon"] .timer-metrics > div:nth-child(3) { background: #fff5e8 !important; }
-html[data-mode="plumon"] .timer-metrics > div:nth-child(4) { background: #eef2ff !important; }
+html[data-mode="plumon"] .site-nav-bar nav a { --plumon-fill: #fffefa; padding-inline: 14px; }
+html[data-mode="plumon"] .site-nav-bar nav a:hover { --plumon-fill: #edf3ff; }
+html[data-mode="plumon"] .timer-scramble { --plumon-fill: #fffefa; color: #202522 !important; }
+html[data-mode="plumon"] .timer-metrics > div { --plumon-fill: #fffefa; color: #202522; }
+html[data-mode="plumon"] .timer-metrics > div:nth-child(2) { --plumon-fill: #eef9ef; }
+html[data-mode="plumon"] .timer-metrics > div:nth-child(3) { --plumon-fill: #fff5e8; }
+html[data-mode="plumon"] .timer-metrics > div:nth-child(4) { --plumon-fill: #eef2ff; }
 html[data-mode="plumon"] .timer-metrics > div > div:first-child { color: #515b51 !important; }
 html[data-mode="plumon"] .timer-metrics > div > div:last-child { color: #202522 !important; }
-html[data-mode="plumon"] .timer-log { background: #fffefa !important; }
-html[data-mode="plumon"] .timer-log li { background: #fffefa !important; color: #202522; }
+html[data-mode="plumon"] .timer-log { --plumon-fill: #fffefa; }
+html[data-mode="plumon"] .timer-log li { --plumon-fill: #fffefa; color: #202522; }
 html[data-mode="plumon"] .timer-log li span { color: #202522; }
 html[data-mode="plumon"] .timer-log li span[class*="4CC38A"] { color: #168344 !important; }
 html[data-mode="plumon"] .timer-log li span[class*="FF907F"] { color: #c32f29 !important; }
-html[data-mode="plumon"] .site-timer button { background: #fffefa; }
-html[data-mode="plumon"] :is(.studio-card,.site-nav-bar,.design-picker summary,.site-timer [role="button"],.timer-scramble,.timer-metrics > div,.timer-log,.timer-log li,.site-nav-bar nav a,.site-timer button,.site-nav-drawer) { border-radius: 12px 16px 13px 15px; }
+html[data-mode="plumon"] .site-timer button { --plumon-fill: #fffefa; }
 
 /* Aspect-specific ink keeps the hand-drawn line visible on both long and compact controls. */
+html[data-mode="plumon"] .timer-scramble {
+  --plumon-mask: url('/media/art/plumon-borde-ancho-fill.svg');
+}
 html[data-mode="plumon"] .timer-scramble::before {
   background-image: url('/media/art/plumon-borde-ancho.svg');
+}
+html[data-mode="plumon"] .site-timer button {
+  --plumon-mask: url('/media/art/plumon-borde-boton-fill.svg');
 }
 html[data-mode="plumon"] .site-timer button::before {
   background-image: url('/media/art/plumon-borde-boton.svg');
@@ -1004,8 +1017,108 @@ html[data-mode="plumon"] .site-features .feature-phone {
 
 /* Rounded, subtly hand-drawn outlines for the Plumón navigation links. */
 html[data-mode="plumon"] :is(.site-nav-bar nav a, .design-picker summary) {
-  border-radius: 18px 16px 17px 15px;
+  --plumon-mask: url('/media/art/plumon-borde-nav-fill.svg');
 }
 html[data-mode="plumon"] :is(.site-nav-bar nav a, .design-picker summary)::before {
   background-image: url('/media/art/plumon-borde-nav.svg') !important;
+}
+
+/* Bug fixes: Features surface, Timer digits, Compete tabs/buttons, Download & Footer */
+html[data-mode="plumon"] .site-features .features-surface {
+  margin-top: 0 !important;
+  border-radius: 0 !important;
+  border-top: 0 !important;
+  background: transparent !important;
+}
+html[data-mode="plumon"] .site-features :is(.feature-tag, .puzzle-chip) {
+  background: #fffefa !important;
+  border: 1.5px solid rgba(37, 43, 40, 0.42) !important;
+  color: #252b28 !important;
+}
+
+html[data-mode="plumon"] .site-timer .timer-digits {
+  color: #252b28 !important;
+}
+html[data-mode="plumon"] .site-timer .timer-digits[data-phase="ready"] {
+  color: #168344 !important;
+}
+html[data-mode="plumon"] .site-timer .timer-digits[data-phase="holding"] {
+  color: #c32f29 !important;
+}
+html[data-mode="plumon"] .site-timer button:disabled {
+  opacity: 0.55;
+}
+
+html[data-mode="plumon"] .site-compete .compete-tabs {
+  background: #fffefa !important;
+  border: 2.5px solid #252b28 !important;
+  border-radius: 15px 12px 16px 11px / 11px 16px 12px 15px !important;
+}
+html[data-mode="plumon"] .site-compete .compete-tab {
+  color: #394039 !important;
+  border-radius: 10px 8px 11px 9px !important;
+}
+html[data-mode="plumon"] .site-compete .compete-tab[data-active="true"] {
+  background: #315cc3 !important;
+  color: #fffefa !important;
+  border: 2px solid #252b28 !important;
+}
+html[data-mode="plumon"] .site-compete .compete-badge {
+  background: #edf3ff !important;
+  border: 1.5px solid #315cc3 !important;
+  color: #224599 !important;
+}
+html[data-mode="plumon"] .site-compete .compete-screen-btn {
+  background: #fffefa !important;
+  border: 2px solid rgba(37, 43, 40, 0.45) !important;
+  color: #252b28 !important;
+  border-radius: 12px 10px 13px 9px !important;
+}
+html[data-mode="plumon"] .site-compete .compete-screen-btn[data-active="true"] {
+  background: #252b28 !important;
+  border-color: #252b28 !important;
+  color: #fffefa !important;
+}
+
+html[data-mode="plumon"] .site-download .download-spotlight {
+  background: none !important;
+}
+html[data-mode="plumon"] .site-download .download-badge {
+  background: #fffefa !important;
+  border: 1.5px solid #252b28 !important;
+  color: #252b28 !important;
+  border-radius: 9px 7px 10px 8px !important;
+}
+html[data-mode="plumon"] .site-download .download-input {
+  background: #fffefa !important;
+  border: 2.5px solid #252b28 !important;
+  border-radius: 13px 11px 14px 10px / 10px 14px 11px 13px !important;
+  color: #252b28 !important;
+}
+html[data-mode="plumon"] .site-download .download-input::placeholder {
+  color: #626c63 !important;
+}
+html[data-mode="plumon"] .site-download .download-submit {
+  background: #315cc3 !important;
+  color: #fffefa !important;
+  border: 2.5px solid #252b28 !important;
+  border-radius: 14px 11px 15px 10px / 10px 15px 10px 14px !important;
+}
+html[data-mode="plumon"] .site-download .download-submit:hover {
+  background: #264ca6 !important;
+}
+html[data-mode="plumon"] .site-download .download-status[data-status="success"] {
+  color: #168344 !important;
+}
+html[data-mode="plumon"] .site-download .download-status[data-status="error"] {
+  color: #c32f29 !important;
+}
+
+html[data-mode="plumon"] .site-footer [class*="text-[#EEF2F8]"],
+html[data-mode="plumon"] .site-footer [class*="text-white"] {
+  color: #252b28 !important;
+}
+html[data-mode="plumon"] .site-footer [class*="text-[#96A2B6]"],
+html[data-mode="plumon"] .site-footer [class*="text-[#647084]"] {
+  color: #555e56 !important;
 }

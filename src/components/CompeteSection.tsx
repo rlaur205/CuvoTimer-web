@@ -29,7 +29,7 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
         return {
           videoSrc: !screens['room-timer'] && !isBrutal ? '/media/videos/room-classic.mp4' : undefined,
           imageSrc: screens['room-timer'] ?? (isBrutal ? '/media/screens/room-retro-timer.png' : undefined),
-          posterSrc: '/media/screens/room-classic-timer.png',
+          posterSrc: screens['room-timer'] ?? '/media/screens/room-classic-timer.png',
           alt: 'CuvoTimer private online room',
         };
       }
@@ -43,8 +43,8 @@ export function CompeteSection({ mode, t }: CompeteSectionProps) {
 
     const tournamentImages = [
       screens['comp-timer'] ?? '/media/screens/comp-timer.png',
-      '/media/screens/comp-config.png',
-      '/media/screens/comp-result.png',
+      screens['comp-config'] ?? '/media/screens/comp-config.png',
+      screens['comp-result'] ?? '/media/screens/comp-result.png',
     ];
     return {
       imageSrc: tournamentImages[idx] ?? tournamentImages[0],

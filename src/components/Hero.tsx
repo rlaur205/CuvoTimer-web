@@ -213,7 +213,7 @@ export function Hero({ mode, t }: HeroProps) {
                 size="hero"
                 videoSrc={screens.timer ? undefined : (isBrutal ? '/media/videos/timer-retro.mp4' : '/media/videos/timer-classic.mp4')}
                 imageSrc={screens.timer}
-                posterSrc={isBrutal ? '/media/themes/retro-light.png' : '/media/themes/dark.png'}
+                posterSrc={screens.timer ?? (isBrutal ? '/media/themes/retro-light.png' : '/media/themes/dark.png')}
                 alt="CuvoTimer iOS live timer preview"
               />
             </div>

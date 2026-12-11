@@ -23,7 +23,7 @@ export function FeaturesBento({ mode, t }: FeaturesBentoProps) {
       wide: true,
       data: t.features.cards.wca,
       retroTagBg: '#D9F369',
-      img: screens.detail ?? (isBrutal ? '/media/screens-cropped/detail-retro.png' : '/media/screens-cropped/detail-classic.png'),
+      img: screens['detail-cropped'] ?? screens.detail ?? (isBrutal ? '/media/screens-cropped/detail-retro.png' : '/media/screens-cropped/detail-classic.png'),
       showPuzzles: true,
     },
     {
@@ -33,7 +33,7 @@ export function FeaturesBento({ mode, t }: FeaturesBentoProps) {
       wide: false,
       data: t.features.cards.stats,
       retroTagBg: '#FFD269',
-      img: screens.stats ?? (isBrutal ? '/media/screens-cropped/stats-retro.png' : '/media/screens-cropped/stats-classic.png'),
+      img: screens['stats-cropped'] ?? screens.stats ?? (isBrutal ? '/media/screens-cropped/stats-retro.png' : '/media/screens-cropped/stats-classic.png'),
       showPuzzles: false,
     },
     {
@@ -43,7 +43,7 @@ export function FeaturesBento({ mode, t }: FeaturesBentoProps) {
       wide: false,
       data: t.features.cards.importExport,
       retroTagBg: '#D9CEFF',
-      img: screens.sessions ?? (isBrutal ? '/media/screens-cropped/sessions-retro.png' : '/media/screens-cropped/sessions-classic.png'),
+      img: screens['sessions-cropped'] ?? screens.sessions ?? (isBrutal ? '/media/screens-cropped/sessions-retro.png' : '/media/screens-cropped/sessions-classic.png'),
       showPuzzles: false,
     },
     {
@@ -53,7 +53,7 @@ export function FeaturesBento({ mode, t }: FeaturesBentoProps) {
       wide: true,
       data: t.features.cards.history,
       retroTagBg: '#A8E7CB',
-      img: screens.times ?? (isBrutal ? '/media/screens-cropped/times-retro.png' : '/media/screens-cropped/times-classic.png'),
+      img: screens['times-cropped'] ?? screens.times ?? (isBrutal ? '/media/screens-cropped/times-retro.png' : '/media/screens-cropped/times-classic.png'),
       showPuzzles: false,
     },
   ];
